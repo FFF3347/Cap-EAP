@@ -1,0 +1,2182 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cap EAP — rapport EAP cité</title>
+<style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#eef3f8;color:#17202a;line-height:1.55}
+header{background:linear-gradient(120deg,#0b5cad,#12a594);color:#fff;padding:.7rem 1rem}
+header h1{margin:.2rem 0}.wrap{max-width:1400px;margin:auto;padding:0 1rem}
+.badge{display:inline-block;background:#ffffff2b;border:1px solid #ffffff66;border-radius:999px;padding:.15rem .7rem;margin:.15rem;font-size:.85rem}
+nav{display:flex;gap:8px;margin:-22px 0 16px;flex-wrap:wrap}
+nav button{background:#fff;border:0;border-radius:999px;padding:.55rem 1.1rem;box-shadow:0 3px 12px #0002;font-weight:600}
+nav button.actif{background:#0b5cad;color:#fff}
+.carte{background:#fff;border-radius:14px;padding:18px 22px;margin:14px 0;box-shadow:0 2px 10px #0001}
+button{font-size:1rem;padding:.6rem 1rem;margin:.4rem .4rem .4rem 0;cursor:pointer;border-radius:8px;border:1px solid #c9d6e4;background:#fff}
+#go{background:#0b5cad;color:#fff;border:0;font-weight:700}
+input,select,textarea{font-size:1rem;padding:.5rem;border:1px solid #c9d6e4;border-radius:8px;font-family:inherit}
+textarea{width:100%;box-sizing:border-box}
+fieldset{border:1px solid #c9d6e4;border-radius:12px;padding:12px;margin:14px 0}
+.moteurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.moteur-option{display:block;border:2px solid #c9d6e4;border-radius:12px;padding:12px;cursor:pointer;background:#f8fbfe}
+.moteur-option:has(input:checked){border-color:#0b5cad;background:#e8f3fd;box-shadow:0 3px 12px #0b5cad22}
+.moteur-option b{display:block;margin:4px 0}.moteur-option small{color:#526273}
+#panneauCopilot{background:#f4f7fb;border:1px solid #c9d6e4;border-radius:12px;padding:14px 16px;margin:14px 0}
+pre{background:#f4f7fb;padding:1rem;white-space:pre-wrap;word-break:break-word;border-radius:8px;flex:1;overflow:auto;min-height:300px}
+#drop{border:2px dashed #2b6cb0;border-radius:12px;padding:28px;text-align:center;margin:1rem 0;background:#eef4fb}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.etape{background:#f4f7fb;border-radius:12px;padding:14px}.etape b{color:#0b5cad}
+@media (prefers-color-scheme:dark){
+body{background:#10161f;color:#e8eef5}.carte{background:#1a2330;box-shadow:none}
+.etape,pre{background:#121a26;color:#e8eef5}button,input,select,textarea{background:#1a2330;color:#e8eef5;border-color:#33445c}
+fieldset,#panneauCopilot{border-color:#33445c}#panneauCopilot{background:#121a26}
+.moteur-option{background:#121a26;border-color:#33445c}.moteur-option:has(input:checked){background:#16324f;border-color:#12a594}
+.moteur-option small{color:#b8c4d2}
+#drop{background:#14202f}nav button{background:#1a2330;color:#e8eef5}}
+h3{clear:both}</style></head><body>
+<header><div class="wrap" style="position:relative"><button id="engrenage" title="Réglages" aria-label="Réglages" style="position:absolute;top:0;right:1rem;background:#ffffff2b;border:1px solid #ffffff66;color:#fff;border-radius:999px;width:44px;height:44px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1">⚙️</button><h1>Cap EAP</h1>
+<p>Préparer mon entretien annuel, vision salarié et manager, rapport cité pièce et ligne.</p>
+<span class="badge">Extraction locale</span><span class="badge">OCR des scannés</span>
+<span class="badge">Aucun compte</span><span class="badge">Sans IA + Copilot</span><span class="badge">Version 29/12/2026</span>
+<span class="badge">Temporal Nexus</span><span class="badge">SMART 2027 · PIH 2030</span>
+</div></header><div class="wrap">
+<div id="barreGlobale" hidden style="position:sticky;top:0;z-index:9;background:#0b5cad;color:#fff;
+padding:.5rem 1rem;border-radius:0 0 12px 12px;margin-bottom:10px">
+<span id="barreGlobaleTexte"></span> · <span id="compteurAppels">0 appel modèle</span>
+<div style="background:#ffffff44;height:8px;border-radius:999px;margin-top:6px">
+<div id="barreGlobaleJauge" style="background:#12a594;height:100%;width:0%;border-radius:999px;transition:width .3s"></div></div></div>
+<nav><button class="actif" data-onglet="accueil">Accueil</button>
+<button data-onglet="documents">Mes documents et analyse</button>
+<button data-onglet="rapport">Mon rapport</button>
+</nav>
+<section class="carte" id="onglet-accueil"><h2>Comment ça marche</h2>
+<p>Cap EAP prépare ton entretien annuel à partir de tes propres documents : entretiens d’appréciation et professionnels, fiches C01, plans individuels de formation, CV, historique RPC. Il produit un rapport cité pièce et ligne, en vision salarié, vision manager, ou les deux.</p>
+<div class="etapes">
+<div class="etape"><b>1 · Dépose tes documents</b><br>PDF, Word, Excel, texte. Les documents scannés sont lus par OCR local, en français. Tout est extrait sur ton poste : aucun fichier n’est envoyé tel quel.</div>
+<div class="etape"><b>2 · Relevé de faits cités</b><br>En local et Copilot365, le relevé est extrait sur ton poste. Avec Gemini, il est construit par le modèle. L’outil construit un relevé exhaustif : dates, managers, objectifs chiffrés, formations, GF/NR, échelon d’ancienneté (automatique, entre 1 et 12 uniquement, jamais au-delà), RPC, engagements. Chaque fait garde sa pièce et sa ligne.</div>
+<div class="etape"><b>3 · Choisis le moteur et génère</b><br>Au lancement : Gemini avec ta clé, socle local sans IA externe, ou Copilot365 en copier-coller. Vision salarié, manager ou les deux. Coche les chapitres voulus : synthèse année par année, critique des objectifs, trajectoire, Temporal Nexus, objectifs SMART alignés PIH 2030, simulation d’entretien.</div>
+<div class="etape"><b>4 · Lis, exporte, questionne</b><br>Rapport en couleur avec graphiques NR, RPC et diagramme araignée des compétences. Export PDF ou HTML, prêt à imprimer ou à partager.</div></div>
+<h3>Ce qui te fait gagner du temps</h3>
+<ul>
+<li><b>Cache navigateur</b> : extraction, OCR et relevé sont gardés localement. Redéposer les mêmes pièces est instantané.</li>
+<li><b>Chapitres communs</b> : en double vision, les chapitres factuels ne sont générés qu’une fois.</li>
+<li><b>Génération parallèle</b> : les chapitres partent deux par deux, avec nouvel essai automatique si le modèle est saturé.</li>
+<li><b>Choix des chapitres</b> : régénère un seul chapitre sans tout refaire.</li></ul>
+<h3>Confidentialité</h3>
+<p>L’extraction et l’OCR sont locaux. Socle local : aucun appel externe. Copilot365 : tu colles toi-même le prompt préparé dans ton Copilot, puis tu rapportes sa réponse. Aucun compte Cap EAP, aucune donnée stockée ailleurs que dans ton navigateur.</p>
+<p><i>Aide à la préparation de l’entretien. Les décisions RH relèvent des personnes habilitées.</i></p>
+</section>
+<section class="carte" id="onglet-reglages" hidden><h2>Réglages</h2>
+<input id="key" type="hidden"><input id="model" type="hidden" value="gemini-3.5-flash-lite">
+<input id="keyGroq" type="hidden"><input id="keyOpenRouter" type="hidden">
+<input id="keyNvidia" type="hidden"><input id="keyCloudflare" type="hidden">
+<input id="compteCloudflare" type="hidden">
+<p>Version publique : sans IA + Copilot365. Aucune clé API, aucun quota, rien ne sort du navigateur.</p>
+<p><label>Nom du salarié : <input id="nomSalarie" placeholder="Prénom NOM"></label>
+<label>Année de l’EAP : <input id="anneeEap" type="number" value="2027" style="width:90px"></label>
+<span id="anneeInfo">Bilan 2026, projection 2027</span>
+</p>
+</section>
+<section class="carte" id="onglet-documents" hidden><h2>Mes documents et analyse</h2>
+<div id="avancement" hidden><p><b>Préparation des fichiers</b> <span id="avancementTexte"></span></p>
+<div style="background:#dbe4ee;border-radius:999px;height:16px;overflow:hidden">
+<div id="avancementBarre" style="background:linear-gradient(90deg,#0b5cad,#12a594);height:100%;width:0%;transition:width .3s"></div></div>
+<ul id="avancementListe" style="list-style:none;padding:0"></ul></div>
+<h3>Journal</h3><pre id="out">En attente de fichiers…</pre>
+<div id="drop"><b>Dépose tes fichiers ici</b><br>.pdf, .docx, .xlsx, .txt, .md, .csv<br>
+<input type="file" id="files" multiple accept=".pdf,.docx,.xlsx,.txt,.md,.csv" hidden><button type="button" id="ajouterFichiers">Ajouter des fichiers</button></div>
+<p><label>Vision : <select id="vision"><option value="salarie">Salarié</option><option value="manager">Manager</option></select></label></p>
+<fieldset id="choixMoteur"><legend><b>Moteur au lancement</b></legend>
+<div class="moteurs">
+<label class="moteur-option"><input type="radio" name="moteur" value="local" checked><b>Socle local</b><small>Sans IA ni API externe. Faits cités et gabarits, qualité plus sobre.</small></label>
+<label class="moteur-option"><input type="radio" name="moteur" value="copilot"><b>Copilot365</b><small>Prompt prêt à coller, réponse à rapporter. Zéro clé, zéro quota Gemini.</small></label>
+</div></fieldset>
+<div id="panneauCopilot" hidden><h3>Pont Copilot365</h3>
+<p><b>1.</b> Clique « Préparer le prompt Copilot ». <b>2.</b> Colle le prompt dans Copilot365. <b>3.</b> Colle sa réponse ci-dessous, puis intègre-la : Cap EAP ajoute sommaire, graphiques, Nexus et exports.</p>
+<p><label>Prompt prêt à coller <span id="compteurPromptCopilot"></span><textarea id="promptCopilot" rows="8" readonly placeholder="Le prompt apparaîtra ici après le lancement."></textarea></label></p>
+<p><button id="copierPromptCopilot" type="button">Copier le prompt</button><button id="telechargerPromptCopilot" type="button">Télécharger le prompt (.txt)</button></p>
+<p><label>Réponse de Copilot365<textarea id="reponseCopilot" rows="8" placeholder="Colle ici la réponse complète de Copilot365…"></textarea></label></p>
+<p><button id="integrerCopilot" type="button">Intégrer la réponse au rapport</button></p></div>
+<p><button id="go" disabled>Générer le rapport</button>
+<button id="export" disabled>Exporter (PDF)</button>
+<button id="exportHtml" disabled>Exporter (HTML couleur)</button>
+<button id="exportWord" disabled>Exporter (Word)</button>
+<button id="editerFiche" disabled>Éditer la fiche A4</button></p>
+<div id="zoneFiche" hidden><p><label>Fiche A4 (Markdown, modifiable)<textarea id="ficheTexte" rows="14"></textarea></label></p>
+<p><button id="appliquerFiche" type="button">Appliquer au rapport</button></p></div>
+</section>
+<section class="carte" id="onglet-rapport" hidden><h2>Mon rapport</h2>
+<p id="rapportVide">Le rapport généré s’affichera ici, en couleur, prêt à imprimer.</p>
+<div id="rendu"></div></section></div>
+<script type="module">
+const $=id=>document.getElementById(id);
+let corpus='',rapport='',rapportPret=false,moteurRapport='',visionRapport='';
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('actif',x===b));
+ ['accueil','documents','rapport','reglages'].forEach(o=>
+  $('onglet-'+o).hidden=o!==b.dataset.onglet);}));
+$('engrenage').addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('actif'));
+ ['accueil','documents','rapport','reglages'].forEach(o=>
+  $('onglet-'+o).hidden=o!=='reglages');});
+const grille=document.createElement('div');
+grille.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch';
+const colonneGauche=document.createElement('div'),colonneDroite=document.createElement('div');
+colonneDroite.style.cssText='display:flex;flex-direction:column';colonneDroite.innerHTML='<h3>Journal</h3>';
+colonneDroite.append($('out'));
+colonneGauche.append($('avancement'),$('drop'));
+grille.append(colonneGauche,colonneDroite);
+$('onglet-documents').append(grille);
+const effacer=document.createElement('button');effacer.textContent='Tout effacer';
+effacer.onclick=async()=>{if(!confirm('Effacer documents, caches et rapport ?'))return;
+ corpus='';rapport='';rapportPret=false;moteurRapport='';visionRapport='';
+ $('rendu').innerHTML='';$('rapportVide').hidden=false;$('out').textContent='Tout effacé.';
+ $('export').disabled=true;$('exportHtml').disabled=true;$('exportWord').disabled=true;$('editerFiche').disabled=true;$('go').disabled=true;
+ $('promptCopilot').value='';$('reponseCopilot').value='';$('questionLibre').value='';
+ $('reponseLibre').innerHTML='';majMoteur();
+ const db=await idb();db.transaction('ocr','readwrite').objectStore('ocr').clear();
+ localStorage.removeItem('gemini_key');$('key').value='';
+ for(const id of ['posteActuel','posteVise','libreSalarie','libreManager']){
+  localStorage.removeItem('cap_eap_'+id);if($(id))$(id).value='';}};
+$('onglet-reglages').append(effacer);
+const corpusPret=cacheLire('dernier-corpus').then(c=>{if(c&&!corpus)corpus=c;});
+Promise.all([corpusPret,cacheLire('dernier-rapport')]).then(([,r])=>{if(r&&!rapport){rapport=r;rapportPret=true;
+ $('export').disabled=false;$('exportHtml').disabled=false;$('exportWord').disabled=false;$('editerFiche').disabled=false;
+ if(corpus)$('go').disabled=false;
+ afficherRapport();majMoteur();
+ log('Dernier rapport retrouvé dans le navigateur.');}});
+$('anneeEap').addEventListener('input',()=>{
+  const a=+$('anneeEap').value||2027;
+  $('anneeInfo').textContent='Bilan '+(a-1)+', projection '+a;});
+const plusLoin=document.createElement('div');
+plusLoin.innerHTML='<h3>4 · Recherche par mot-clé</h3>'
+ +'<p>Cherche un mot-clé dans ton dossier : extraits cités, sans IA.</p>'
+ +'<p><input id="questionLibre" style="width:75%" placeholder="Mot-clé…"> '
+ +'<button id="poserQuestion" type="button">Rechercher</button></p>'
+ +'<div id="reponseLibre"></div>'
+ +'<div id="zoneReponseCopilot" hidden><p><label>Prompt à coller dans Copilot365<textarea id="promptQuestionCopilot" rows="6" readonly style="width:100%"></textarea></label></p>'
+ +'<p><label>Réponse de Copilot365<textarea id="reponseQuestionCopilot" rows="6" style="width:100%" placeholder="Colle ici la réponse…"></textarea></label></p>'
+ +'<button id="afficherReponseCopilot" type="button">Afficher la réponse</button></div>';
+plusLoin.style.cssText='background:#f4f7fb;border-radius:12px;padding:14px 18px;margin-top:16px';
+plusLoin.style.cssText='position:fixed;top:90px;right:18px;width:320px;max-height:75vh;overflow:auto;z-index:90;background:#f4f7fb;border-radius:12px;padding:14px 18px;box-shadow:0 4px 14px #0003';
+$('onglet-rapport').insertBefore(plusLoin,$('rendu'));
+const boutonSynthese=document.createElement('button');
+boutonSynthese.textContent='Régénérer en mode Synthèse (6 chapitres)';
+boutonSynthese.onclick=()=>{
+ document.querySelectorAll('.chapitre').forEach(c=>{
+  c.checked=[0,1,5,10,11,15].includes(+c.value);});
+ modeSynthese=true;
+ document.querySelector('[data-onglet="documents"]').click();
+ log('Mode Synthèse : 6 chapitres essentiels, clique sur Générer le rapport.');};
+$('onglet-rapport').insertBefore(boutonSynthese,$('rendu'));
+document.addEventListener('click',e=>{
+ const cit=e.target.closest&&e.target.closest('.cit');if(!cit)return;
+ const m=cit.textContent.match(/\[(.+) · l\.(\d+)/);if(!m)return;
+ const piece=piecesCorpus(corpus).find(p=>p.nom===m[1].trim());
+ const ligne=piece&&piece.lignes.find(l=>l.n===+m[2]);
+ alert(ligne?m[1]+' · ligne '+m[2]+'\n\n'+ligne.texte
+  :'Extrait introuvable dans le corpus déposé.');});
+document.addEventListener('mouseup',()=>{
+ const sel=window.getSelection().toString().trim();
+ if(sel.length>10)$('questionLibre').value='Explique et vérifie ce passage : « '+sel.slice(0,500)+' »';});
+if(window.innerWidth<1100)plusLoin.querySelectorAll('p,div')
+ .forEach(e=>e.hidden=true);
+plusLoin.querySelector('h3').style.cursor='move';
+plusLoin.querySelector('h3').title='Glisser pour déplacer, double-clic pour réduire';
+plusLoin.querySelector('h3').addEventListener('dblclick',()=>{
+ const corps=plusLoin.querySelectorAll('p,div');
+ corps.forEach(e=>e.hidden=!e.hidden);});
+plusLoin.querySelector('h3').addEventListener('mousedown',e=>{
+ const dx=e.clientX-plusLoin.offsetLeft,dy=e.clientY-plusLoin.offsetTop;
+ plusLoin.style.position='fixed';plusLoin.style.float='none';plusLoin.style.zIndex=50;
+ const bouge=ev=>{plusLoin.style.left=(ev.clientX-dx)+'px';
+  plusLoin.style.top=(ev.clientY-dy)+'px';plusLoin.style.right='auto';};
+ const lache=()=>{removeEventListener('mousemove',bouge);
+  removeEventListener('mouseup',lache);};
+ addEventListener('mousemove',bouge);addEventListener('mouseup',lache);});
+const blocVision=$('vision').closest('p'),blocGo=$('go').closest('p');
+$('rendu').before($('export'),$('exportHtml'));
+colonneGauche.append(blocVision,$('choixMoteur'),$('panneauCopilot'));
+const barreGo=document.createElement('div');
+barreGo.style.cssText='position:sticky;top:64px;z-index:8;text-align:center;margin:10px 0';
+$('go').style.cssText='font-size:1.15rem;padding:.8rem 2.2rem;border-radius:999px;'
+ +'background:linear-gradient(120deg,#0b5cad,#12a594);color:#fff;border:0;cursor:pointer;'
+ +'box-shadow:0 4px 14px #0003;font-weight:bold';
+barreGo.append($('go'));
+grille.before(barreGo);
+$('key').value=localStorage.getItem('gemini_key')||'';
+$('key').addEventListener('change',()=>localStorage.setItem('gemini_key',$('key').value.trim()));
+for(const [id,cle] of [['keyGroq','groq_key'],['keyOpenRouter','openrouter_key'],
+ ['keyCloudflare','cloudflare_token'],['compteCloudflare','cloudflare_account'],['keyNvidia','nvidia_key']]){
+ $(id).value=localStorage.getItem(cle)||'';
+ $(id).addEventListener('change',()=>localStorage.setItem(cle,$(id).value.trim()));}
+function moteurChoisi(){return document.querySelector('input[name="moteur"]:checked')?.value||'gemini';}
+function majMoteur(){
+ const moteur=moteurChoisi();
+ localStorage.setItem('cap_eap_moteur',moteur);
+ $('panneauCopilot').hidden=moteur!=='copilot';
+ if(rapportPret&&moteur===moteurRapport)$('go').textContent='Parcourir le rapport';
+ else $('go').textContent=moteur==='copilot'?'Préparer le prompt Copilot':'Générer le rapport';}
+const moteurSauve=localStorage.getItem('cap_eap_moteur');
+if(['gemini','local','copilot'].includes(moteurSauve))
+ document.querySelector('input[name="moteur"][value="'+moteurSauve+'"]').checked=true;
+document.querySelectorAll('input[name="moteur"]').forEach(r=>r.addEventListener('change',()=>{
+ if(rapportPret&&moteurChoisi()!==moteurRapport)rapportPret=false;
+ majMoteur();
+ log('Moteur au lancement : '+(moteurChoisi()==='gemini'?'Gemini':moteurChoisi()==='local'?'socle local, sans IA externe':'Copilot365, copier-coller')+'.');}));
+document.addEventListener('change',e=>{
+ if(rapportPret&&e.target.matches('.chapitre,#vision')){rapportPret=false;majMoteur();}});
+document.addEventListener('input',e=>{
+ if(rapportPret&&e.target.matches('#posteActuel,#posteVise,#libreSalarie,#libreManager,#anneeEap')){
+  rapportPret=false;majMoteur();}});
+majMoteur();
+let pdfjsLib=null,tesseract=null,appels=0,debutSession=0;
+const barre=(pct,texte)=>{const b=$('barreGlobale');b.hidden=false;
+ $('barreGlobaleJauge').style.width=pct+'%';
+ const s=debutSession?Math.round((performance.now()-debutSession)/1000):0;
+ $('barreGlobaleTexte').textContent=texte+' · '+s+' s';};
+const log=s=>{$('out').textContent=s+'\n'+$('out').textContent;};
+async function gonfler(buf,format){const ds=new DecompressionStream(format);
+ return new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(ds)).arrayBuffer());}
+async function zipEntrees(buf){const v=new DataView(buf),u8=new Uint8Array(buf);let e=-1;
+ for(let i=buf.byteLength-22;i>=0;i--)if(v.getUint32(i,true)===0x06054b50){e=i;break;}
+ const n=v.getUint16(e+10,true);let off=v.getUint32(e+16,true);const out=new Map();
+ for(let k=0;k<n;k++){const m=v.getUint16(off+10,true),sz=v.getUint32(off+20,true),
+ nl=v.getUint16(off+28,true),el=v.getUint16(off+30,true),cl=v.getUint16(off+32,true),
+ nom=new TextDecoder().decode(u8.slice(off+46,off+46+nl)),loc=v.getUint32(off+42,true),
+ d=loc+30+v.getUint16(loc+26,true)+v.getUint16(loc+28,true),brut=buf.slice(d,d+sz);
+ out.set(nom,m===8?await gonfler(brut,'deflate-raw'):new Uint8Array(brut));off+=46+nl+el+cl;}return out;}
+const xmlTexte=x=>x.replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,' ')
+ .replace(/&amp;/g,'&').replace(/[ \t]+/g,' ').split('\n').map(s=>s.trim()).filter(Boolean).join('\n');
+
+// cache OCR dans le navigateur (IndexedDB), clé = empreinte du fichier
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('assistrh-rapide',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('ocr');
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function cacheLire(cle){try{const db=await idb();
+ return await new Promise(res=>{const q=db.transaction('ocr').objectStore('ocr').get(cle);
+ q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);});}catch{return null;}}
+async function cacheEcrire(cle,texte){try{const db=await idb();
+ db.transaction('ocr','readwrite').objectStore('ocr').put(texte,cle);}catch{}}
+async function empreinte(buf){const d=await crypto.subtle.digest('SHA-256',buf);
+ return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+
+async function lirePdf(buf){
+ if(!pdfjsLib){pdfjsLib=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';}
+ const doc=await pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise,pages=[];
+ for(let i=1;i<=doc.numPages;i++){const tc=await(await doc.getPage(i)).getTextContent();
+ pages.push(tc.items.map(it=>it.str+(it.hasEOL?'\n':' ')).join(''));}
+ const texte=pages.join('\n');
+ if(texte.replace(/\s/g,'').length>=100)return texte;
+ const cle=await empreinte(buf),enCache=await cacheLire(cle);
+ if(enCache){log('OCR retrouvé dans le cache navigateur.');return enCache;}
+ // document scanné : OCR local, page par page
+ log('Document scanné détecté, OCR local en cours…');
+ if(!tesseract){const m=await import('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.esm.min.js');
+  tesseract=await (m.createWorker||m.default.createWorker)('fra');}
+ const ocr=[];
+ for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);
+  const vp=page.getViewport({scale:2});
+  const canvas=document.createElement('canvas');canvas.width=vp.width;canvas.height=vp.height;
+  await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+  const {data}=await tesseract.recognize(canvas);ocr.push(data.text);
+  log('OCR page '+i+'/'+doc.numPages);}
+ const resultat=ocr.join('\n');await cacheEcrire(cle,resultat);
+ log('OCR mis en cache pour les prochains dépôts.');return resultat;}
+async function lire(f){
+ if(/\.pdf$/i.test(f.name))return lirePdf(await f.arrayBuffer());
+ if(/\.docx$/i.test(f.name)){const z=await zipEntrees(await f.arrayBuffer());
+  return xmlTexte(new TextDecoder().decode(z.get('word/document.xml')));}
+ if(/\.xlsx$/i.test(f.name)){const z=await zipEntrees(await f.arrayBuffer()),dec=new TextDecoder();let ss=[];
+  if(z.has('xl/sharedStrings.xml'))ss=[...dec.decode(z.get('xl/sharedStrings.xml')).matchAll(/<si>([\s\S]*?)<\/si>/g)]
+   .map(m=>xmlTexte(m[1]));
+  const lignes=[];for(const[n,d]of z){if(!/^xl\/worksheets\/sheet\d+\.xml$/.test(n))continue;
+   for(const r of dec.decode(d).matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)){const c=[];
+    for(const m of r[1].matchAll(/<c([^>]*)>([\s\S]*?)<\/c>/g)){const v=(m[2].match(/<v>([\s\S]*?)<\/v>/)||[])[1]||'';
+     c.push(/t="s"/.test(m[1])?ss[+v]||'':v);}lignes.push(c.join(' ; '));}}
+  return lignes.join('\n');}
+ return f.text();}
+async function charger(liste){
+ $('out').textContent='';const blocs=[];const fichiers=[...liste];
+ debutSession=performance.now();barre(0,'Préparation des fichiers');
+ $('avancement').hidden=false;$('avancementListe').innerHTML='';
+ const etats=fichiers.map(f=>{const li=document.createElement('li');
+  li.textContent='⏳ '+f.name;$('avancementListe').append(li);return li;});
+ let faits=0;const maj=()=>{$('avancementBarre').style.width=
+  Math.round(faits/fichiers.length*100)+'%';
+  $('avancementTexte').textContent=faits+'/'+fichiers.length;};maj();
+ for(const [idx,f] of fichiers.entries()){try{
+  const cleExt='ext:'+f.name+':'+f.size+':'+f.lastModified;
+  let t=await cacheLire(cleExt);
+  if(t)log('Cache : '+f.name);
+  else{t=await lire(f);await cacheEcrire(cleExt,t);}
+  const lignes=t.split('\n').map((l,i)=>(i+1)+': '+l).join('\n');
+  blocs.push('=== PIÈCE : '+f.name+' ===\n'+lignes);
+  etats[idx].textContent='✅ '+f.name+' ('+t.length+' caractères)';
+  log('Lu : '+f.name+' ('+t.length+' caractères)');
+ }catch(e){etats[idx].textContent='❌ '+f.name+' — '+(e.message||e);
+  log('Échec : '+f.name+' — '+(e.message||e));}
+ faits++;maj();barre(Math.round(faits/fichiers.length*100),'Préparation '+faits+'/'+fichiers.length);}
+ corpus=blocs.join('\n\n');$('go').disabled=!corpus;rapportPret=false;majMoteur();
+ if(!$('nomSalarie').value.trim()){const nom=extraireNom(corpus);
+  if(nom){$('nomSalarie').value=nom;log('Nom du salarié récupéré des documents : '+nom);}}
+ log(blocs.length+' pièce(s), corpus '+corpus.length+' caractères. Prêt à générer.');}
+const CHAPITRES=[
+ ['Synthèse exécutive',false,'Poste, GF/NR, années sans EA/EP, 3 actions prioritaires.'],
+ ['Synthèse année par année',true,'2014 à 2026 : manager, bilan, objectifs et résultats chiffrés, formations, projet, RPC.'],
+ ['Critique des objectifs',true,'Tableau du dernier EA : objectif, cible, résultat, écart/statut. Puis analyse.'],
+ ['Suivi des demandes',true,'Demandes et propositions des 36 derniers mois : date, suite documentée, prochaine action.'],
+ ['Axes d’amélioration et professionnalisation',false,'Identité, diplômes, parcours, compétences, formations à prioriser.'],
+ ['Trajectoire de carrière',true,'GF, NR, échelon, ADP, RPC année par année, engagements CERNE et échéances.'],
+ ['Cohérence CV, C01 et PIF',true,'Convergences et écarts entre pièces, points à confirmer chiffrés.'],
+ ['Constats sur le management',false,'Ce que les pièces disent du management reçu et exercé, année par année.'],
+ ['Point d’étape CERNE',true,'Le CERNE est facultatif : ne le traiter que s’il est évoqué dans les pièces. Si oui, engagements, réalisations, échéances, décisions à préparer pour la dernière année. Sinon, ne rien écrire du tout sur le CERNE.'],
+ ['Tableau RPC',true,'La RPC est facultative : ne la traiter que si elle est évoquée dans les entretiens du relevé. Si elle y figure, tableau année, montant, taux, source, puis lecture. Sinon, ne rien écrire du tout sur la RPC, aucun tableau.'],
+ ['Temporal Nexus',false,'Format obligatoire : d’abord ### Historique daté du projet professionnel, en puces « - **AAAA** : mention citée », chaque mention d’évolution, passage cadre ou GF supérieur, des plus anciennes aux récentes. Puis ### Pistes de carrière — emplois projetés, en puces « - **Intitulé de l’emploi projeté** · Source (Dernier entretien / Suggestion issue du profil) · Horizon (Court terme 1-2 ans / Moyen terme 3-5 ans) : description courte de la fonction et du périmètre, citation ». Ce sont des projections d’emplois issues du profil, pas des listes d’actions ; un grade seul n’est pas un emploi. Inclure l’emploi projeté au GF supérieur et le passage cadre quand les pièces le soutiennent. Leur réalisation reste à étudier.'],
+ ['Objectifs SMART',false,'Propose 5 à 7 objectifs SMART pour 2027, en tableau : objectif, indicateur mesurable, cible chiffrée, échéance, lien PIH 2030. Pars des objectifs et résultats du dernier exercice dans le relevé (reprendre les cibles manquées avec un plan de rattrapage chiffré) et aligne chaque objectif sur une des trois priorités du Projet Industriel et Humain 2030 « Agir en grand » : 1) réseau harmonieux et robuste (20 000 km de réseau neuf par an et 15 000 km rénovés d’ici 2030, réseau pilotable, adaptation climatique) ; 2) expérience client simple et fluide (raccordement au dépannage) ; 3) aménagement électrique des territoires (plans d’optimisation locaux, investissements de 5,7 Md€ en 2025 à 6,8 Md€ en 2030), le tout fondé sur la sécurité et l’humain. Chaque objectif : Spécifique, Mesurable, Atteignable, Réaliste, Temporel, avec le point de départ cité depuis le relevé.'],
+ ['Simulation d’entretien',false,'Simule l’entretien : 10 questions probables du manager, des plus simples aux plus délicates (cibles manquées, trajectoire GF, projet, engagements), chacune avec une réponse préparée courte, chiffrée et citée, et le piège à éviter.'],
+ ['Analyse par rapport au poste actuel',false,'Analyse l’adéquation au poste actuel décrit par l’utilisateur (voir POSTE ACTUEL ci-dessous, ) : points forts, points de vigilance, leviers. Cité. Si aucun poste actuel n’est décrit, ne rien écrire du tout.'],
+ ['Écarts profil / poste visé',false,'Mesure les écarts entre le profil et le poste visé décrit par l’utilisateur (voir POSTE VISÉ ci-dessous) : tableau compétence attendue, niveau du profil, écart, action pour combler avec échéance. Si aucun poste visé n’est décrit, ne rien écrire.'],
+ ['Préparer le prochain EAP',false,'Arguments, décisions à obtenir avec échéances, questions probables et réponses préparées.'],
+ ['Vision 360° — passeport carrière',false,'Passeport carrière : identité professionnelle, trajectoire, compétences prouvées, mobilité, projet, en une page citée.']];
+
+/* CAP_EAP_PURE_START */
+const VERSION_CAP_EAP='29/12/2026 · socle local optimisé';
+const LIBELLES_MOTEUR={gemini:'Gemini (clé API)',local:'socle local, sans IA externe',copilot:'Copilot365 (copier-coller)',cascade:'cascade gratuite (Groq/OpenRouter/Cloudflare/Gemini)'};
+function piecesCorpus(corpusTexte=corpus){
+ const morceaux=String(corpusTexte||'').split(/^=== PIÈCE : (.+?) ===$/m),pieces=[];
+ for(let i=1;i<morceaux.length;i+=2){
+  const nom=morceaux[i].trim(),lignes=[];
+  String(morceaux[i+1]||'').replace(/^\n/,'').split('\n').forEach((brute,index)=>{
+   const m=brute.match(/^(\d+):\s?(.*)$/);
+   lignes.push({n:m?+m[1]:index+1,texte:m?m[2]:brute});});
+  pieces.push({nom,lignes});}
+ return pieces;}
+const nettoyerFait=s=>String(s||'')
+ .replace(/\[[^\]]*· l\.\s*\d+[^\]]*\]/g,'')
+ .replace(/\[[^\]]{0,90}\]/g,'').replace(/\s+/g,' ').trim().slice(0,520);
+/* NR : uniquement le « Déroulement de carrière » des C01.
+   L’en-tête « Temps de service » affiche le GF-NR actuel à côté de la date
+   d’entrée dans les IEG : le lire comme un point historique écrase la courbe. */
+function serieNrC01(corpusTexte=corpus){
+ const parAnnee=new Map();
+ for(const piece of piecesCorpus(corpusTexte)){
+  if(!/C01/i.test(piece.nom))continue;
+  let dansCarriere=false;
+  for(let idx=0;idx<piece.lignes.length;idx++){
+   const {texte}=piece.lignes[idx];
+   if(/déroulement de carrière/i.test(texte)){dansCarriere=true;continue;}
+   if(!dansCarriere)continue;
+   if(/^\s*\d{2}-\d{2}-\d{4}\b/.test(texte))continue; // date complète = en-tête
+   const date=texte.match(/^\s*(0[1-9]|1[0-2])-((?:19|20)\d{2})\b/);
+   if(!date)continue;
+   // PDF.js éclate le tableau : la date est sur une ligne, le GF-NR quelques
+   // lignes plus bas, avant la date suivante.
+   let gfNr=[],ligneNr=piece.lignes[idx].n;
+   for(let j=idx;j<Math.min(idx+7,piece.lignes.length);j++){
+    if(j>idx&&/^\s*(0[1-9]|1[0-2])-(?:19|20)\d{2}\b/.test(piece.lignes[j].texte))break;
+    const trouves=[...piece.lignes[j].texte.matchAll(/\b(\d{1,2})\s*-\s*(\d{2,3})\b/g)];
+    if(trouves.length){gfNr=trouves;ligneNr=piece.lignes[j].n;break;}}
+   if(!gfNr.length)continue;
+   const [,gf,nr]=gfNr[gfNr.length-1];
+   const intitule=nettoyerFait(texte.replace(/^\s*(0[1-9]|1[0-2])-(?:19|20)\d{2}\b/,'')
+     .replace(/\b\d{1,2}\s*-\s*\d{2,3}\b/g,'')).slice(0,120);
+   const point={annee:+date[2],mois:+date[1],gf:+gf,nr:+nr,piece:piece.nom,ligne:ligneNr,intitule};
+   if(point.nr<50||point.nr>320||point.gf<1||point.gf>20)continue;
+   const existant=parAnnee.get(point.annee);
+   if(!existant||point.mois>=existant.mois)parAnnee.set(point.annee,point);}}
+ const points=[...parAnnee.values()].sort((a,b)=>a.annee-b.annee);
+ if(points.length<3)return points;
+ // Plus longue sous-suite non décroissante : un point contaminé (ex. NR actuel
+ // placé en 2003) est écarté au lieu d’aplatir toute la trajectoire.
+ const dp=points.map((p,i)=>({longueur:1,avant:-1,cout:0}));
+ for(let i=0;i<points.length;i++)for(let j=0;j<i;j++){
+  if(points[j].nr>points[i].nr)continue;
+  const saut=points[i].nr-points[j].nr;
+  if(saut>60+12*(points[i].annee-points[j].annee))continue;
+  const candidat={longueur:dp[j].longueur+1,avant:j,cout:dp[j].cout+saut};
+  if(candidat.longueur>dp[i].longueur
+   ||(candidat.longueur===dp[i].longueur&&candidat.cout<dp[i].cout))dp[i]=candidat;}
+ let fin=0;
+ dp.forEach((d,i)=>{if(d.longueur>dp[fin].longueur)fin=i;});
+ const retenus=[];
+ for(let i=fin;i>=0;i=dp[i].avant)retenus.unshift(points[i]);
+ return retenus;}
+function situationC01(corpusTexte=corpus){
+ let situation=null;
+ for(const piece of piecesCorpus(corpusTexte)){
+  if(!/C01/i.test(piece.nom))continue;
+  for(let i=0;i<piece.lignes.length;i++){
+   if(!/entrée dans les ieg/i.test(piece.lignes[i].texte))continue;
+   for(let j=Math.max(0,i-3);j<Math.min(i+4,piece.lignes.length);j++){
+    const m=piece.lignes[j].texte.match(/\b\d{2}-\d{2}-((?:19|20)\d{2})\b[^]*?\b(\d{1,2})\s*-\s*(\d{2,3})\b\s+(\d{1,2})\b/);
+    if(m){situation={entree:+m[1],gf:+m[2],nr:+m[3],echelon:+m[4],
+     piece:piece.nom,ligne:piece.lignes[j].n};break;}}}}
+ return situation;}
+function anneeNaissanceC01(corpusTexte=corpus){
+ for(const piece of piecesCorpus(corpusTexte)){
+  if(!/C01/i.test(piece.nom))continue;
+  for(let i=0;i<piece.lignes.length;i++){
+   const texte=piece.lignes[i].texte;
+   const m=texte.match(/\b\d{2}-\d{2}-((?:19|20)\d{2})\b[^]*statutaire/i)
+    ||(/date de naissance/i.test(texte)
+     ?(piece.lignes[i-1]?.texte+' '+texte).match(/\b\d{2}-\d{2}-((?:19|20)\d{2})\b/)
+     :null);
+   if(m)return +m[1];}}
+ return null;}
+function serieRpc(corpusTexte=corpus){
+ const parAnnee=new Map();
+ for(const piece of piecesCorpus(corpusTexte)){
+  const recap=/rpc/i.test(piece.nom)
+   ||piece.lignes.some(l=>/année perception|montant.*rpc|rpc.*montant/i.test(l.texte));
+  if(!recap)continue;
+  for(const {n,texte} of piece.lignes){
+   const m=texte.match(/^\s*(20\d{2})\s*[;|\t]\s*(\d[\d\s]{2,6})\b/);
+   if(!m)continue;
+   const montant=+m[2].replace(/\s/g,'');
+   if(montant>=100&&montant<=20000&&+m[1]<=new Date().getFullYear())
+    parAnnee.set(+m[1],{annee:+m[1],montant,piece:piece.nom,ligne:n});}}
+ if(!parAnnee.size){
+  for(const piece of piecesCorpus(corpusTexte))for(const {n,texte} of piece.lignes){
+   if(!/rpc/i.test(texte)||!/€|euros/i.test(texte))continue;
+   const y=(texte.match(/\b(20\d{2})\b/)||[])[1];
+   const m=(texte.match(/(\d[\d\s]{2,6})\s*(?:€|euros)/i)||[])[1];
+   if(y&&m){const v=+m.replace(/\s/g,'');
+    if(v>=100&&v<=20000&&+y<=new Date().getFullYear()
+     &&(!parAnnee.has(+y)||v>parAnnee.get(+y).montant))
+     parAnnee.set(+y,{annee:+y,montant:v,piece:piece.nom,ligne:n});}}}
+ return [...parAnnee.values()].sort((a,b)=>a.annee-b.annee);}
+function tableauRpcTexte(corpusTexte=corpus){
+ const points=serieRpc(corpusTexte);
+ if(!points.length)return '';
+ return 'RPC PERÇUE, EXTRAITE DU RÉCAPITULATIF (données structurées, à utiliser telles quelles)\n'
+  +points.map(p=>'- '+p.annee+' : '+p.montant+' € ['+p.piece+' · l.'+p.ligne+']').join('\n');}
+function tableauNrTexte(corpusTexte=corpus){
+ const points=serieNrC01(corpusTexte),situation=situationC01(corpusTexte);
+ if(!points.length)return '';
+ return 'TRAJECTOIRE GF/NR EXTRAITE DES C01 (données structurées, à utiliser telles quelles)\n'
+  +(situation?'Situation à la dernière C01 : GF '+situation.gf+', NR '+situation.nr
+   +', échelon '+String(situation.echelon).padStart(2,'0')
+   +' ['+situation.piece+' · l.'+situation.ligne+']\n':'')
+  +points.map(p=>'- '+String(p.mois).padStart(2,'0')+'-'+p.annee+' : GF '+p.gf+', NR '+p.nr
+   +' ['+p.piece+' · l.'+p.ligne+']').join('\n');}
+function anneeFait(texte,nomPiece){
+ const annees=[...String(texte).matchAll(/\b(19\d{2}|20[0-3]\d)\b/g)].map(m=>+m[1])
+  .filter(y=>y>=1990&&y<=2035);
+ if(annees.length)return annees[0];
+ const dansNom=String(nomPiece).match(/\b(19\d{2}|20[0-3]\d)\b/);
+ return dansNom?+dansNom[1]:null;}
+function scoreFait(texte){
+ const t=texte.toLowerCase();let score=0;
+ const regles=[
+  [/objectif|cible|résultat|atteint|dépassé|écart|évaluation|appréciation/,4],
+  [/passage cadre|gf supérieur|groupe fonctionnel|\bgf\s?\d|\bnr\s?\d|échelon|avancement|reconnaissance/,5],
+  [/projet professionnel|évolution|mobilité|mutation|affectation|postulation|carrière/,4],
+  [/formation|diplôme|compétence|professionnalisation|pif|certification/,3],
+  [/demande|souhait|proposition|engagement|décision|échéance|jalon/,4],
+  [/manager|management|encadrement|animation|tuteur|équipe/,3],
+  [/poste|périmètre|mission|responsabilité|activité/,3],
+  [/rpc|rpcm|cerne|adp/,5],
+  [/point fort|point faible|axe d’amélioration|axe d'amélioration|vigilance/,4],
+  [/sécurité|prévention|client|qualité|pilotage|indicateur|performance/,2]];
+ for(const [re,poids] of regles)if(re.test(t))score+=poids;
+ if(/copyright|moment privilégié|systèmes d'informations ressources humaines|mes reportings rh|cliquez|page \d+\/\d+/i.test(t))score-=12;
+ if(/data analyst|power bi|pilotage|indicateur|performance|contribution|réalisation/i.test(t))score+=3;
+ if(/souhait|projet professionnel|passage cadre|gf supérieur|cerne/i.test(t))score+=2;
+ if(/\b(19\d{2}|20[0-3]\d)\b/.test(t))score+=2;
+ if(/\d+\s*(%|€|jours?|mois|ans?|km|clients?|dossiers?|capsules?)/i.test(t))score+=2;
+ if(t.length>=45&&t.length<=420)score+=1;
+ return score;}
+function faitsLocaux(corpusTexte=corpus,limite=1100){
+ const tous=[],vus=new Set();
+ piecesCorpus(corpusTexte).forEach((piece,ordrePiece)=>{
+  let dansCarriere=false;
+  piece.lignes.forEach(({n,texte},idxLigne)=>{
+   if(/déroulement de carrière/i.test(texte))dansCarriere=true;
+   let propre=nettoyerFait(texte);
+   // Recoller les lignes de continuation PDF : phrase incomplète sans ponctuation finale
+   for(let suite=1;suite<=2&&propre.length>40&&!/[.!?:;»)]$/.test(propre)
+     &&idxLigne+suite<piece.lignes.length;suite++){
+    const suivante=nettoyerFait(piece.lignes[idxLigne+suite].texte);
+    if(suivante.length<8||/^\d{2}-\d{4}\b/.test(suivante))break;
+    propre+=' '+suivante;}
+   let score=scoreFait(propre);
+   if(/C01/i.test(piece.nom)&&dansCarriere){
+    const date=texte.match(/^\s*(0[1-9]|1[0-2])-((?:19|20)\d{2})\b/);
+    const gfNr=[...texte.matchAll(/\b(\d{1,2})\s*-\s*(\d{2,3})\b/g)];
+    if(date&&gfNr.length){
+     const [,gf,nr]=gfNr[gfNr.length-1];
+     propre='Mutation / évolution de carrière '+date[1]+'-'+date[2]+' : GF '+gf+', NR '+nr+'. '+propre;
+     score=14;}}
+   if(propre.length<14||/^[\d\s.,;:+\-/()]+$/.test(propre))return;
+   if(score<4)return;
+   const annee=anneeFait(propre,piece.nom);
+   const cle=(annee||'')+'|'+propre.toLowerCase();
+   if(vus.has(cle))return;vus.add(cle);
+   tous.push({piece:piece.nom,ligne:n,texte:propre,annee,score,ordrePiece,
+    citation:'['+piece.nom+' · l.'+n+']'});});});
+ for(const point of serieNrC01(corpusTexte)){
+  const texte='Mutation / évolution de carrière '+String(point.mois).padStart(2,'0')+'-'+point.annee
+   +' : GF '+point.gf+', NR '+point.nr
+   +(point.intitule?' — '+point.intitule:'')+'.';
+  const cle=point.annee+'|'+texte.toLowerCase();
+  if(vus.has(cle))continue;vus.add(cle);
+  tous.push({piece:point.piece,ligne:point.ligne,texte,annee:point.annee,score:14,
+   ordrePiece:0,citation:'['+point.piece+' · l.'+point.ligne+']'});}
+ for(const point of serieRpc(corpusTexte)){
+  const texte='RPC perçue '+point.annee+' : '+point.montant+' €.';
+  tous.push({piece:point.piece,ligne:point.ligne,texte,annee:point.annee,score:14,
+   ordrePiece:0,citation:'['+point.piece+' · l.'+point.ligne+']'});}
+ const situation=situationC01(corpusTexte);
+ if(situation){
+  const texte='Situation à la dernière C01 : GF '+situation.gf+', NR '+situation.nr
+   +', échelon '+String(situation.echelon).padStart(2,'0')+'.';
+  tous.push({piece:situation.piece,ligne:situation.ligne,texte,annee:null,score:15,
+   ordrePiece:0,citation:'['+situation.piece+' · l.'+situation.ligne+']'});}
+ return tous.sort((a,b)=>b.score-a.score||a.ordrePiece-b.ordrePiece||a.ligne-b.ligne)
+  .slice(0,limite)
+  .sort((a,b)=>a.ordrePiece-b.ordrePiece||a.ligne-b.ligne);}
+function releveLocalTexte(faits){
+ const parPiece=new Map();
+ for(const fait of faits){
+  if(!parPiece.has(fait.piece))parPiece.set(fait.piece,[]);
+  parPiece.get(fait.piece).push(fait);}
+ return [...parPiece.entries()].map(([piece,liste])=>
+  '=== '+piece+' ===\n'+liste.map(f=>'- '+(f.annee?f.annee+' · ':'')+f.texte+' '+f.citation).join('\n'))
+  .join('\n\n');}
+/* Prompt Copilot : limite dure 128 000 caractères côté Copilot.
+   Relevé compact : faits sélectionnés en diversité, citations en codes courts
+   [P3 · l.46] avec l’index des pièces une seule fois. */
+function codesPieces(corpusTexte=corpus){
+ const codes=new Map();
+ piecesCorpus(corpusTexte).forEach((piece,i)=>codes.set(piece.nom,'P'+(i+1)));
+ return codes;}
+function faitsCompacts(faits,limite=420){
+ const parScore=[...faits].sort((a,b)=>b.score-a.score||a.ordrePiece-b.ordrePiece||a.ligne-b.ligne);
+ const retenus=[],parPiece=new Map(),parAnnee=new Map();
+ for(const fait of parScore){
+  if(retenus.length>=limite)break;
+  const np=parPiece.get(fait.piece)||0,na=fait.annee?(parAnnee.get(fait.annee)||0):0;
+  if(np>=34)continue;
+  if(fait.annee&&na>=52&&fait.score<12)continue;
+  retenus.push(fait);parPiece.set(fait.piece,np+1);
+  if(fait.annee)parAnnee.set(fait.annee,na+1);}
+ return retenus.sort((a,b)=>a.ordrePiece-b.ordrePiece||a.ligne-b.ligne);}
+function releveCompactTexte(faits,corpusTexte=corpus){
+ const codes=codesPieces(corpusTexte);
+ const index=[...codes.entries()].map(([nom,code])=>code+' = '+nom).join('\n');
+ const lignes=faits.map(f=>'- '+(f.annee?f.annee+' · ':'')
+  +f.texte.slice(0,240)+' ['+(codes.get(f.piece)||f.piece)+' · l.'+f.ligne+']');
+ return 'INDEX DES PIÈCES (citations en codes courts)\n'+index+'\n\nFAITS CITÉS\n'+lignes.join('\n');}
+function cleFait(texte){
+ return texte.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(m=>m.length>3).slice(0,9).join(' ');}
+function faitsParMots(faits,regex,max=30,ordre='recent'){
+ const liste=faits.filter(f=>regex.test(f.texte+' '+f.piece));
+ liste.sort((a,b)=>{
+  const ya=a.annee||0,yb=b.annee||0;
+  return ordre==='ancien'?ya-yb||b.score-a.score:yb-ya||b.score-a.score;});
+ const vus=new Set(),parPiece=new Map(),choisis=[];
+ for(const f of liste){
+  const cle=cleFait(f.texte);
+  if(cle&&vus.has(cle))continue;
+  const n=parPiece.get(f.piece)||0;
+  if(n>=7&&choisis.length<max-3)continue;
+  vus.add(cle);parPiece.set(f.piece,n+1);choisis.push(f);
+  if(choisis.length>=max)break;}
+ return choisis;}
+const pucesFaits=(faits,max=25)=>faits.slice(0,max).map(f=>'- '+f.texte+' '+f.citation).join('\n');
+function contexteSaisie(){
+ return {vision:$('vision')?.value||'salarie',annee:+$('anneeEap')?.value||2027,
+  nom:$('nomSalarie')?.value.trim()||'',posteActuel:$('posteActuel')?.value.trim()||'',
+  posteVise:$('posteVise')?.value.trim()||'',libreSalarie:$('libreSalarie')?.value.trim()||'',
+  libreManager:$('libreManager')?.value.trim()||'',synthese:typeof modeSynthese!=='undefined'&&modeSynthese};}
+function extraireNom(corpusTexte){
+ const texte=String(corpusTexte||'');
+ const titre=s=>s.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+ const emplois=/technique|gestion|données|donnees|chargé|charge|expert|agent|appui|management|réseau|reseau|projet|attaché|attache/i;
+ // Nom de pièce accentué : Prénom NOM
+ for(const piece of piecesCorpus(texte)){
+  const m=piece.nom.match(/(?:^|[_ -])([A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’-]{2,})\s+([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’-]{2,})\b/);
+  if(m&&!emplois.test(m[1]+' '+m[2]))return m[1]+' '+m[2];}
+ // C01 et en-têtes RH : NOM PRENOM (NNI)
+ const nni=texte.match(/\b([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’-]{2,})\s+([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’-]{2,})\s*\([A-Z]\d{4,}\)/);
+ if(nni&&!emplois.test(nni[1]+' '+nni[2]))return titre(nni[2])+' '+nni[1];
+ // Noms de pièces : PRENOM NOM (NNI)
+ for(const piece of piecesCorpus(texte)){
+  const m=piece.nom.match(/\b([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’-]{2,})\s+([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’-]{2,})\s*\([A-Z]\d{4,}\)/);
+  if(m&&!emplois.test(m[1]+' '+m[2]))return titre(m[1])+' '+m[2];}
+ const etiquette=texte.match(/(?:nom(?:\s+du)?\s+salarié|salarié|collaborateur)\s*[:\-]\s*([A-ZÀ-ÖØ-Þ][\p{L}'’-]+(?:\s+[A-ZÀ-ÖØ-Þ][\p{L}'’-]+){1,3})/iu);
+ if(etiquette&&!emplois.test(etiquette[1]))return nettoyerFait(etiquette[1]).slice(0,80);
+ const motif=texte.slice(0,30000).match(/\b([A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ'’-]{2,})\s+([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’-]{2,})\b/);
+ return motif&&!emplois.test(motif[1]+' '+motif[2])?motif[1]+' '+motif[2]:'';}
+function statutFait(texte){
+ if(/non atteint|pas atteint|insuffisant|en retard/i.test(texte))return 'Non atteint / en retard';
+ if(/partiellement|en cours|à poursuivre/i.test(texte))return 'Partiellement atteint';
+ if(/dépassé|au-delà/i.test(texte))return 'Dépassé';
+ if(/\batteint\b|réalisé|validé|conforme/i.test(texte))return 'Atteint';
+ return 'À qualifier';}
+function objectifsStruct(faits){
+ return faitsParMots(faits.filter(f=>f.annee),/objectif|cible|résultat|atteint|dépassé/i,60)
+  .map(f=>({...f,statut:statutFait(f.texte)}));}
+function demandesStruct(faits){
+ return faitsParMots(faits.filter(f=>f.annee),
+  /demande|souhait|proposition|décision|échéance|jalon|postulation|projet professionnel|passage cadre|gf supérieur/i,40,'ancien');}
+function jalonsCerne(faits,corpusTexte){
+ const dates=[];
+ for(const piece of piecesCorpus(corpusTexte)){
+  if(!/cerne/i.test(piece.nom+' '+piece.lignes.slice(0,5).map(l=>l.texte).join(' ')))continue;
+  for(const {n,texte} of piece.lignes){
+   const m=texte.match(/\b(\d{1,2})\s+(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\s+(20\d{2})\b/i)
+    ||texte.match(/\b(\d{2})[\/-](\d{2})[\/-](20\d{2})\b/);
+   if(m&&/engagement|échéance|jusqu|bilan|accompagnement|signature|domaine/i.test(texte))
+    dates.push({texte:nettoyerFait(texte),citation:'['+piece.nom+' · l.'+n+']'});}}
+ const vues=new Set();
+ return dates.filter(d=>{const cle=d.texte.toLowerCase().replace(/\s+/g,' ').slice(0,90);
+  if(vues.has(cle))return false;vues.add(cle);return true;}).slice(0,12);}
+
+function incoherencesDates(corpusTexte){
+ // Croise les dates d'un même événement entre pièces, tolérance 2 mois.
+ const evenements=new Map();
+ for(const piece of piecesCorpus(corpusTexte)){
+  if(/C01/i.test(piece.nom))continue; // les C01 font foi, jamais contestées
+  for(const {n,texte} of piece.lignes){
+   const m=texte.match(/\b(\d{2})[-\/](20\d{2})\b/)
+    ||texte.match(/\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\s+(20\d{2})\b/i);
+   if(!m)continue;
+   const mois=m[1].length===2?+m[1]
+    :['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
+     .indexOf(m[1].toLowerCase())+1;
+   const cle=nettoyerFait(texte).toLowerCase()
+    .replace(/\d+/g,'').replace(/[^a-zà-ÿ ]/g,'').split(/\s+/)
+    .filter(w=>w.length>3).slice(0,6).join(' ');
+   if(cle.split(' ').length<4)continue;
+   if(/formulaire|charte|validation|validé|généré|copyright/i.test(texte))continue;
+   if(!evenements.has(cle))evenements.set(cle,[]);
+   evenements.get(cle).push({mois:+m[2]*12+mois,piece:piece.nom,ligne:n,
+    texte:nettoyerFait(texte)});}}
+ const incoherences=[];
+ for(const occurrences of evenements.values()){
+  if(new Set(occurrences.map(o=>o.piece)).size<2)continue;
+  const mois=occurrences.map(o=>o.mois);
+  if(Math.max(...mois)-Math.min(...mois)>2)
+   incoherences.push(occurrences);}
+ return incoherences.slice(0,10);}
+
+function controlesCoherence(faits,corpusTexte){
+ const controles=[];
+ const situation=situationC01(corpusTexte);
+ if(situation)controles.push('- **Situation C01** : GF '+situation.gf+', NR '+situation.nr
+  +', échelon '+String(situation.echelon).padStart(2,'0')+' ['+situation.piece+' · l.'+situation.ligne+'].');
+ const serie=serieNrC01(corpusTexte);
+ if(serie.length>1){
+  const premier=serie[0],dernier=serie[serie.length-1];
+  const monotone=serie.every((p,i)=>i===0||p.nr>=serie[i-1].nr);
+  controles.push('- **Trajectoire NR** : '+serie.length+' points, de NR '+premier.nr+' en '+premier.annee
+   +' à NR '+dernier.nr+' en '+dernier.annee+', '+(monotone?'sans régression':'avec une régression à vérifier')
+   +' ['+dernier.piece+' · l.'+dernier.ligne+'].');}
+ const rpc=serieRpc(corpusTexte);
+ if(rpc.length)controles.push('- **RPC** : '+rpc.length+' années de montants, de '+rpc[0].annee
+  +' à '+rpc[rpc.length-1].annee+' ['+rpc[rpc.length-1].piece+' · l.'+rpc[rpc.length-1].ligne+'].');
+ const types=[[/entretien|eaap|\bea\b|\bep\b/i,'Entretiens'],[/c01/i,'C01'],[/pif/i,'PIF'],
+  [/cv/i,'CV'],[/cerne/i,'CERNE'],[/rpc/i,'RPC']];
+ const pieces=piecesCorpus(corpusTexte);
+ const presents=types.filter(([r])=>pieces.some(p=>r.test(p.nom)));
+ const absents=types.filter(([r])=>!pieces.some(p=>r.test(p.nom))).map(([,n])=>n);
+ controles.push('- **Pièces présentes** : '+presents.map(([r,n])=>{
+   const piece=pieces.find(p=>r.test(p.nom));
+   return n+(piece?' ['+piece.nom+' · l.1]':'');}).join(', ')
+  +' ('+pieces.length+' pièces au total).');
+ if(absents.length)controles.push('- **Pièces non repérées dans le dépôt** : '+absents.join(', ')
+  +' — absence à confirmer avant de conclure à un écart.');
+ const managers=managersParAnnee(corpusTexte);
+ if(managers.size)controles.push('- **Managers repérés** : '+managers.size+' années couvertes, de '
+  +[...managers.entries()].sort((a,b)=>a[0]-b[0]).slice(0,3)
+   .map(([y,m])=>y+' '+m.nom+' '+m.citation).join(', ')+' à '
+  +[...managers.entries()].sort((a,b)=>a[0]-b[0]).slice(-1)
+   .map(([y,m])=>y+' '+m.nom+' '+m.citation).join('')+'.');
+ const objectifs=objectifsStruct(faits);
+ if(objectifs.length)controles.push('- **Objectifs relevés** : '+objectifs.length
+  +' mentions datées, dont '+objectifs.filter(o=>/atteint|dépassé/i.test(o.statut)).length
+  +' au statut atteint ou dépassé '
+  +objectifs.slice(0,3).map(o=>o.citation).join(' ')+'.');
+ const formations=faits.filter(f=>/formation|certification/i.test(f.texte)&&f.annee);
+ if(formations.length)controles.push('- **Formations mentionnées** : '+formations.length
+  +' faits datés, de '+Math.min(...formations.map(f=>f.annee))+' à '
+  +Math.max(...formations.map(f=>f.annee))+' '
+  +formations.slice(0,3).map(f=>f.citation).join(' ')+'.');
+ const annees=[...new Set(faits.map(f=>f.annee).filter(Boolean))].sort((a,b)=>a-b);
+ if(annees.length>2){
+  const trous=[];
+  for(let y=annees[0];y<=annees[annees.length-1];y++)if(!annees.includes(y))trous.push(y);
+  if(trous.length)controles.push('- **Années sans fait daté relevé** : '+trous.join(', ')+'.');}
+ return controles;}
+function managersParAnnee(corpusTexte){
+ const parAnnee=new Map();
+ const propreNom=n=>n.replace(/\s+/g,' ').trim()
+  .replace(/\b([A-ZÀ-ÖØ-Þ]{2,})\b/g,m=>m.charAt(0)+m.slice(1).toLowerCase());
+ for(const piece of piecesCorpus(corpusTexte)){
+  const anneePiece=+(piece.nom.match(/(20\d{2})/)||[])[1];
+  if(!anneePiece)continue;
+  const lignes=piece.lignes;
+  const ajouter=(nom,n)=>{
+   nom=propreNom(nom);
+   if(!nom||/^(UM|DR|Enedis|EDF)\b/i.test(nom)||nom.split(' ').length<2)return;
+   if(!parAnnee.has(anneePiece))parAnnee.set(anneePiece,
+    {nom,citation:'['+piece.nom+' · l.'+n+']'});};
+  for(let i=0;i<lignes.length;i++){
+   const {n,texte}=lignes[i];
+   let m=texte.match(/responsable\s*:\s*([A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ' -]{3,40}?)\s*\([A-Z]\d+\)/i)
+    ||texte.match(/entretien réalisé par\s*:?\s*([A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ' -]{3,40})/i);
+   if(m){ajouter(m[1],n);continue;}
+   m=texte.match(/nom et prénom du n\+1\s+([A-ZÀ-ÖØ-Þ]{2,}(?:\s+[A-ZÀ-ÖØ-Þ]{2,}){1,3})/i);
+   if(m&&!/^UM\b/.test(m[1])){ajouter(m[1],n);continue;}
+   if(/nom et prénom du n\+1/i.test(texte)){
+    for(let j=i+1;j<=Math.min(i+3,lignes.length-1);j++){
+     const t=lignes[j].texte.trim();
+     if(/^[A-ZÀ-ÖØ-Þ]{2,}(\s+[A-ZÀ-ÖØ-Þ]{2,}){1,3}$/.test(t)&&!/^UM\b/.test(t)){
+      ajouter(t,lignes[j].n);break;}}}
+   if(/^responsable\s*:?\s*$/i.test(texte)||/personne menant l['’]entretien/i.test(texte)){
+    for(let j=i+1;j<=Math.min(i+3,lignes.length-1);j++){
+     const t=lignes[j].texte.trim();
+     const mr=t.match(/^(?:responsable\s*:\s*)?([A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ' -]{3,40}?)(?:\s*\([A-Z]\d+\))?$/i);
+     if(mr&&mr[1].trim().split(' ').length>=2){ajouter(mr[1],lignes[j].n);break;}}}
+   if(/^SALARIE\s+MANAGER/i.test(texte)){
+    let nom=null,prenom=null;
+    for(let j=i+1;j<=Math.min(i+14,lignes.length-1);j++){
+     const t=lignes[j].texte;
+     const mn=t.match(/Nom\s+\S+\s+Nom\s+([A-ZÀ-ÖØ-Þ' -]+)/i);
+     const mp=t.match(/Prénom\s+\S+\s+Prénom\s+([A-ZÀ-ÖØ-Þ' -]+)/i);
+     if(mn)nom=mn[1].trim();
+     if(mp)prenom=mp[1].trim();}
+    if(nom&&prenom)ajouter(nom+' '+prenom,n);}}}
+ return parAnnee;}
+function tableauManagersTexte(corpusTexte=corpus){
+ const managers=managersParAnnee(corpusTexte);
+ if(!managers.size)return '';
+ return 'MANAGERS PAR ANNÉE, EXTRAITS DES ENTRETIENS (données structurées, à utiliser telles quelles)\n'
+  +[...managers.entries()].sort((a,b)=>a[0]-b[0])
+   .map(([y,m])=>'- '+y+' : '+m.nom+' '+m.citation).join('\n');}
+
+function analyserPoste(texteDeclare,faits){
+ const themes=[['Analyse de données et reporting',/données|reporting|indicateur|analyse|insight|performance/i],
+  ['Pilotage et supervision',/pilotage|supervision|programmation|coordination|suivi/i],
+  ['Qualité de fourniture et client',/qualité de fourniture|client|délai|réclamation/i],
+  ['QVT et conditions de travail du salarié',/qvt|qualité de vie|charge de travail|équilibre|santé|télétravail/i],
+  ['Management et animation',/management|animation|encadrement|équipe|appui|accompagnement/i],
+  ['Technique réseau',/réseau|technique|intervention|exploitation|hypervision/i],
+  ['Projet et innovation',/projet|innovation|modélis|optimis|transformation/i],
+  ['Sécurité',/sécurité|prévention/i]];
+ const lignesDeclarees=String(texteDeclare).split(/\n|·|•|- /)
+  .map(l=>nettoyerFait(l)).filter(l=>l.length>25).slice(0,8);
+ const lignes=themes.map(([nom,regex])=>{
+  const attendu=regex.test(texteDeclare);
+  const preuves=faitsParMots(faits,regex,3);
+  return {nom,attendu,preuves};}).filter(t=>t.attendu||t.preuves.length);
+ return {lignesDeclarees,lignes};}
+
+function chapitreLocal(index,vision,faits,corpusTexte,ctx){
+ const annee=ctx.annee,bilan=annee-1;
+ const intros=[
+  'Situation, réalisations récentes et projet : l’essentiel en une page.',
+  'Chaque année : le manager, les thèmes dominants et les faits cités.',
+  'Objectifs relevés dans les pièces, statut calculé et questions de critique.',
+  'Demandes et échéances, du plus ancien au plus récent, récurrences comprises.',
+  'Compétences, formations et axes de professionnalisation relevés.',
+  'Repères de trajectoire, du plus ancien au plus récent.',
+  'Contrôles déterministes entre CV, C01, PIF et pièces du dossier.',
+  'Managers par année, management reçu et exercé.',
+  'Engagements et jalons CERNE datés.',
+  'Montants RPC par année et constats calculés.',
+  'Historique daté du projet et emplois projetés.',
+  'Objectifs proposés à partir des thèmes réels du dossier, à valider.',
+  'Questions probables, réponses préparées et pièges à éviter.',
+  'Adéquation au poste actuel déclaré.',
+  'Écarts entre le profil et le poste visé déclaré.',
+  'Arguments, décisions à obtenir et checklist de préparation.'];
+ const intro=(vision==='manager'?'Lecture manager. ':'')+(intros[index]||'');
+ const section=(titre,liste,max=25)=>liste.length
+  ?'### '+titre+'\n\n'+pucesFaits(liste,max)
+  :'### '+titre+'\n\n- À confirmer : aucun fait explicite relevé dans les pièces pour ce point.';
+ if(index===0){
+  const situation=situationC01(corpusTexte);
+  const rpc=serieRpc(corpusTexte);
+  const recents=faits.filter(f=>!f.annee||f.annee>=bilan-2);
+  const realisations=faitsParMots(recents,/résultat|atteint|réalisation|contribution|pilotage|performance/i,8);
+  const projet=faitsParMots(faits,/passage cadre|gf supérieur|projet professionnel|mobilité/i,6);
+  const lignes=[];
+  if(situation)lignes.push('- **Situation** : GF '+situation.gf+', NR '+situation.nr+', échelon '
+   +String(situation.echelon).padStart(2,'0')+' ['+situation.piece+' · l.'+situation.ligne+'].');
+  if(rpc.length)lignes.push('- **RPC** : '+rpc.length+' années documentées, dernière valeur '
+   +rpc[rpc.length-1].montant+' € en '+rpc[rpc.length-1].annee
+   +' ['+rpc[rpc.length-1].piece+' · l.'+rpc[rpc.length-1].ligne+'].');
+  return intro+'\n\n### Situation et repères\n\n'+(lignes.join('\n')||'- À confirmer : situation non relevée dans les pièces.')
+   +'\n\n'+section('Réalisations et faits saillants récents',realisations,8)
+   +'\n\n'+section('Projet professionnel : mentions récentes',projet,6)
+   +'\n\n### À préparer en priorité\n\n- Choisir trois décisions à obtenir, avec une échéance pour chacune.\n- Préparer les écarts entre objectifs, résultats et moyens.\n- Relire les chiffres cités avant l’entretien.';}
+ if(index===1){
+  const parAnnee=new Map();
+  for(const f of faits){if(!f.annee||f.annee<2014||f.annee>bilan)continue;
+   if(!parAnnee.has(f.annee))parAnnee.set(f.annee,[]);parAnnee.get(f.annee).push(f);}
+  if(!parAnnee.size)return intro+'\n\n- À confirmer : aucune année exploitable relevée dans les pièces.';
+  const managers=managersParAnnee(corpusTexte);
+  const entrees=[...parAnnee.entries()].sort((a,b)=>a[0]-b[0]);
+  const sansManager=entrees.filter(([y])=>!managersParAnnee(corpusTexte).get(y)).map(([y])=>y);
+  return intro+'\n\n'
+   +(sansManager.length?'Années sans entretien repéré dans les pièces : '+sansManager.join(', ')
+     +' — faits regroupés dans les années voisines ci-dessous.\n\n':'')
+   +entrees.filter(([y,liste])=>managersParAnnee(corpusTexte).get(y)||liste.length>=4)
+   .map(([y,liste])=>{
+   const manager=managers.get(y);
+   const themes=[[/objectif|résultat|atteint/i,'objectifs et résultats'],
+    [/formation|compétence/i,'formation'],[/projet|passage cadre|gf supérieur/i,'projet professionnel'],
+    [/pilotage|indicateur|performance/i,'pilotage'],[/management|équipe|animation/i,'management'],
+    [/rpc|reconnaissance|avancement/i,'reconnaissance'],[/cerne/i,'CERNE'],
+    [/sécurité|client|qualité/i,'sécurité et qualité']]
+    .filter(([r])=>liste.some(f=>r.test(f.texte))).map(([,n])=>n).slice(0,3);
+   return '### '+y+(manager?' — manager : '+manager.nom:'')+'\n\n'
+    +(manager?'- **Manager de l’année** : '+manager.nom+' '+manager.citation+'\n':'')
+    +pucesFaits(faitsParMots(liste,/./,ctx.synthese?3:5),ctx.synthese?3:5);}).join('\n\n');}
+ if(index===2){
+  const objectifs=objectifsStruct(faits);
+  const parStatut={};
+  for(const o of objectifs)parStatut[o.statut]=(parStatut[o.statut]||0)+1;
+  const constats=Object.entries(parStatut).map(([k,v])=>'- **'+k+'** : '+v+' mention(s) relevée(s).').join('\n');
+  const tableau=objectifs.length
+   ?'### Objectifs, cibles et résultats relevés\n\n| Année | Statut relevé | Chiffres relevés | Fait cité |\n|---:|---|---|---|\n'
+    +objectifs.slice(0,20).map(o=>{
+      const chiffres=[...o.texte.matchAll(/\d+(?:[.,]\d+)?\s*(?:%|€|jours?|mois|km|clients?|dossiers?|capsules?|heures?|semaines?|points?)?\b/gi)].filter(m=>!/^(19|20)\d{2}$/.test(m[0].trim()))
+       .map(m=>m[0]).slice(0,4).join(', ')||'—';
+      return '| '+o.annee+' | '+o.statut+' | '+chiffres+' | '+o.texte.replace(/\|/g,'/')+' '+o.citation+' |';}).join('\n')
+   :section('Objectifs, cibles et résultats relevés',[],0);
+  return intro+'\n\n'+tableau
+   +'\n\n### Constats calculés\n\n'+(constats||'- Aucun statut explicite relevé.')
+   +'\n\n### Questions de critique\n\n- La cible était-elle mesurable et datée ?\n- L’écart vient-il du résultat, des moyens ou du périmètre ?\n- Quelle cible reprendre, ajuster ou abandonner pour '+annee+' ?';}
+ if(index===3){
+  const demandes=demandesStruct(faits);
+  const themes=[[/passage cadre|gf supérieur/i,'Évolution / passage cadre'],
+   [/formation|certification/i,'Formation'],[/mobilité|mutation|poste/i,'Mobilité / poste'],
+   [/rpc|reconnaissance|avancement|nr\b/i,'Reconnaissance'],[/cerne/i,'CERNE']];
+  const recurrences=themes.map(([r,nom])=>{
+   const annees=[...new Set(demandes.filter(d=>r.test(d.texte)).map(d=>d.annee))].sort();
+   return annees.length?'- **'+nom+'** : évoqué en '+annees.join(', ')+'.':null;}).filter(Boolean);
+  return intro+'\n\n'+section('Demandes, propositions et échéances, du plus ancien au plus récent',demandes,30)
+   +'\n\n### Récurrences relevées\n\n'+(recurrences.join('\n')||'- Aucune récurrence nette relevée.')
+   +'\n\n### À trancher\n\n- Quelles demandes anciennes sont closes, lesquelles restent ouvertes ?\n- Quelle décision datée obtenir cette année ?';}
+ if(index===4)return intro+'\n\n'+section('Compétences, formations et professionnalisation',
+  faitsParMots(faits,/formation|diplôme|compétence|professionnalisation|pif|certification|point faible|axe d’amélioration|axe d'amélioration/i,35),35);
+ if(index===5){
+  const mutations=faits.filter(f=>/Mutation \/ évolution de carrière/.test(f.texte))
+   .sort((a,b)=>(a.annee||0)-(b.annee||0));
+  const autres=faitsParMots(faits,/avancement|reconnaissance|rpc|cerne|adp|mobilité|passage cadre|gf supérieur/i,20,'ancien');
+  return intro+'\n\n### Mutations et évolutions (intitulés C01, du plus ancien au plus récent)\n\n'
+   +(mutations.length?mutations.map(f=>'- '+f.texte+' '+f.citation).join('\n')
+     :'- Aucune mutation repérée dans les C01 déposées.')
+   +'\n\n'+section('Autres repères',autres,20);}
+ if(index===6){
+  const controles=controlesCoherence(faits,corpusTexte);
+  const parPiece=new Map();
+  for(const f of faits){if(!parPiece.has(f.piece))parPiece.set(f.piece,[]);parPiece.get(f.piece).push(f);}
+  const lignes=[...parPiece.entries()].map(([piece,liste])=>{
+   const annees=liste.map(f=>f.annee).filter(Boolean);
+   const periode=annees.length?Math.min(...annees)+'–'+Math.max(...annees):'à confirmer';
+   return '| '+piece.replace(/\|/g,'/')+' | '+liste.length+' | '+periode+' |';});
+  const incoherences=controles.filter(c=>/régression|non repérées|sans fait daté/i.test(c));
+  for(const occurrences of incoherencesDates(corpusTexte))
+   incoherences.push('- **Dates divergentes (> 2 mois)** : '
+    +occurrences.map(o=>o.texte.slice(0,120)+' ['+o.piece+' · l.'+o.ligne+']').join(' ≠ ')+'.');
+  return intro+'\n\n### Incohérences relevées (tolérance : 2 mois sur les dates)\n\n'
+   +(incoherences.length?incoherences.join('\n')
+     :'- Aucune incohérence relevée entre CV, C01 et PIF dans les pièces déposées.')
+   +'\n\n### Sources effectivement exploitées\n\n| Pièce | Faits relevés | Période repérée |\n|---|---:|---|\n'
+   +lignes.join('\n')+'\n\n### Points à confirmer\n\n- Vérifier qu’un même fait repris dans plusieurs pièces garde la même date et le même chiffre.\n- Signaler toute pièce absente ou illisible avant de conclure à un écart.';}
+ if(index===7){
+  const managers=managersParAnnee(corpusTexte);
+  const tableau=managers.size
+   ?'### Managers par année\n\n| Année | Manager | Source |\n|---:|---|---|\n'
+    +[...managers.entries()].sort((a,b)=>a[0]-b[0])
+     .map(([y,m])=>'| '+y+' | '+m.nom+' | '+m.citation+' |').join('\n')+'\n\n':'';
+  return intro+'\n\n'+tableau+section('Management reçu et exercé, du plus récent au plus ancien',
+   faitsParMots(faits,/manager|management|encadrement|animation|tuteur|équipe|délégation/i,30).sort((a,b)=>(b.annee||0)-(a.annee||0)),30);}
+ if(index===8){
+  if(!/cerne/i.test(corpusTexte))return '';
+  const jalons=jalonsCerne(faits,corpusTexte);
+  return intro+'\n\n'
+   +(jalons.length?'### Jalons et échéances datés\n\n'+jalons.map(j=>'- '+j.texte+' '+j.citation).join('\n')+'\n\n':'')
+   +section('Engagements CERNE relevés',faitsParMots(faits,/cerne/i,25,'ancien'),25)
+   +'\n\n### À préparer\n\n- Où en est chaque engagement, preuve à l’appui ?\n- Quelle échéance de bilan programmer, et avec qui ?';}
+ if(index===9){
+  if(!/\brpc\b|rpcm/i.test(corpusTexte))return '';
+  const montants=new Map(serieRpc(corpusTexte).map(p=>[p.annee,
+   {v:p.montant,citation:'['+p.piece+' · l.'+p.ligne+']'}]));
+  const tableau=montants.size
+   ?'### Montants relevés\n\n| Année | Montant | Source |\n|---:|---:|---|\n'
+    +[...montants.entries()].sort((a,b)=>a[0]-b[0]).map(([y,x],i,arr)=>
+      '| '+y+' | '+x.v+' €'+(i>0&&x.v<arr[i-1][1].v*0.5?' (année partielle)':'')
+      +' | '+x.citation+' |').join('\n')
+   :'### Montants relevés\n\n- À confirmer : RPC évoquée, mais aucun montant annuel exploitable relevé.';
+  const valeurs=[...montants.entries()].sort((a,b)=>a[0]-b[0]);
+  const constatsRpc=valeurs.length>1
+   ?'\n\n### Constats calculés\n\n- **Période** : '+valeurs[0][0]+'–'+valeurs[valeurs.length-1][0]
+    +', '+valeurs.length+' années.\n- **Moyenne** : '
+    +Math.round(valeurs.reduce((a,[,x])=>a+x.v,0)/valeurs.length)+' €.\n- **Maximum** : '
+    +Math.max(...valeurs.map(([,x])=>x.v))+' € en '
+    +valeurs.reduce((a,b)=>b[1].v>a[1].v?b:a)[0]+'.'
+   :'';
+  return intro+'\n\n'+tableau+constatsRpc+'\n\n'+section('Mentions RPC',faitsParMots(faits,/rpc|rpcm/i,18,'ancien'),18);}
+ if(index===10){
+  const historique=faitsParMots(faits.filter(f=>!/déroulement de carrière/i.test(f.texte)),
+   /passage cadre|gf supérieur|projet professionnel|postulation|mobilité|évolution vers|poste de cadre/i,40,'ancien');
+  const pistes=[];
+  const catalogue=[
+   [/data analyst/i,'Data Analyst métier','Moyen terme (3-5 ans)',
+    'Poste à dimension projet et transverse marquée, analyses et appui à la décision métier.'],
+   [/power bi|modélisation|automatisation|données/i,'Expertise Data / pilotage','Court terme (1-2 ans)',
+    'Montée en compétence sur les outils de modélisation et d’automatisation, analyses proactives.'],
+   [/passage cadre|gf supérieur|poste de cadre/i,
+    ctx.posteVise?ctx.posteVise.split('\n')[0].slice(0,70):'Cadre pilotage des interventions clients',
+    'Moyen terme (3-5 ans)',
+    'Fonction cadre à périmètre élargi, GF supérieur puis passage cadre, conditions et sponsoring à instruire.'],
+   [/management|encadrement|animation d|tuteur/i,'Manager d’équipe / animation de périmètre',
+    'Horizon à confirmer','Responsabilité d’une équipe ou d’un périmètre d’intervention.'],
+   [/drone|impression 3d|innovation|nouvelles technologies/i,'Expertise en innovation technologique',
+    'Hypothèse à explorer','Cas d’usage innovants au sein de l’unité, à partir des centres d’intérêt documentés.']];
+  for(const [regex,titre,horizon,description] of catalogue){
+   let appui=faitsParMots(faits,regex,1)[0];
+   if(!appui){
+    for(const piece of piecesCorpus(corpusTexte)){
+     const ligne=piece.lignes.find(l=>regex.test(l.texte)&&nettoyerFait(l.texte).length>20);
+     if(ligne){appui={texte:nettoyerFait(ligne.texte),piece:piece.nom,
+      annee:+(piece.nom.match(/(20\d{2})/)||[])[1]||null,
+      citation:'['+piece.nom+' · l.'+ligne.n+']'};break;}}}
+   if(!appui)continue;
+   const source=appui.annee&&appui.annee>=bilan-1?'Dernier entretien'
+    :/cv/i.test(appui.piece)?'Suggestion issue du profil':'Mention du dossier';
+   pistes.push('- **'+titre+'** · '+source+' · '+horizon+' : '+description+' '+appui.citation);
+   if(pistes.length>=5)break;}
+  if(!pistes.length)pistes.push('- **Emploi projeté à définir** · Suggestion issue du profil : fonction, périmètre et horizon à construire pendant l’entretien.');
+  return intro+'\n\n### Historique daté du projet professionnel\n\n'
+   +'| Année | Mention citée |\n|---:|---|\n'
+   +historique.slice(0,25).map(f=>'| '+(f.annee||'—')+' | '
+     +f.texte.replace(/\|/g,'/').slice(0,220)+' '+f.citation+' |').join('\n')
+   +'\n\n### Pistes de carrière — emplois projetés\n\n'+pistes.join('\n')
+   +'\n\nLeur réalisation reste à étudier.';}
+ if(index===11){
+  const themes=[
+   [/sécurité|prévention|charge|équilibre|santé|qvt/i,'Préserver sa sécurité et sa santé au travail','Charge et équilibre suivis chaque mois, écarts traités sans délai','Sécurité et humain'],
+   [/pilotage|programmation|supervision|indicateur|complétude/i,'Porter le taux de complétude à 90 %','Taux de complétude à 90 % (référence 2026 : 87,5 %, cible largement atteinte à 90 %)','Réseau harmonieux et robuste'],
+   [/client|qualité|délai/i,'Améliorer la qualité et la traçabilité','100 % des actions clés tracées','Expérience client simple et fluide'],
+   [/formation|compétence|certification|professionnalisation/i,'Développer une compétence ciblée','1 parcours terminé et mis en pratique','Sécurité et humain'],
+   [/passage cadre|gf supérieur|projet professionnel/i,'Structurer le projet professionnel','3 étapes écrites et datées, validées avec le manager','Aménagement électrique des territoires'],
+   [/management|animation|équipe|tuteur/i,'Développer le périmètre d’animation','Responsabilités clarifiées et exercées','Sécurité et humain']];
+  const objectifs=[];
+  for(const [regex,titre,cible,pih] of themes){
+   const appuis=faitsParMots(faits,regex,3);
+   if(!appuis.length)continue;
+   objectifs.push({titre,cible,pih,appuis});
+   if(objectifs.length>=5)break;}
+  if(!objectifs.length)objectifs.push({titre:'Préparer le prochain EAP au fil de l’eau',
+   cible:'1 point mensuel documenté',pih:'Expérience client simple et fluide',appui:null});
+  const echeances=['31/03/','30/06/','30/09/','31/10/','31/12/'];
+  return intro+'\n\nObjectifs proposés à partir des thèmes effectivement présents dans le dossier, à valider pendant l’entretien. Les cibles sont des propositions, pas des faits. Chaque objectif est rattaché à une priorité du PIH 2030 « Agir en grand » : réseau harmonieux et robuste, expérience client simple et fluide, aménagement électrique des territoires, sur le socle sécurité et humain.\n\n'
+   +'| Objectif | Cible mesurable | Échéance | Priorité PIH 2030 |\n|---|---|---|---|\n'
+   +objectifs.map((o,i)=>'| '+(i+1)+'. '+o.titre+' | '+o.cible+' | '+echeances[i]+annee+' | '+o.pih+' |').join('\n')
+   +'\n\n### Détail des objectifs\n\n'
+   +objectifs.map((o,i)=>'### '+(i+1)+'. '+o.titre+'\n\n'
+    +'- **Spécifique** : '+o.titre.charAt(0).toLowerCase()+o.titre.slice(1)+', dans le périmètre actuel.\n'
+    +'- **Mesurable** : '+o.cible
+    +(()=>{const chiffres=(o.appuis||[]).flatMap(f=>
+       [...f.texte.matchAll(/\d+(?:[.,]\d+)?\s*%/g)].map(m=>m[0]));
+      return chiffres.length?' (référence relevée dans le dossier : '+chiffres[0]+')':'';})()+'.\n'
+    +'- **Atteignable** : moyens et appuis à confirmer avec le manager.\n'
+    +'- **Réaliste** : ancré dans le dossier : '
+    +(o.appuis&&o.appuis.length?o.appuis.map(f=>f.texte+' '+f.citation).join(' ; '):'à confirmer')+'\n'
+    +'- **Temporel** : échéance proposée le '+echeances[i]+annee+', point d’étape à mi-parcours.\n'
+    +'- **Lien PIH 2030 « Agir en grand »** : '+o.pih+'.').join('\n\n');}
+ if(index===12){
+  const categories=[
+   [/objectif|résultat|atteint/i,'Quels objectifs ont été atteints, lesquels ne l’ont pas été, et pourquoi ?'],
+   [/formation|compétence/i,'Quelle compétence avez-vous réellement développée cette année ?'],
+   [/projet|passage cadre|gf supérieur|mobilité/i,'Quel est votre projet professionnel et son horizon ?'],
+   [/demande|décision|échéance/i,'Quelles décisions attendez-vous de cet entretien ?'],
+   [/management|animation|équipe|tuteur/i,'Comment décrivez-vous votre façon de travailler avec les autres ?'],
+   [/sécurité|prévention/i,'Comment intégrez-vous la sécurité dans vos priorités ?'],
+   [/client|qualité|délai/i,'Quel progrès concret pour le client ou la qualité pouvez-vous montrer ?'],
+   [/rpc|reconnaissance|avancement/i,'Comment lisez-vous votre trajectoire et votre reconnaissance ?'],
+   [/point faible|axe d’amélioration|axe d'amélioration|professionnalisation/i,'Quel est votre principal axe d’amélioration ?'],
+   [/engagement|jalon|cerne/i,'Quels engagements prenez-vous pour '+annee+' ?']];
+  return intro+'\n\n'+categories.map(([regex,question],i)=>{
+   const appuis=faitsParMots(faits,regex,3);
+   return '### '+(i+1)+'. '+question+'\n\n'
+    +'**Réponse préparée** — '+['ouvrir par le résultat le plus récent, puis expliquer l’écart éventuel.',
+      'nommer la compétence, l’exemple daté, puis l’usage actuel.',
+      'annoncer l’emploi visé, l’horizon, puis les étapes.',
+      'formuler chaque décision attendue avec son échéance.',
+      'décrire ses faits d’animation, pas ceux des autres.',
+      'commencer par la sécurité, puis donner l’exemple.',
+      'montrer le progrès client ou qualité, chiffré.',
+      'relier trajectoire, reconnaissance et demande.',
+      'reconnaître l’axe, puis le plan en cours.',
+      'engagement, indicateur et date de point d’étape.'][i]+'\n\n'
+    +(appuis.length?appuis.map(f=>'- '+f.texte+' '+f.citation).join('\n')
+      :'- Aucun fait explicite relevé : à compléter avant l’entretien, ne pas improviser.')
+    +'\n\n**Piège à éviter** : '+['répondre sans chiffre ni date.',
+      'rester général sans exemple daté.','promettre sans moyen ni échéance.',
+      'demander sans formuler la décision attendue.','parler des autres plutôt que de ses faits.',
+      'oublier la sécurité et le client.','confondre activité et résultat.',
+      'réclamer sans relier à la trajectoire.','nier l’axe d’amélioration.',
+      's’engager sans indicateur de suivi.'][i]
+    +' **Relance probable** : « '+['Quel objectif reste ouvert, et pourquoi ?',
+      'Comment cette compétence sert-elle le poste ?','Quelle est la prochaine étape datée ?',
+      'Que se passe-t-il si la décision tarde ?','Quel retour de l’équipe le confirme ?',
+      'Quel écart sécurité reste à traiter ?','Quel indicateur client a bougé ?',
+      'Quelle reconnaissance attendez-vous exactement ?','Quel progrès mesurable depuis l’an dernier ?',
+      'Quel indicateur suivrez-vous chaque mois ?'][i]+' »';}).join('\n\n')
+   +'\n\n### Grille d’évaluation du jury (à coter pendant la simulation)\n\n'
+   +'| Critère | 1 Fragile | 3 Solide | 5 Excellent | Note /5 |\n|---|---|---|---|---:|\n'
+   +'| Faits chiffrés et cités | Généralités | Exemples datés | Chiffres + citations |  |\n'
+   +'| Projet professionnel | Flou | Emploi et horizon | Étapes datées |  |\n'
+   +'| Sécurité du salarié et QVT | Oubliée | Évoquée | Plan suivi |  |\n'
+   +'| Qualité et client | Activité décrite | Résultat montré | Indicateur en progrès |  |\n'
+   +'| Engagements 2027 | Vagues | Indicateurs | Échéances tenables |  |\n'
+   +'\nTotal : __ / 25. Seuil de préparation solide : 18/25.';}
+ if(index===13){
+  if(!ctx.posteActuel)return '';
+  const analyse=analyserPoste(ctx.posteActuel,faits);
+  return intro+'\n\n### Missions du poste actuel (déclarées)\n\n'
+   +(analyse.lignesDeclarees.length
+     ?analyse.lignesDeclarees.map(l=>'- '+l).join('\n')
+     :'- '+nettoyerFait(ctx.posteActuel).slice(0,400))
+   +'\n\n### Adéquation thème par thème\n\n'
+   +'| Thème du poste | Preuves du dossier | Adéquation estimée | Lecture |\n|---|---|---:|---|\n'
+   +analyse.lignes.map(t=>'| '+t.nom+' | '
+     +(t.preuves.length?t.preuves.map(f=>f.texte.slice(0,110)+' '+f.citation).join('<br>'):'Aucune preuve citée relevée')
+     +' | '+Math.min(95,25+t.preuves.length*25)+' % | '+(t.attendu&&t.preuves.length>=2?'Adéquation démontrée'
+       :t.attendu?'Attendu, preuves à renforcer':'Présent dans le dossier, hors description déclarée')
+     +' |').join('\n')
+   +'\n\n### À trancher\n\n- Points forts démontrés par les faits cités ci-dessus.\n'
+   +'- Thèmes attendus sans preuve suffisante : moyens et appuis à demander.\n'
+   +'- Leviers à activer en '+annee+'.';}
+ if(index===14){
+  if(!ctx.posteVise)return '';
+  const analyse=analyserPoste(ctx.posteVise,faits);
+  return intro+'\n\n### Poste visé (déclaré)\n\n'
+   +(analyse.lignesDeclarees.length
+     ?analyse.lignesDeclarees.map(l=>'- '+l).join('\n')
+     :'- '+nettoyerFait(ctx.posteVise).slice(0,400))
+   +'\n\n### Écarts thème par thème\n\n'
+   +'| Thème attendu | Preuves du dossier | Adéquation estimée | Écart | Action proposée |\n|---|---|---:|---|---|\n'
+   +analyse.lignes.filter(t=>t.attendu).map(t=>'| '+t.nom+' | '
+     +(t.preuves.length?t.preuves.map(f=>f.texte.slice(0,110)+' '+f.citation).join('<br>'):'Aucune preuve citée relevée')
+     +' | '+Math.min(95,25+t.preuves.length*25)+' % | '+(t.preuves.length>=2?'Faible, à illustrer en entretien'
+       :t.preuves.length?'Moyen, preuves à étoffer':'Fort, à construire')
+     +' | '+(t.preuves.length>=2?'Préparer deux exemples chiffrés'
+       :'Formation, mission transverse ou appui à demander, échéance à fixer')
+     +' |').join('\n')
+   +'\n\n### Lecture d’ensemble\n\n- Thèmes couverts par des preuves citées : '
+   +analyse.lignes.filter(t=>t.attendu&&t.preuves.length>=2).map(t=>t.nom).join(', ')
+   +'.\n- Thèmes à construire : '
+   +(analyse.lignes.filter(t=>t.attendu&&t.preuves.length<2).map(t=>t.nom).join(', ')||'aucun relevé')
+   +'.';}
+ if(index===16){
+  const situation=situationC01(corpusTexte);
+  const managers=managersParAnnee(corpusTexte);
+  return intro+'\n\n### Passeport carrière\n\n'
+   +'| Rubrique | Repère cité |\n|---|---|\n'
+   +(situation?'| Situation actuelle | GF '+situation.gf+', NR '+situation.nr
+     +', échelon '+String(situation.echelon).padStart(2,'0')
+     +' ['+situation.piece+' · l.'+situation.ligne+'] |\n':'')
+   +'| Managers | '+managers.size+' années couvertes, de '
+   +[...managers.entries()].sort((a,b)=>a[0]-b[0]).slice(0,1).map(([y,m])=>y+' '+m.nom).join('')
+   +' à '+[...managers.entries()].sort((a,b)=>a[0]-b[0]).slice(-1).map(([y,m])=>y+' '+m.nom+' '+m.citation).join('')+' |\n'
+   +'\n### Compétences prouvées\n\n'
+   +pucesFaits(faitsParMots(faits,/compétence|expertise|data analyst|pilotage|formation|certification/i,8),8)
+   +'\n\n### Mobilité et projet\n\n'
+   +pucesFaits(faitsParMots(faits,/mobilité|passage cadre|gf supérieur|projet professionnel|hypervision/i,8),8);}
+ if(index===15){
+  const demandes=demandesStruct(faits).slice(-15);
+  const jalons=jalonsCerne(faits,corpusTexte);
+  return intro+'\n\n'
+   +'### Arguments clés\n\n'+pucesFaits(faitsParMots(faits,/résultat|atteint|contribution|performance/i,6),6)
+   +'\n\n### Décisions à obtenir, avec échéances\n\n'
+   +(demandes.length?demandes.map(d=>'- '+d.texte+' '+d.citation).join('\n')
+     :'- À formuler : trois décisions, chacune avec une échéance.')
+   +(jalons.length?'\n\n### Échéances CERNE à programmer\n\n'+jalons.map(j=>'- '+j.texte+' '+j.citation).join('\n'):'')
+   +'\n\n### Checklist\n\n- Trois arguments chiffrés et cités.\n- Trois décisions à obtenir, chacune avec une échéance.\n- Les points à confirmer et la pièce qui les prouve.\n- Les objectifs '+annee+' et leurs indicateurs.';}
+ return intro+'\n\n'+section(CHAPITRES[index][0],faits,30);}
+function ficheLocale(vision,faits,ctx){
+ const bloc=(titre,regex,max=6)=>{
+  const liste=faitsParMots(faits,regex,max);
+  return '### '+titre+'\n\n'+(liste.length?pucesFaits(liste,max):'- À confirmer avant l’entretien.');};
+ return ['### Repères\n\n'
+  +'- **GF** : Groupe Fonctionnel, le grade.\n'
+  +'- **NR** : Niveau de Rémunération.\n'
+  +'- **C01** : fiche carrière officielle, elle fait foi pour les dates, GF et NR.\n'
+  +'- **EA / EP / EAP** : entretien annuel, entretien professionnel, entretien annuel de performance.\n'
+  +'- **CERNE** : Contrat d’Engagements Réciproques Négociés Enedis.\n'
+  +'- **RPC** : Rémunération Performance Contractualisée.\n'
+  +'- **PIF** : Plan Individuel de Formation.\n'
+  +'- **APA** : Agence Pilotage Activités.\n'
+  +'- **QVT** : Qualité de Vie au Travail.\n'
+  +'- **PIH 2030** : Projet Industriel et Humain 2030 d’Enedis, « Agir en grand ».',
+  bloc('Poste et périmètre',/poste|périmètre|mission|responsabilité|\bgf\s?\d|\bnr\s?\d/i),
+  bloc('Réalisations clés',/objectif|résultat|atteint|dépassé|réalisation/i),
+  bloc('Projet et jalons',/projet|passage cadre|gf supérieur|mobilité|formation|jalon/i),
+  bloc('Décisions à obtenir',/décision|demande|engagement|échéance/i),
+  (()=>{const recents=faits.filter(f=>!f.annee||f.annee>=(ctx.annee||2027)-3);
+   const liste=faitsParMots(recents,/à confirmer|écart|point faible|vigilance/i,6);
+   return '### À confirmer (36 derniers mois)\n\n'
+    +(liste.length?pucesFaits(liste,6):'- Rien à confirmer sur les 36 derniers mois.');})()
+  ].join('\n\n');}
+function rapportLocal(vision,choisis,faits,corpusTexte,ctx){
+ const utilisees=new Set();const chapitres=[];
+ for(const i of choisis){
+  // Nexus, SMART et simulation gardent leurs appuis même déjà cités.
+  const disponibles=[10,11,12].includes(i)?faits
+   :faits.filter(f=>!utilisees.has(f.citation));
+  const texte=chapitreLocal(i,vision,disponibles.length>40?disponibles:faits,corpusTexte,ctx);
+  if(!texte.trim())continue;
+  chapitres.push([i,texte]);
+  for(const m of texte.matchAll(/\[[^\]·]+· l\.\s*\d+\]/g))utilisees.add(m[0]);}
+ const complet='# Préparer mon EAP — Vision '+(vision==='manager'?'Manager':'Salarié')
+  +'\n\n_Moteur : '+LIBELLES_MOTEUR.local+' · Version '+VERSION_CAP_EAP+'_\n\n## Fiche A4\n\n'
+  +ficheLocale(vision,faits,ctx)+'\n\n'
+  +chapitres.map(([i,texte])=>'## '+CHAPITRES[i][0]+'\n\n'+texte).join('\n\n');
+ // Une même ligne de fait ne revient pas dans plusieurs chapitres.
+ const vues=new Map();let chapitreCourant='';
+ return complet.split('\n').filter(ligne=>{
+  if(ligne.startsWith('## '))chapitreCourant=ligne.slice(3).trim();
+  const cle=ligne.trim().toLowerCase();
+  if(cle.length<70||cle.startsWith('#')||cle.startsWith('|'))return true;
+  if(['Temporal Nexus','Objectifs SMART','Simulation d’entretien'].includes(chapitreCourant)){
+   vues.set(cle,(vues.get(cle)||0)+1);return true;}
+  const compte=vues.get(cle)||0;
+  if(compte>=2)return false;
+  vues.set(cle,compte+1);return true;}).join('\n');}
+function promptCopilot(choisis,faits,ctx,corpusTexte=corpus){
+ const effectifs=choisis.filter(i=>(i!==13||ctx.posteActuel)&&(i!==14||ctx.posteVise));
+ const visions=ctx.vision==='deux'?['salarie','manager']:[ctx.vision];
+ const blocsVisions=visions.map(vision=>
+  'VISION '+(vision==='manager'?'MANAGER':'SALARIÉ')+'\n'
+  +(vision==='manager'
+   ?'Rédige à la troisième personne, du point de vue du manager : constats, vigilance, décisions, questions.'
+   :'Rédige à la première personne, du point de vue du salarié qui prépare son entretien.')
+  +'\nCommence exactement par : # Préparer mon EAP — Vision '+(vision==='manager'?'Manager':'Salarié')
+  +'\nPuis : ## Fiche A4, avec exactement les sous-titres ### Poste et périmètre, ### Réalisations clés, ### Projet et jalons, ### Décisions à obtenir, ### À confirmer.'
+  +'\nPuis les chapitres ci-dessous, chacun sous un titre ## reprenant exactement son intitulé.').join('\n\n');
+ const chapitres=effectifs.map(i=>'- '+CHAPITRES[i][0]+' : '+CHAPITRES[i][2]).join('\n');
+ const entete='Tu prépares mon entretien annuel EAP à partir du relevé de faits cités ci-dessous.\n\n'
+  +'RÈGLES IMPÉRATIVES\n'
+  +'- Réponds uniquement en Markdown, sans préambule ni conclusion hors rapport.\n'
+  +'- N’invente aucun fait, chiffre, date, manager ou décision. Si une information manque, écris « à confirmer », uniquement pour les 36 derniers mois.\n'
+  +'- Chaque affirmation factuelle se termine par la citation fournie, en code court [P3 · l.46] ou en nom de pièce.\n'
+  +'- Utilise la trajectoire GF/NR structurée ci-dessous telle quelle ; ne mets pas GF/NR « à confirmer » si elle y figure.\n'
+  +'- Ne traite la RPC que si elle est évoquée dans le relevé ; sinon, n’écris rien du tout sur la RPC.\n'
+  +'- Ne traite le CERNE que s’il est évoqué dans le relevé ; sinon, n’écris rien du tout sur le CERNE.\n'
+  +'- Échelon d’ancienneté : entre 1 et 12 uniquement, jamais au-delà.\n'
+  +'- Année de l’EAP : '+ctx.annee+' ; bilan '+(ctx.annee-1)+', projection et objectifs SMART '+ctx.annee+'.\n'
+  +(ctx.nom?'- Salarié : '+ctx.nom+'.\n':'')
+  +'\n'+blocsVisions+'\n\nCHAPITRES À RÉDIGER\n'+chapitres
+  +'\n\nPOSTE ACTUEL DÉCLARÉ PAR L’UTILISATEUR\n'+(ctx.posteActuel||'Non décrit : ne rédige pas le chapitre correspondant.')
+  +'\n\nPOSTE VISÉ DÉCLARÉ PAR L’UTILISATEUR\n'+(ctx.posteVise||'Non décrit : ne rédige pas le chapitre correspondant.')
+  +'\n\nCHAMP LIBRE SALARIÉ\n'+(ctx.libreSalarie||'Rien.')
+  +'\n\nCHAMP LIBRE MANAGER\n'+(ctx.libreManager||'Rien.')
+  +'\nIntègre les champs libres quand ils impactent l’analyse, en les signalant comme déclarés par l’utilisateur, sans fausse citation de pièce.'
+  +(tableauNrTexte(corpusTexte)?'\n\n'+tableauNrTexte(corpusTexte):'')
+  +(tableauRpcTexte(corpusTexte)?'\n\n'+tableauRpcTexte(corpusTexte):'')
+  +(tableauManagersTexte(corpusTexte)?'\n\n'+tableauManagersTexte(corpusTexte):'')
+  +'\n\n## Constats calculés par le socle local (faits établis, ne pas mettre « à confirmer »)\n'
+  +controlesCoherence(faits,corpusTexte).join('\n')
+  +'\n- RPC : une année en chute brutale est une année partielle, pas une erreur.'
+  +'\n- Les C01 font foi pour les dates, GF et NR.'
+  +'\n\nRELEVÉ DE FAITS CITÉS, EXTRAIT LOCALEMENT DES DOCUMENTS\n\n';
+ // Plafond dur : Copilot refuse au-delà de 128 000 caractères.
+ for(const limite of [420,340,260,180,120]){
+  const prompt=entete+releveCompactTexte(faitsCompacts(faits,limite),corpusTexte);
+  if(prompt.length<=115000)return prompt;}
+ return (entete+releveCompactTexte(faitsCompacts(faits,80),corpusTexte)).slice(0,115000);}
+function normaliserRapportCopilot(texte,ctx,corpusTexte=corpus){
+ let rapportTexte=String(texte||'').trim().replace(/^```(?:markdown)?\s*/i,'').replace(/\s*```$/,'').trim();
+ // Citations en codes courts [P3 · l.46] réexpansées en noms de pièces.
+ const parCode=new Map([...codesPieces(corpusTexte).entries()].map(([nom,code])=>[code,nom]));
+ rapportTexte=rapportTexte.replace(/\b(P\d+) · l\.(\d+(?:-\d+)?)/g,(m,code,ligne)=>
+  parCode.has(code)?parCode.get(code)+' · l.'+ligne:m);
+ // Titres perdus à la copie depuis l'affichage Copilot : reconstruits depuis les titres connus.
+ const titresConnus=['Fiche A4',...CHAPITRES.map(c=>c[0])];
+ const normaliseTitre=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/\s*[:—-]\s*.*/,'').trim();
+ const parTitre=new Map(titresConnus.map(t=>[normaliseTitre(t),t]));
+ rapportTexte=rapportTexte.split('\n').map(ligne=>{
+  const t=ligne.trim().replace(/^\*\*|\*\*$/g,'');
+  if(/^#{1,6}\s/.test(t)||t.length>70)return ligne;
+  const titre=parTitre.get(normaliseTitre(t));
+  return titre&&normaliseTitre(t)===normaliseTitre(titre)?'\n## '+titre+'\n':ligne;}).join('\n');
+ rapportTexte=rapportTexte.replace(/^#{1,3}\s*Temporal Nexus\s*[:—-].*$/m,'## Temporal Nexus');
+ if(!ctx.posteActuel)rapportTexte=rapportTexte.replace(/\n## Analyse par rapport au poste actuel\n[\s\S]*?(?=\n## |\n# |$)/,'\n');
+ if(!ctx.posteVise)rapportTexte=rapportTexte.replace(/\n## Écarts profil \/ poste visé\n[\s\S]*?(?=\n## |\n# |$)/,'\n');
+ if(!rapportTexte)return '';
+ if(!/^#\s+/m.test(rapportTexte)){
+  const titre=ctx.vision==='manager'?'Manager':'Salarié';
+  rapportTexte='# Préparer mon EAP — Vision '+titre+'\n\n'
+   +(/^##\s+/m.test(rapportTexte)?rapportTexte:'## Rapport Copilot365\n\n'+rapportTexte);}
+ if(!rapportTexte.includes('Moteur : '+LIBELLES_MOTEUR.copilot)){
+  rapportTexte=rapportTexte.replace(/^(#.+)$/m,'$1\n\n_Moteur : '+LIBELLES_MOTEUR.copilot
+   +' · Version '+VERSION_CAP_EAP+'_');}
+ return rapportTexte;}
+function rechercheLocale(question,corpusTexte){
+ const mots=[...new Set(String(question).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .match(/[a-z0-9]{3,}/g)||[])]
+  .filter(m=>!['explique','verifie','passage','dans','avec','pour','quel','quelle','quels','quelles','comment','pourquoi','cette','celui','celle','sont','être','avoir'].includes(m));
+ const resultats=[];
+ for(const piece of piecesCorpus(corpusTexte))for(const {n,texte} of piece.lignes){
+  const propre=nettoyerFait(texte);if(propre.length<14)continue;
+  const normalise=propre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const score=mots.reduce((total,mot)=>total+(normalise.includes(mot)?1:0),0);
+  if(score)resultats.push({score,texte:propre,citation:'['+piece.nom+' · l.'+n+']'});}
+ resultats.sort((a,b)=>b.score-a.score);
+ return resultats.length
+  ?'### Extraits locaux les plus proches de ta question\n\n'
+   +resultats.slice(0,12).map(r=>'- '+r.texte+' '+r.citation).join('\n')
+   +'\n\nSocle local : recherche par mots-clés dans tes pièces, sans rédaction IA. Vérifie le contexte dans la pièce citée.'
+  :'Aucun extrait local ne correspond à cette question. Essaie d’autres mots-clés, ou choisis Gemini / Copilot365.';}
+/* CAP_EAP_PURE_END */
+
+const postes=document.createElement('div');
+postes.innerHTML='<p><label>Poste actuel (optionnel) :<br>'
+ +'<textarea id="posteActuel" rows="2" style="width:100%" placeholder="Intitulé, périmètre, missions…"></textarea></label></p>'
+ +'<p><label>Poste visé (optionnel) :<br>'
+ +'<textarea id="posteVise" rows="2" style="width:100%" placeholder="Commence par le NOM DU POSTE, puis colle la fiche de poste…"></textarea></label></p>';
+postes.innerHTML+='<p><label>Champ libre salarié (optionnel) : faits récents, actualités, postulations, missions transverses, tout ce qui peut impacter l’EAP à venir :<br>'
+ +'<textarea id="libreSalarie" rows="3" style="width:100%"></textarea></label></p>'
+ +'<p><label>Champ libre manager (optionnel) : faits récents, actualités, nominations, tout ce qui peut impacter l’EAP à venir :<br>'
+ +'<textarea id="libreManager" rows="3" style="width:100%"></textarea></label></p>';
+colonneGauche.append(postes);
+for(const id of ['posteActuel','posteVise','libreSalarie','libreManager']){
+ const champ=$(id);
+ champ.value=localStorage.getItem('cap_eap_'+id)||'';
+ champ.addEventListener('input',()=>
+  localStorage.setItem('cap_eap_'+id,champ.value));}
+const modes=document.createElement('p');
+modes.innerHTML='<b>Mode :</b> ';
+[['Synthèse',[0,1,5,10,11,15]],['Standard',null],['Approfondi','tout']].forEach(([nom,sel])=>{
+ const b=document.createElement('button');b.type='button';b.textContent=nom;
+ b.onclick=()=>{document.querySelectorAll('.chapitre').forEach(c=>{
+  c.checked=sel==='tout'||(sel?sel.includes(+c.value):+c.value<11);});
+  modeSynthese=nom==='Synthèse';
+  if(nom==='Approfondi')$('vision').value='deux';};
+ modes.append(b);});
+colonneGauche.append(modes);
+const menu=document.createElement('details');menu.open=true;
+menu.innerHTML='<summary><b>Chapitres à générer</b></summary>'
+ +'<p><button type="button" id="toutCocher">Tout cocher</button>'
+ +'<button type="button" id="toutDecocher">Tout décocher</button></p>'
+ +CHAPITRES.map(([t],i)=>'<label style="display:block;margin:.25rem 0">'
+ +'<input type="checkbox" class="chapitre" value="'+i+'" checked> '+(i+1)+' – '+t+'</label>').join('');
+colonneGauche.append(menu);
+$('toutCocher').onclick=()=>document.querySelectorAll('.chapitre').forEach(c=>c.checked=true);
+$('toutDecocher').onclick=()=>document.querySelectorAll('.chapitre').forEach(c=>c.checked=false);
+
+const attendre=ms=>new Promise(r=>setTimeout(r,ms));
+async function gemini(prompt,essai=0){appels++;
+ $('compteurAppels').textContent=appels+' appel(s) modèle';
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'
+  +encodeURIComponent($('model').value.trim())+':generateContent',{
+  method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':$('key').value.trim()},
+  body:JSON.stringify({contents:[{parts:[{text:prompt}]}],
+   generationConfig:{temperature:0.2,maxOutputTokens:16384}})});
+ if((r.status===429||r.status===503)&&essai<5){const s=15*(essai+1);log((r.status===429?'Quota atteint':'Modèle saturé')+', nouvel essai dans '+s+' s…');
+  await attendre(s*1000);return gemini(prompt,essai+1);}
+ if(!r.ok)throw new Error('Gemini '+r.status+' : '+(await r.text()).slice(0,300));
+ const j=await r.json();
+ return j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';}
+async function fournisseurOpenAI(nom,url,cle,modele,prompt){
+ appels++;$('compteurAppels').textContent=appels+' appel(s) modèle';
+ const r=await fetch(url,{method:'POST',
+  headers:{'Content-Type':'application/json','Authorization':'Bearer '+cle},
+  body:JSON.stringify({model:modele,messages:[{role:'user',content:prompt}],
+   temperature:0.2,max_tokens:2048})});
+ if(!r.ok)throw new Error(nom+' '+r.status+' : '+(await r.text()).slice(0,200));
+ const j=await r.json();
+ return j.choices?.[0]?.message?.content||'';}
+async function appelModele(prompt){
+ if(moteurChoisi()!=='cascade')return gemini(prompt);
+ const fournisseurs=[];
+ if($('keyGroq').value.trim())fournisseurs.push(['Groq',
+  'https://api.groq.com/openai/v1/chat/completions',$('keyGroq').value.trim(),'openai/gpt-oss-120b']);
+ if($('keyNvidia').value.trim())fournisseurs.push(['NVIDIA',
+  'https://integrate.api.nvidia.com/v1/chat/completions',$('keyNvidia').value.trim(),'meta/llama-3.3-70b-instruct']);
+ if($('keyOpenRouter').value.trim())fournisseurs.push(['OpenRouter',
+  'https://openrouter.ai/api/v1/chat/completions',$('keyOpenRouter').value.trim(),'openrouter/free']);
+ if($('keyCloudflare').value.trim()&&$('compteCloudflare').value.trim())fournisseurs.push(['Cloudflare',
+  'https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent($('compteCloudflare').value.trim())
+  +'/ai/v1/chat/completions',$('keyCloudflare').value.trim(),'@cf/openai/gpt-oss-120b']);
+ let derniereErreur=null;
+ for(const [nom,url,cle,modele] of fournisseurs){
+  for(let tentative=0;tentative<2;tentative++){
+   try{const texte=await fournisseurOpenAI(nom,url,cle,modele,prompt);
+    if(texte.trim()){log('Cascade : réponse via '+nom+'.');return texte;}}
+   catch(e){derniereErreur=e;
+    if(/ 429 /.test(e.message)&&tentative<1){
+     const attente=65000;
+     log('Cascade : '+nom+' saturé (429), reprise dans '+(attente/1000)+' s…');
+     await new Promise(r=>setTimeout(r,attente));continue;}
+    log('Cascade : '+nom+' indisponible ('+e.message.slice(0,90)+'), bascule…');break;}}}
+ if($('key').value.trim()){log('Cascade : dernier recours Gemini.');return gemini(prompt);}
+ throw derniereErreur||new Error('Cascade : aucune clé renseignée dans les Réglages.');}
+const regles=vision=>`Tu rédiges en français, ${vision==='manager'?'à la troisième personne, du point de vue du manager qui prépare l’entretien de son collaborateur : constats, points de vigilance, décisions à prendre, questions à poser':'à la première personne, du point de vue du salarié qui prépare son entretien'}, uniquement à partir du relevé ci-dessous.
+Chaque affirmation factuelle se termine par une citation [Nom de la pièce · l.X] reprenant le numéro de ligne fourni. N'invente rien ; signale les écarts entre pièces et les informations absentes par « à confirmer ». Sois précis et chiffré. Sous-titres en ### uniquement, jamais en ##.`;
+$('afficherReponseCopilot').addEventListener('click',()=>{
+ const reponse=$('reponseQuestionCopilot').value.trim();
+ $('reponseLibre').innerHTML=reponse?mdHtml(reponse):'Colle d’abord la réponse de Copilot365.';});
+$('poserQuestion').addEventListener('click',async()=>{
+ const q=$('questionLibre').value.trim();if(!q)return;
+ if(!corpus){$('reponseLibre').textContent='Dépose d’abord tes documents.';return;}
+ const moteur=moteurChoisi();
+ if(moteur==='local'){
+  $('zoneReponseCopilot').hidden=true;
+  $('reponseLibre').innerHTML=mdHtml(rechercheLocale(q,corpus));return;}
+ if(moteur==='copilot'){
+  const prompt='Réponds en français, de façon précise et citée [P3 · l.46], uniquement à partir du relevé ci-dessous. '
+   +'N’invente rien ; signale ce qui est à confirmer.\n\nQuestion : '+q
+   +'\n\nRELEVÉ DE FAITS CITÉS :\n'
+   +releveCompactTexte(faitsCompacts(faitsLocaux(corpus),420),corpus);
+  $('promptQuestionCopilot').value=prompt;
+  $('zoneReponseCopilot').hidden=false;
+  let copie=false;
+  try{await navigator.clipboard.writeText(prompt);copie=true;}catch{}
+  $('reponseLibre').textContent=copie
+   ?'Prompt copié : colle-le dans Copilot365, puis colle sa réponse ci-dessous.'
+   :'Copie le prompt ci-dessous dans Copilot365, puis colle sa réponse.';
+  return;}
+ $('zoneReponseCopilot').hidden=true;
+ if(moteur==='gemini'&&!$('key').value.trim()){
+  $('reponseLibre').textContent='Clé API Gemini manquante : ajoute-la dans les Réglages ⚙️, ou choisis le socle local / Copilot365.';return;}
+ $('reponseLibre').textContent='Réflexion en cours…';
+ try{const r=await appelModele('Tu es un assistant RH. Réponds en français, de façon '
+  +'précise et citée [pièce · l.X], uniquement à partir du dossier ci-dessous. '
+  +'Question : '+q+'\n\nDOSSIER :\n'+corpus);
+  $('reponseLibre').innerHTML=mdHtml(r);}
+ catch(e){$('reponseLibre').textContent='Échec : '+e.message;}});
+async function copierTexte(texte,zone,succes){
+ try{await navigator.clipboard.writeText(texte);log(succes);return true;}
+ catch{zone.focus();zone.select();log('Copie automatique impossible : le texte est sélectionné, fais Ctrl+C.');return false;}}
+$('copierPromptCopilot').addEventListener('click',()=>{
+ const prompt=$('promptCopilot').value;
+ if(!prompt){log('Prépare d’abord le prompt Copilot365.');return;}
+ copierTexte(prompt,$('promptCopilot'),'Prompt Copilot365 copié.');});
+$('telechargerPromptCopilot').addEventListener('click',()=>{
+ const prompt=$('promptCopilot').value;
+ if(!prompt){log('Prépare d’abord le prompt Copilot365.');return;}
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([prompt],{type:'text/plain;charset=utf-8'}));
+ a.download='cap-eap-prompt-copilot365.txt';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ log('Prompt Copilot365 téléchargé en .txt.');});
+$('integrerCopilot').addEventListener('click',()=>{
+ if(!corpus){log('Dépose d’abord tes documents, pour garder les graphiques et vérifier les citations.');return;}
+ const brut=$('reponseCopilot').value.trim();
+ if(!brut){log('Colle d’abord la réponse de Copilot365.');return;}
+ rapport=normaliserRapportCopilot(brut,contexteSaisie());
+ moteurRapport='copilot';visionRapport=$('vision').value;rapportPret=true;
+ afficherRapport();
+ $('export').disabled=false;$('exportHtml').disabled=false;$('exportWord').disabled=false;$('editerFiche').disabled=false;
+ cacheEcrire('dernier-rapport',rapport);cacheEcrire('dernier-corpus',corpus);
+ log('Réponse Copilot365 intégrée.');journaliserValidation();
+ barre(100,'Rapport Copilot365 intégré');majMoteur();
+ document.querySelector('[data-onglet="rapport"]').click();});
+$('go').addEventListener('click',async()=>{
+ if($('go').textContent==='Parcourir le rapport'){
+  document.querySelector('[data-onglet="rapport"]').click();return;}
+ if(!corpus){log('Dépose d’abord tes documents.');return;}
+ const moteur=moteurChoisi(),ctx=contexteSaisie();
+ const choisis=[...document.querySelectorAll('.chapitre:checked')].map(c=>+c.value)
+  .filter(i=>(i!==13||ctx.posteActuel)&&(i!==14||ctx.posteVise));
+ if(!choisis.length){log('Coche au moins un chapitre.');return;}
+ if(moteur==='cascade'&&!($('keyGroq').value.trim()||$('keyOpenRouter').value.trim()
+   ||$('keyCloudflare').value.trim()||$('keyNvidia').value.trim()||$('key').value.trim())){
+  log('Cascade : renseigne au moins une clé dans les Réglages (⚙️).');return;}
+ if(moteur==='gemini'&&!$('key').value.trim()){
+  log('Clé API Gemini manquante : ajoute-la dans les Réglages ⚙️, ou choisis le socle local / Copilot365.');return;}
+ rapportPret=false;moteurRapport=moteur;visionRapport=$('vision').value;
+ document.querySelectorAll('.suivi-generation').forEach(s=>s.remove());
+ $('go').disabled=true;const t0=performance.now();debutSession=t0;
+ barre(0,moteur==='copilot'?'Préparation du prompt Copilot365':'Génération · '+LIBELLES_MOTEUR[moteur]);
+ try{
+  let releve='',faits=[];
+  if(moteur==='cascade'){
+   // Groq gratuit refuse les grosses requêtes (413) : relevé local compact.
+   faits=faitsLocaux(corpus);
+   releve=releveCompactTexte(faitsCompacts(faits,140));
+   log('Cascade : relevé local compact de '+releve.length+' caractères, aucun lot envoyé aux fournisseurs.');}
+  else if(moteur==='gemini'){
+   const cleReleve='releve-v2:'+await empreinte(new TextEncoder().encode(corpus));
+   releve=await cacheLire(cleReleve);
+   if(releve)log('Relevé retrouvé dans le cache, génération directe des chapitres.');
+   else{
+    const pieces=corpus.split('\n\n=== PIÈCE : ');
+    log('Relevé des faits depuis '+pieces.length+' pièces (4 lots)…');
+    const lots=[[],[],[],[]];pieces.forEach((x,i)=>lots[i%4].push(x));
+    const releves=new Array(lots.length);let cl=0;
+    await Promise.all([0,1].map(async()=>{while(cl<lots.length){
+     const i=cl++,lot=lots[i];
+     releves[i]=await appelModele(
+     'Extrais de ces pièces un relevé EXHAUSTIF des faits utiles à un rapport EAP, sans rien omettre : pour chaque pièce, son type et son année ; dates d’entretien ; managers ; poste et périmètre ; chaque objectif avec cible, résultat chiffré et évaluation ; formations réalisées et prévues ; projet professionnel année par année, en relevant TOUTES les mentions datées d’évolution, de passage cadre, de GF supérieur, de mobilité et de changement de collège, même anciennes ; demandes ; GF, NR, échelon et dates de changement ; chaque montant RPC/RPCM avec son année ; engagements contractuels et échéances ; appréciations et points forts/faibles. Une ligne par fait, chacune terminée par [Nom de la pièce · l.X]. N’invente rien, ne résume pas les chiffres.\n\n'
+     +lot.join('\n\n=== PIÈCE : '));
+     log('Relevé lot '+(i+1)+' terminé');}}));
+    releve=releves.join('\n');await cacheEcrire(cleReleve,releve);}}
+  else{
+   faits=faitsLocaux(corpus);releve=releveLocalTexte(faits);
+   log('Relevé local : '+faits.length+' faits cités, '+releve.length+' caractères. Aucun appel externe pour ce relevé.');}
+  if(moteur==='copilot'){
+   const prompt=promptCopilot(choisis,faits,ctx);
+   $('promptCopilot').value=prompt;$('panneauCopilot').hidden=false;
+   $('compteurPromptCopilot').textContent='· '+prompt.length.toLocaleString('fr-FR')
+    +' / 128 000 caractères Copilot';
+   log('Prompt Copilot365 : '+prompt.length+' caractères, sous la limite Copilot de 128 000.');
+   await copierTexte(prompt,$('promptCopilot'),
+    'Prompt Copilot365 copié : colle-le dans Copilot365, puis colle sa réponse dans le panneau et clique « Intégrer la réponse au rapport ».');
+   barre(100,'Prompt Copilot365 prêt · '+prompt.length+' caractères');
+   $('go').textContent='Régénérer le prompt Copilot';
+   return;}
+  log('Relevé : '+releve.length+' caractères. Génération des chapitres…');
+  const visions=$('vision').value==='deux'?['salarie','manager']:[$('vision').value];
+  const rapports=[],communsCache={};
+  for(const vision of visions){
+   log('Vision '+(vision==='manager'?'Manager':'Salarié')+'…');
+   const suivi=document.createElement('div');
+   suivi.innerHTML='<p><b>Génération — vision '+(vision==='manager'?'Manager':'Salarié')
+    +'</b> <span class="suiviTexte"></span></p>'
+    +'<div style="background:#dbe4ee;border-radius:999px;height:16px;overflow:hidden">'
+    +'<div class="suiviBarre" style="background:linear-gradient(90deg,#0b5cad,#12a594);height:100%;width:0%;transition:width .3s"></div></div>'
+    +'<ul style="list-style:none;padding:0"></ul>';
+   suivi.className='suivi-generation';
+   suivi.style.cssText='background:#f4f7fb;border-radius:12px;padding:12px 16px;margin-bottom:14px';
+   grille.before(suivi);
+   const etatsChap={};let faitsChap=0;
+   const majSuivi=()=>{suivi.querySelector('.suiviBarre').style.width=
+     Math.round(faitsChap/Math.max(1,choisis.length)*100)+'%';
+    suivi.querySelector('.suiviTexte').textContent=faitsChap+'/'+choisis.length+' chapitres';};
+   choisis.forEach(i=>{const li=document.createElement('li');
+    li.textContent='⏳ '+(i+1)+' – '+CHAPITRES[i][0];
+    suivi.querySelector('ul').append(li);etatsChap[i]=li;});majSuivi();
+   suivi.querySelector('ul').style.cssText='list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 18px';
+   const textes=new Array(CHAPITRES.length);let curseur=0;
+   await Promise.all((moteur==='cascade'?[0]:[0,1]).map(async()=>{while(curseur<choisis.length){
+    const i=choisis[curseur++],[titre,commun,consigne]=CHAPITRES[i];
+    if(commun&&communsCache[i]!==undefined){textes[i]=communsCache[i];
+     etatsChap[i].textContent=(textes[i].trim()?'♻️ ':'— ')+(i+1)+' – '+titre+(textes[i].trim()?' (commun)':' (non concerné)');
+     faitsChap++;majSuivi();barre(Math.round(faitsChap/Math.max(1,choisis.length)*100),'Génération '+faitsChap+'/'+choisis.length+' chapitres');
+     log('Chapitre commun réutilisé : '+titre);continue;}
+    let echec=false;
+    try{textes[i]=moteur==='local'
+     ? chapitreLocal(i,vision,faits,corpus,ctx)
+     : await appelModele(regles(vision)+'\n\nChapitre à rédiger : '+titre+'\nConsigne : '+consigne+'\n\nANNÉE DE L’EAP : '+ctx.annee
+      +' : bilan de l’année '+(ctx.annee-1)+', projection et objectifs pour '+ctx.annee+'.'
+      +'\nPOSTE ACTUEL : '+(ctx.posteActuel||'non décrit')+'\nPOSTE VISÉ : '+(ctx.posteVise||'non décrit')
+      +'\nCHAMP LIBRE SALARIÉ : '+(ctx.libreSalarie||'rien')+'\nCHAMP LIBRE MANAGER : '+(ctx.libreManager||'rien')
+      +'\nIntègre ces faits récents quand ils impactent l’analyse, en les signalant comme déclarés par l’utilisateur, sans citation de pièce.'
+      +'\n\nRELEVÉ DES FAITS CITÉS :\n'+releve);
+     if(commun)communsCache[i]=textes[i];}
+    catch(e){echec=true;textes[i]='Chapitre non généré : '+(e.message||e);
+     etatsChap[i].textContent='❌ '+(i+1)+' – '+titre;log('Échec chapitre : '+titre);}
+    faitsChap++;majSuivi();
+    barre(Math.round(faitsChap/Math.max(1,choisis.length)*100),'Génération '+faitsChap+'/'+choisis.length+' chapitres');
+    if(!textes[i].trim()){
+     etatsChap[i].textContent='— '+(i+1)+' – '+titre+' (non concerné)';
+     log('Chapitre non concerné, rien affiché : '+titre);continue;}
+    if(!echec)etatsChap[i].textContent='✅ '+(i+1)+' – '+titre;
+    $('rapportVide').hidden=true;
+    const bloc=document.createElement('section');
+    bloc.innerHTML='<h2>'+(i+1)+' – '+titre+'</h2>'+mdHtml(textes[i]);
+    $('rendu').append(bloc);
+    log('Chapitre terminé : '+titre+' ('+Math.round((performance.now()-t0)/1000)+' s)');}}));
+   log('Fiche A4…');
+   const fiche=moteur==='local'?ficheLocale(vision,faits,ctx)
+    :await appelModele(regles(vision)+'\n\nRédige la fiche A4 de préparation EAP, courte et dense, avec exactement ces 5 sous-titres en ### : Poste et périmètre, Réalisations clés, Projet et jalons, Décisions à obtenir, À confirmer. Aucun autre titre. À partir de ce rapport :\n\n'
+     +textes.filter(Boolean).join('\n\n'));
+   rapports.push('# Préparer mon EAP — Vision '+(vision==='manager'?'Manager':'Salarié')
+    +'\n\n_Moteur : '+LIBELLES_MOTEUR[moteur]+' · Version '+VERSION_CAP_EAP+'_'
+    +'\n\n## Fiche A4\n\n'+fiche+'\n\n'
+    +choisis.filter(i=>textes[i]&&textes[i].trim().length>40)
+     .map(i=>'## '+CHAPITRES[i][0]+'\n\n'+textes[i]).join('\n\n'));}
+  rapport=rapports.join('\n\n---\n\n');
+  if(moteur==='cascade'){
+   // Réexpandre les citations en codes courts du relevé compact.
+   for(const [nom,code] of codesPieces(corpus))
+    rapport=rapport.split('['+code+' ·').join('['+nom+' ·');}
+  rapportPret=true;
+  const citations=(rapport.match(/\[.+?· l\.\s*\d+/g)||[]).length;
+  journaliserValidation();
+  log('Rapport généré : voir onglet Mon rapport.');
+  log('\n— Terminé en '+Math.round((performance.now()-t0)/1000)+' s, '
+   +rapport.split(/\s+/).length+' mots, '+citations+' citations.');
+  $('export').disabled=false;$('exportHtml').disabled=false;$('exportWord').disabled=false;$('editerFiche').disabled=false;
+  cacheEcrire('dernier-rapport',rapport);cacheEcrire('dernier-corpus',corpus);
+  barre(100,'Rapport terminé');afficherRapport();majMoteur();
+ }catch(e){log('Échec : '+(e.message||e));majMoteur();}
+ finally{$('go').disabled=!corpus;}});
+
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+ .replace(/«([^»]+)»/g,'<i>«$1»</i>')
+ .replace(/(\[[^\]]+· l\.[\d\-]+\])/g,'<span class="cit" title="Cliquer pour voir l’extrait" style="cursor:pointer;text-decoration:underline dotted">$1</span>');
+function mdHtml(md){md=md.replace(/^(## .+)\n+\1$/gm,'$1');const out=[];let liste=false,table=false,sectionOuverte=false;
+ for(const ligne of md.split('\n')){
+  if(ligne.startsWith('|')){const c=ligne.replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+   if(c.every(x=>/^[-: ]+$/.test(x)))continue;
+   if(!table){out.push('<table>');table=true;}
+   out.push('<tr>'+c.map(x=>'<td>'+inline(x)+'</td>').join('')+'</tr>');continue;}
+  if(table){out.push('</table>');table=false;}
+  if(/^[-*•]\s+/.test(ligne)){if(!liste){out.push('<ul>');liste=true;}
+   out.push('<li>'+inline(ligne.replace(/^[-*•]\s+/,''))+'</li>');continue;}
+  if(liste){out.push('</ul>');liste=false;}
+  if(ligne.startsWith('### '))out.push('<h3>'+inline(ligne.slice(4))+'</h3>');
+  else if(ligne.startsWith('## ')){if(sectionOuverte)out.push('</section>');sectionOuverte=true;out.push('<section id="chap-'+ligne.slice(3).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'"><h2>'+inline(ligne.slice(3))+'</h2>');}
+  else if(ligne.startsWith('# '))out.push('<h1>'+inline(ligne.slice(2))+'</h1>');
+  else if(ligne.trim())out.push('<p>'+inline(ligne)+'</p>');}
+ if(liste)out.push('</ul>');if(table)out.push('</table>');if(sectionOuverte)out.push('</section>');return out.join('\n');}
+
+function graphiquesSupplementaires(texte,corpusTexte){
+ const faits=faitsLocaux(corpusTexte);
+ const carte=(titre,svg)=>'<!--carte--><div class="card"><h3>'+titre+'</h3>'+svg+'</div>';
+ const barres=(donnees,couleur='#0b5cad',unite='')=>{
+  if(!donnees.length)return '';
+  const max=Math.max(...donnees.map(d=>d[1]),1),w=640/donnees.length;
+  return '<svg viewBox="0 0 760 230" width="100%">'
+   +donnees.map((d,i)=>{const bx=50+i*w,bh=d[1]/max*150;
+    return '<rect x="'+bx+'" y="'+(195-bh)+'" width="'+Math.max(8,w-14)+'" height="'+bh+'" rx="5" fill="'+couleur+'"/>'
+     +'<text x="'+(bx+Math.max(8,w-14)/2)+'" y="'+(187-bh)+'" text-anchor="middle" font-size="11" font-weight="bold">'+d[1]+unite+'</text>'
+     +'<text x="'+(bx+Math.max(8,w-14)/2)+'" y="218" text-anchor="middle" font-size="10">'+esc(String(d[0]))+'</text>';}).join('')
+   +'</svg>';};
+ const barresH=(donnees,couleur='#7c4dff')=>{
+  if(!donnees.length)return '';
+  const max=Math.max(...donnees.map(d=>d[1]),1),h=Math.max(120,donnees.length*34+30);
+  return '<svg viewBox="0 0 760 '+h+'" width="100%">'
+   +donnees.map((d,i)=>{const y=18+i*34,bw=d[1]/max*330;
+    return '<text x="8" y="'+(y+15)+'" font-size="12">'+esc(String(d[0]).slice(0,42))+'</text>'
+     +'<rect x="360" y="'+y+'" width="'+bw+'" height="20" rx="5" fill="'+couleur+'"/>'
+     +'<text x="'+(368+bw)+'" y="'+(y+15)+'" font-size="12" font-weight="bold">'+d[1]+'</text>';}).join('')
+   +'</svg>';};
+ let html='';
+ // 1 · Frise de carrière : managers et jalons
+ const managers=[...managersParAnnee(corpusTexte).entries()].sort((a,b)=>a[0]-b[0]);
+ if(managers.length>=2){
+  const min=managers[0][0],max=Math.max(managers[managers.length-1][0],new Date().getFullYear());
+  const X=y=>60+(y-min)/Math.max(1,max-min)*640;
+  html+=carte('Frise de carrière — managers par année',
+   '<svg viewBox="0 0 760 150" width="100%">'
+   +'<line x1="60" y1="75" x2="700" y2="75" stroke="#0b5cad" stroke-width="3"/>'
+   +managers.map(([y,m],i)=>'<circle cx="'+X(y)+'" cy="75" r="6" fill="#12a594"/>'
+    +'<text x="'+X(y)+'" y="'+(i%2?118:48)+'" text-anchor="middle" font-size="11" font-weight="bold">'+y+'</text>'
+    +'<text x="'+X(y)+'" y="'+(i%2?134:32)+'" text-anchor="middle" font-size="10" fill="#445">'+esc(m.nom.split(' ')[0])+'</text>').join('')
+   +'</svg>');}
+ // 2 · Objectifs par statut et par année
+ const objectifs=objectifsStruct(faits);
+ const parAnneeStatut=new Map();
+ for(const o of objectifs){
+  if(!parAnneeStatut.has(o.annee))parAnneeStatut.set(o.annee,{atteint:0,partiel:0,autre:0});
+  const e=parAnneeStatut.get(o.annee);
+  if(/atteint|dépassé/i.test(o.statut))e.atteint++;
+  else if(/partiel|en cours/i.test(o.statut))e.partiel++;else e.autre++;}
+ const anneesObj=[...parAnneeStatut.entries()].sort((a,b)=>a[0]-b[0]).slice(-12);
+ if(anneesObj.length>=2){
+  const max=Math.max(...anneesObj.map(([,e])=>e.atteint+e.partiel+e.autre),1);
+  const w=640/anneesObj.length;
+  html+=carte('Objectifs relevés par année et par statut',
+   '<svg viewBox="0 0 760 250" width="100%">'
+   +anneesObj.map(([y,e],i)=>{const bx=50+i*w;let bas=195;let out='';
+     for(const [cle,couleur] of [['atteint','#12a594'],['partiel','#f2a900'],['autre','#9db2c6']]){
+      const bh=e[cle]/max*150;if(!bh)continue;
+      out+='<rect x="'+bx+'" y="'+(bas-bh)+'" width="'+Math.max(8,w-14)+'" height="'+bh+'" fill="'+couleur+'"/>';
+      bas-=bh;}
+     return out+'<text x="'+(bx+Math.max(8,w-14)/2)+'" y="218" text-anchor="middle" font-size="10">'+y+'</text>';}).join('')
+   +'<text x="50" y="242" font-size="11" fill="#12a594">■ atteint</text>'
+   +'<text x="140" y="242" font-size="11" fill="#b97d00">■ partiel / en cours</text>'
+   +'<text x="300" y="242" font-size="11" fill="#667">■ autre statut relevé</text></svg>');}
+ // 3 · Demandes récurrentes par thème
+ const themes=[['Passage cadre / GF supérieur',/passage cadre|gf supérieur|collège cadre/i],
+  ['Projet professionnel',/projet professionnel|mobilité|évolution/i],
+  ['Formation',/formation|inscription|certification/i],
+  ['Reconnaissance / RPC',/reconnaissance|rpc/i],
+  ['Charge / organisation',/charge de travail|organisation|priorité/i],
+  ['Management / animation',/management|animation|encadrement/i]];
+ const demandes=demandesStruct(faits);
+ const recurrentes=themes.map(([nom,r])=>[nom,
+  new Set(demandes.filter(d=>r.test(d.texte)).map(d=>d.annee)).size])
+  .filter(d=>d[1]>0).sort((a,b)=>b[1]-a[1]);
+ if(recurrentes.length)html+=carte('Demandes récurrentes — années concernées par thème',
+  barresH(recurrentes));
+ // 4 · Formations par année
+ const formations=new Map();
+ for(const f of faits)if(f.annee&&/formation|stage|certification|habilitation/i.test(f.texte))
+  formations.set(f.annee,(formations.get(f.annee)||0)+1);
+ const formAnnees=[...formations.entries()].sort((a,b)=>a[0]-b[0]).slice(-12);
+ if(formAnnees.length>=2)html+=carte('Mentions de formation par année',
+  barres(formAnnees,'#e67e22'));
+ // 5 · GF en escalier
+ const serie=serieNrC01(corpusTexte);
+ if(serie.length>=2){
+  const minY=serie[0].annee,maxY=serie[serie.length-1].annee;
+  const minG=Math.min(...serie.map(p=>p.gf))-1,maxG=Math.max(...serie.map(p=>p.gf))+1;
+  const X=y=>60+(y-minY)/Math.max(1,maxY-minY)*640;
+  const Y=g=>190-(g-minG)/Math.max(1,maxG-minG)*140;
+  html+=carte('Groupe fonctionnel (GF) en escalier',
+   '<svg viewBox="0 0 760 230" width="100%">'
+   +'<polyline fill="none" stroke="#7c4dff" stroke-width="3" points="'
+   +serie.flatMap((pt,i)=>i?[X(pt.annee)+','+Y(serie[i-1].gf),X(pt.annee)+','+Y(pt.gf)]
+     :[X(pt.annee)+','+Y(pt.gf)]).join(' ')+'"/>'
+   +serie.filter((pt,i)=>i===0||pt.gf!==serie[i-1].gf).map(pt=>
+     '<circle cx="'+X(pt.annee)+'" cy="'+Y(pt.gf)+'" r="5" fill="#7c4dff"/>'
+     +'<text x="'+X(pt.annee)+'" y="'+(Y(pt.gf)-12)+'" text-anchor="middle" font-size="12" font-weight="bold">GF '+pt.gf+'</text>'
+     +'<text x="'+X(pt.annee)+'" y="218" text-anchor="middle" font-size="11">'+pt.annee+'</text>').join('')
+   +'</svg>');}
+ // 9 · Faits cités par période de manager
+ if(managers.length>=2){
+  const charge=managers.map(([y,m],i)=>{
+   const fin=managers[i+1]?managers[i+1][0]-1:new Date().getFullYear();
+   return [m.nom+' ('+y+'–'+fin+')',
+    faits.filter(f=>f.annee>=y&&f.annee<=fin).length];}).filter(d=>d[1]>0);
+  if(charge.length)html+=carte('Faits relevés par période de manager',barresH(charge,'#0b5cad'));}
+ // 10 · SMART en cartes
+ const chapitreSmart=(String(texte).match(/## Objectifs SMART\n([\s\S]*?)(?=\n## |$)/)||[])[1]||'';
+ const smart=[...chapitreSmart.matchAll(/###\s*(?:Objectif\s*\d+\s*[—:-]\s*)?([^\n]+)/g)]
+  .map(m=>m[1].trim()).slice(0,5);
+ if(smart.length){
+  const couleurs=['#0b5cad','#12a594','#7c4dff','#e67e22','#c2185b'];
+  // Pyramide façon Maslow : sommet = objectif 1, base = objectif 5.
+  const niveaux=smart.length,hauteurNiveau=64,hauteur=niveaux*hauteurNiveau+20;
+  html+=carte('Objectifs SMART proposés — pyramide',
+   '<svg viewBox="0 0 760 '+hauteur+'" width="100%">'
+   +[...smart].reverse().map((titre,i)=>{
+     const yHaut=10+i*hauteurNiveau,yBas=yHaut+hauteurNiveau-6;
+     const demiHaut=150+i*(190/Math.max(1,niveaux-1||1));
+     const demiBas=150+(i+1)*(190/Math.max(1,niveaux));
+     const points=(380-demiHaut)+','+yHaut+' '+(380+demiHaut)+','+yHaut+' '
+      +(380+demiBas)+','+yBas+' '+(380-demiBas)+','+yBas;
+     const niveauxMaslow=['Projet et épanouissement','Développement et expertise',
+      'Performance et résultats','Qualité et service client','Sécurité'];
+     const niveau=niveauxMaslow[Math.min(4,Math.round(i*(4/Math.max(1,niveaux-1))))];
+     return '<polygon points="'+points+'" fill="'+couleurs[i%5]+'" stroke="#fff" stroke-width="3"/>'
+      +'<text x="380" y="'+(yHaut+26)+'" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">'
+      +niveau+' · Objectif '+(niveaux-i)+'</text>'
+      +'<text x="380" y="'+(yHaut+46)+'" text-anchor="middle" font-size="12" fill="#fff">'
+      +esc(titre.slice(0,Math.round(34+i*12)))+'</text>';}).join('')+'</svg>');}
+ return html;}
+
+function graphiques(texte,corpusTexte=corpus){
+ const pointsNr=serieNrC01(corpusTexte);
+ const nr=new Map(pointsNr.map(p=>[p.annee,p.nr]));
+ const rpc=new Map(serieRpc(corpusTexte).map(p=>[p.annee,p.montant]));
+ const serie=m=>[...m.entries()].filter(([y])=>y>=1990&&y<=2030).sort((a,b)=>a[0]-b[0]);
+ const sNr=serie(nr),sRpc=serie(rpc);let html='<div class="grid">';
+ if(sNr.length>1){const min=Math.min(...sNr.map(x=>x[1]))-10,max=Math.max(...sNr.map(x=>x[1]))+5;
+  const dernierPoint=Math.max(...sNr.map(x=>x[0]));
+  const naissance=anneeNaissanceC01(corpusTexte);
+  const horizonX=naissance?Math.max(dernierPoint+3,naissance+60):dernierPoint+10;
+  const X=i=>60+(sNr[i][0]-sNr[0][0])/(horizonX-sNr[0][0])*640,Y=v=>190-(v-min)/(max-min)*150;
+  html+='<!--carte--><div class="card"><h3>Trajectoire NR</h3><svg viewBox="0 0 760 242" width="100%">'
+   +'<polyline fill="none" stroke="#0b5cad" stroke-width="3" points="'
+   +sNr.flatMap((x,i)=>i?[X(i)+','+Y(sNr[i-1][1]),X(i)+','+Y(x[1])]:[X(i)+','+Y(x[1])]).join(' ')+'"/>'
+   +(()=>{let g='';for(let y=sNr[0][0];y<=horizonX;y++){
+     const gx=60+(y-sNr[0][0])/(horizonX-sNr[0][0])*640;
+     g+='<line x1="'+gx+'" y1="20" x2="'+gx+'" y2="200" stroke="#dde5ee"/>'
+      +(y>sNr[sNr.length-1][0]&&y%4===0?'<text x="'+gx+'" y="215" font-size="9" text-anchor="middle" fill="#667">'+y+'</text>':'');}
+    return g;})()
+   +(()=>{let dernierX=-99,rangee=0;
+     return sNr.map((x,i)=>{
+      const evolution=i===0||x[1]!==sNr[i-1][1];
+      let etiquette='';
+      if(evolution){
+       // Années proches : alterner deux rangées pour éviter la superposition.
+       rangee=(X(i)-dernierX<42)?1-rangee:0;dernierX=X(i);
+       etiquette='<text x="'+X(i)+'" y="'+(Y(x[1])-12)+'" text-anchor="middle" font-size="12" font-weight="bold">'+x[1]+'</text>'
+        +'<text x="'+X(i)+'" y="'+(214+rangee*16)+'" text-anchor="middle" font-size="11" font-weight="bold">'+x[0]+'</text>';}
+      return '<circle cx="'+X(i)+'" cy="'+Y(x[1])+'" r="'+(evolution?5:3)+'" fill="#0b5cad"/>'+etiquette;}).join('');})()
+   +(()=>{const reg=pts=>{const n=pts.length,sx=pts.reduce((a,p)=>a+p[0],0),
+     sy=pts.reduce((a,p)=>a+p[1],0),sxx=pts.reduce((a,p)=>a+p[0]*p[0],0),
+     sxy=pts.reduce((a,p)=>a+p[0]*p[1],0),d=n*sxx-sx*sx;
+     return d?{a:(n*sxy-sx*sy)/d,b:(sy-(n*sxy-sx*sy)/d*sx)/n}:{a:0,b:sy/n};};
+    const anneeMax=Math.max(...sNr.map(x=>x[0])),horizon=horizonX;
+    const t10=reg(sNr.filter(x=>x[0]>=anneeMax-10)),tTout=reg(sNr);
+    const Xp=y=>60+(y-sNr[0][0])/(horizon-sNr[0][0])*640;
+    const ligne=(t,couleur)=>'<line x1="'+Xp(sNr[0][0])+'" y1="'+Y(t.a*sNr[0][0]+t.b)
+     +'" x2="'+Xp(horizon)+'" y2="'+Y(t.a*horizon+t.b)+'" stroke="'+couleur
+     +'" stroke-width="2" stroke-dasharray="6 4"/>';
+    return ligne(tTout,'#e67e22')+ligne(t10,'#7c4dff')
+     +'<text x="60" y="18" font-size="11" fill="#e67e22">Tendance depuis le début → NR '
+     +Math.round(tTout.a*horizon+tTout.b)+' en '+horizon+(naissance?' (60 ans)':'')+'</text>'
+     +'<text x="60" y="34" font-size="11" fill="#7c4dff">Tendance 10 dernières années → NR '
+     +Math.round(t10.a*horizon+t10.b)+' en '+horizon+(naissance?' (60 ans)':'')+'</text>';})()
+   +'</svg><p>NR en escalier d’après le déroulement de carrière des fiches C01. Projection linéaire indicative, la réalité ne l’est pas. Le NR n’est pas un salaire.</p>'
+   +'<details><summary>Points NR utilisés ('+pointsNr.length+')</summary><table>'
+   +'<tr><td><b>Date</b></td><td><b>GF</b></td><td><b>NR</b></td><td><b>Source</b></td></tr>'
+   +pointsNr.map(p=>'<tr><td>'+String(p.mois).padStart(2,'0')+'-'+p.annee+'</td><td>'+p.gf+'</td><td>'+p.nr
+    +'</td><td>'+esc(p.piece)+' · l.'+p.ligne+'</td></tr>').join('')
+   +'</table></details></div>';}
+ if(sRpc.length>=2){const max=Math.max(...sRpc.map(x=>x[1]));
+  html+='<!--carte--><div class="card"><h3>RPC perçue (€)</h3><svg viewBox="0 0 760 230" width="100%">'
+   +sRpc.map((x,i)=>{const w=640/sRpc.length,bx=50+i*w,bh=x[1]/max*160;
+    return '<rect x="'+bx+'" y="'+(200-bh)+'" width="'+(w-14)+'" height="'+bh+'" rx="5" fill="#12a594"/>'
+    +'<text x="'+(bx+(w-14)/2)+'" y="'+(192-bh)+'" text-anchor="middle" font-size="11" font-weight="bold">'+x[1]+' €</text>'
+    +'<text x="'+(bx+(w-14)/2)+'" y="220" text-anchor="middle" font-size="11">'+x[0]+'</text>';}).join('')
+   +'</svg></div>';}
+ return html+graphiquesSupplementaires(texte,corpusTexte)+'</div>';}
+const STYLE_RAPPORT=`body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#eef3f8;color:#17202a;line-height:1.55}
+header{background:linear-gradient(120deg,#0b5cad,#12a594);color:#fff;padding:.7rem 1rem}
+.wrap{max-width:1400px;margin:auto;padding:0 1rem 3rem}
+section{background:#fff;border-radius:14px;padding:18px 22px;margin:16px 0;box-shadow:0 2px 10px #0001}.card{background:#fff;border-radius:14px;padding:12px 16px;margin:10px auto;max-width:780px;box-shadow:0 2px 10px #0001}.card svg{max-height:330px}.sommaire{position:fixed;left:14px;top:90px;width:215px;max-height:78vh;overflow:auto;z-index:80;font-size:.86em}@media screen{#rendu{margin-left:245px}}@media print{.sommaire{position:static;width:auto;max-height:none}#rendu{margin-left:0}}@media (max-width:1100px){.sommaire{position:static;width:auto;max-height:40vh}#rendu{margin-left:0}}
+h2{color:#0b5cad;border-bottom:3px solid #12a594;padding-bottom:6px}h3{color:#0e7c6b}
+.cit{color:#7a8794;font-size:.85em}table{border-collapse:collapse;width:100%;font-size:.92rem}
+td{border:1px solid #dbe4ee;padding:7px;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media print{body{background:#fff;font-size:10pt;line-height:1.3}section ol{columns:2}td{padding:3px 5px}.cit{font-size:.75em}@page{margin:12mm}header{padding:.7rem}section{margin:6px 0;padding:10px 14px}.card{display:block;width:auto;margin:4px 0;padding:8px 10px;box-sizing:border-box}h3,ul,ol,p,table{clear:both}h2{font-size:15pt}h3{font-size:12pt}
+section,.card{box-shadow:none;break-inside:avoid-page}
+.grid{grid-template-columns:1fr 1fr}
+table{font-size:9pt;word-break:break-word}
+h2{break-before:page}section:first-of-type h2{break-before:avoid}header h1{font-size:22pt}
+a{color:#0b5cad;text-decoration:none}}`;
+
+
+function nexusPistesHtml(rapportTexte=rapport,corpusTexte=corpus){
+ const chapitre=(String(rapportTexte||'').split(/## Temporal Nexus[^\n]*/)[1]||'').split('\n## ')[0];
+ const propre=t=>String(t||'').replace(/\*\*/g,'').replace(/\[[^\]]+\]/g,'')
+  .replace(/\s+/g,' ').trim().replace(/[:—-]+$/,'').trim();
+ let pistes=[...chapitre.matchAll(/(?:^[-*•]\s+|^\d+[.)]\s+|^###\s+)\*\*([^*]{4,90})\*\*/gm)]
+  .map(m=>propre(m[1])).filter(t=>!/^\d{4}\b/.test(t));
+ if(pistes.length<2){
+  const zonePistes=(chapitre.split(/###\s*Pistes[^\n]*/i)[1]||chapitre);
+  const candidates=[
+   ...zonePistes.matchAll(/^#{3,4}\s+(.{4,90})$/gm),
+   ...zonePistes.matchAll(/^(?:[-*•]\s+|\d+[.)]\s+)(?:Piste\s*\d*\s*[:—-]\s*)?([^:\n—-]{4,80})\s*[:—-]/gm),
+   ...zonePistes.matchAll(/^\|\s*([^|]{4,80}?)\s*\|/gm),
+   ...zonePistes.matchAll(/^([A-ZÀ-ÖØ-Þ][^:\n]{8,85})\s*:\s*(?:Horizon|horizon)/gm),
+   ...zonePistes.matchAll(/^([A-ZÀ-ÖØ-Þ][^:\n]{8,85})\s*:\s/gm)]
+   .map(m=>propre(m[1]))
+   .filter(t=>t&&!/historique|emplois projetés|pistes à étudier|piste$/i.test(t)
+    &&!/^\d{4}\b/.test(t)&&!/^[-: ]+$/.test(t));
+  pistes=[...new Set([...pistes,...candidates])];}
+ pistes=[...new Set(pistes)].slice(0,5);
+ if(pistes.length<2){
+  // Secours déterministe depuis les pièces : jamais de carte générique seule.
+  const faits=faitsLocaux(corpusTexte,500);
+  const secours=[];
+  if(faitsParMots(faits,/passage cadre|gf supérieur|projet professionnel|évolution/i,1).length)
+   secours.push('Mettre en œuvre et structurer le projet professionnel à moyen terme');
+  if(faitsParMots(faits,/formation|diplôme|compétence|certification/i,1).length)
+   secours.push('Consolider la professionnalisation');
+  if(faitsParMots(faits,/management|encadrement|animation|tuteur|équipe/i,1).length)
+   secours.push('Développer le périmètre d’animation');
+  pistes=[...new Set([...pistes,...secours])].slice(0,5);}
+ if(!pistes.length)pistes.push('Structurer le projet professionnel');
+ // Historique daté : années du chapitre Nexus d’abord, sinon mentions projet des pièces.
+ let annees=[...chapitre.matchAll(/\b(20\d{2})\b/g)].map(m=>+m[1])
+  .filter(y=>y>=2000&&y<=new Date().getFullYear());
+ if(new Set(annees).size<3){
+  annees=faitsLocaux(corpusTexte,600)
+   .filter(f=>/passage cadre|gf supérieur|projet professionnel|évolution|mobilité/i.test(f.texte))
+   .map(f=>f.annee).filter(y=>y&&y>=2000&&y<=new Date().getFullYear());}
+ annees=[...new Set(annees)].sort((a,b)=>a-b);
+ if(annees.length>8){
+  const pas=(annees.length-1)/7;
+  annees=Array.from({length:8},(_,i)=>annees[Math.round(i*pas)]);}
+ const debut=annees.length?annees[0]:2003,fin=new Date().getFullYear();
+ const couleurs=['#0b5cad','#1b7fd4','#0e7c6b','#7c4dff','#e67e22'];
+ const hauteur=120+pistes.length*64,axeY=60+pistes.length*32;
+ const X=y=>30+(y-debut)/Math.max(1,fin-debut)*300;
+ let svg='<svg viewBox="0 0 760 '+hauteur+'" width="100%">'
+  +'<text x="20" y="24" font-size="12" fill="#667">Mentions datées du projet</text>'
+  +'<text x="430" y="24" font-size="12" fill="#667">Pistes de carrière</text>'
+  +'<line x1="30" y1="'+axeY+'" x2="330" y2="'+axeY+'" stroke="#0b5cad" stroke-width="3"/>';
+ for(const y of annees){
+  svg+='<circle cx="'+X(y)+'" cy="'+axeY+'" r="4" fill="#0b5cad"/>'
+   +'<text x="'+X(y)+'" y="'+(axeY+20)+'" font-size="10" text-anchor="middle" fill="#445">'+y+'</text>';}
+ svg+='<circle cx="330" cy="'+axeY+'" r="8" fill="#0b5cad"/>'
+  +'<text x="270" y="'+(axeY+38)+'" font-size="12">Aujourd’hui · '+fin+'</text>';
+ const lignesTitre=t=>{
+  const mots=t.split(' '),lignes=[''];
+  for(const mot of mots){
+   if((lignes[lignes.length-1]+' '+mot).trim().length>34&&lignes.length<2)lignes.push(mot);
+   else lignes[lignes.length-1]=(lignes[lignes.length-1]+' '+mot).trim();}
+  return lignes;};
+ pistes.forEach((piste,i)=>{
+  const y=52+i*64,lignes=lignesTitre(piste);
+  svg+='<path d="M330 '+axeY+' C 380 '+axeY+', 380 '+(y+24)+', 425 '+(y+24)
+   +'" fill="none" stroke="'+couleurs[i%5]+'" stroke-width="3" stroke-dasharray="7 5"/>'
+   +'<rect x="425" y="'+y+'" width="315" height="48" rx="10" fill="'+couleurs[i%5]+'"/>'
+   +lignes.map((ligne,j)=>'<text x="582" y="'+(y+(lignes.length>1?20:29)+j*16)
+    +'" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">'
+    +esc(ligne)+'</text>').join('');});
+ // Zoom sous le schéma : mentions datées et détail des pistes, cités.
+ const zoneHisto=(chapitre.split(/###\s*Pistes[^\n]*/i)[0]||'');
+ const zonePistes=(chapitre.split(/###\s*Pistes[^\n]*/i)[1]||'');
+ const items=zone=>{
+  const liste=[];
+  for(const ligne of zone.split('\n')){
+   const t=ligne.trim();
+   if(!t||/^#{2,4}\s/.test(t))continue;
+   if(/^[-*•]\s+/.test(t)||/^\d+[.)]\s+/.test(t)
+    ||/^[A-ZÀ-ÖØ-Þ][^:\n]{8,85}\s*:\s/.test(t))liste.push(t.replace(/^[-*•]\s+|^\d+[.)]\s+/,''));
+   else if(liste.length)liste[liste.length-1]+=' '+t;}
+  return liste;};
+ const mentions=items(zoneHisto).filter(t=>/\b20\d{2}\b/.test(t)).slice(0,14);
+ const detailsPistes=items(zonePistes)
+  .filter(t=>!/^leur réalisation/i.test(t)).slice(0,5);
+ const zoom=(mentions.length||detailsPistes.length)
+  ?'<details open style="margin-top:10px"><summary><b>Zoom : mentions datées et détail des pistes</b></summary>'
+   +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:10px">'
+   +(mentions.length?'<div><h3>Mentions datées du projet</h3><table>'
+     +mentions.map(t=>{const annee=(t.match(/\b(20\d{2})\b/)||[])[1]||'—';
+       return '<tr><td><b>'+annee+'</b></td><td>'+inline(t.slice(0,300))+'</td></tr>';}).join('')
+     +'</table></div>':'')
+   +(detailsPistes.length?'<div><h3>Détail des pistes</h3><ul>'
+     +detailsPistes.map(t=>'<li>'+inline(t.slice(0,640))+'</li>').join('')+'</ul></div>':'')
+   +'</div></details>':'';
+ return '<!--carte--><div class="card" style="max-width:none"><h3>Temporal Nexus — frise et pistes</h3>'
+  +'<p>Pistes évoquées, hypothèses issues du profil et scénarios saisis. Leur réalisation reste à étudier. '
+  +'</p>'+svg+'</svg>'+zoom+'</div>';}
+
+function nexusHtml(corpusTexte=corpus){
+ const annees={};for(const m of String(corpusTexte||'').matchAll(/\b(19[9]\d|20[0-2]\d)\b/g))
+  annees[m[1]]=(annees[m[1]]||0)+1;
+ const docs={};for(const m of String(corpusTexte||'').matchAll(/=== PIÈCE : (\d{4})/g))
+  docs[m[1]]=(docs[m[1]]||0)+1;
+ const cats={'Mobilités':/mutation|mobilité|affectation/gi,'GF / NR':/\bGF ?\d|\bNR ?\d/gi,
+  'Formations':/formation|stage|e-learning/gi,'Diplômes':/diplôme|BTS|licence|master/gi};
+ const themes={'Technique':/technique/gi,'Pilotage':/pilotage/gi,'Management':/management|manager/gi,
+  'Qualité':/qualité/gi,'Formation':/formation/gi,'Projet':/projet/gi};
+ const barres=(obj,titre,couleur)=>{const e=Object.entries(obj).sort();
+  if(!e.length)return '';const max=Math.max(...e.map(x=>x[1]));
+  return '<div class="card"><h3>'+titre+'</h3><svg viewBox="0 0 760 230" width="100%">'
+  +e.map((x,i)=>{const w=680/e.length,bx=40+i*w,bh=x[1]/max*150;
+   return '<rect x="'+bx+'" y="'+(195-bh)+'" width="'+Math.max(4,w-6)+'" height="'+bh+'" rx="3" fill="'+couleur+'"/>'
+   +'<text x="'+(bx+w/2-3)+'" y="'+(188-bh)+'" text-anchor="middle" font-size="10" font-weight="bold">'+x[1]+'</text>'
+   +'<text x="'+(bx+w/2-3)+'" y="215" text-anchor="middle" font-size="10" transform="rotate(-35 '+(bx+w/2)+' 215)">'+x[0]+'</text>';}).join('')
+  +'</svg></div>';};
+ const compte=o=>Object.fromEntries(Object.entries(o).map(([k,re])=>[k,(String(corpusTexte||'').match(re)||[]).length]));
+
+ const comp=compte({'Technique':/technique|expertise/gi,'Pilotage':/pilotage|indicateur|performance/gi,
+  'Management':/management|manager|animation|tuteur/gi,'Qualité':/qualité|contrôle|fiabilité/gi,
+  'Formation':/formation|compétence/gi,'Projet':/projet|innovation/gi,
+  'Data':/data|power bi|données/gi,'Sécurité':/sécurité|prévention|accident/gi});
+ const axes=Object.entries(comp),maxC=Math.max(...axes.map(x=>x[1]),1);
+ const point=(i,v)=>{const a=Math.PI*2*i/axes.length-Math.PI/2,r=95*v;
+  return (190+r*Math.cos(a)).toFixed(0)+','+(150+r*Math.sin(a)).toFixed(0);};
+ const araignee='<div class="card"><h3>Diagramme araignée — compétences clés</h3>'
+  +'<svg viewBox="0 0 380 300" width="100%">'
+  +[0.25,0.5,0.75,1].map(n=>'<polygon fill="none" stroke="#dbe4ee" points="'
+   +axes.map((_,i)=>point(i,n)).join(' ')+'"/>').join('')
+  +'<polygon fill="#0b5cad55" stroke="#0b5cad" stroke-width="2" points="'
+  +axes.map((x,i)=>point(i,x[1]/maxC)).join(' ')+'"/>'
+  +axes.map((x,i)=>{const a=Math.PI*2*i/axes.length-Math.PI/2;
+   return '<text x="'+(190+125*Math.cos(a)).toFixed(0)+'" y="'+(150+118*Math.sin(a)).toFixed(0)
+   +'" text-anchor="middle" font-size="12" font-weight="bold">'+x[0]+' ('+x[1]+')</text>';}).join('')
+  +'</svg><p>Chaque chiffre compte les mentions des mots-clés de la compétence dans toutes tes pièces déposées. Intensité documentaire, pas un niveau certifié : un thème très documenté, comme la formation dans les PIF, ressort plus fort.</p></div>';
+
+ const anneesDocs=(Object.keys(docs).length?Object.entries(docs):Object.entries(annees)).sort();
+ const frise=anneesDocs.length?'<div class="card"><h3>Frise documentaire</h3>'
+  +'<svg viewBox="0 0 760 140" width="100%">'
+  +'<line x1="40" y1="70" x2="720" y2="70" stroke="#0b5cad" stroke-width="3"/>'
+  +anneesDocs.map((x,i)=>{const cx=60+i*(640/Math.max(1,anneesDocs.length-1));
+   return '<circle cx="'+cx+'" cy="70" r="'+(7+ +x[1]*2)+'" fill="#12a594" stroke="#fff" stroke-width="2"/>'
+   +'<text x="'+cx+'" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">'+x[1]+'</text>'
+   +'<text x="'+cx+'" y="105" text-anchor="middle" font-size="12" font-weight="bold">'+x[0]+'</text>';}).join('')
+  +'</svg><p>Nombre de documents par année, sur la frise.</p></div>':'';
+ return '<!--carte--><div class="card"><h3>Temporal Nexus — tableau de bord documentaire</h3>'
+ +'<p>Mentions datées du dossier et emplois projetés. Une mention n’est pas une date d’effet certifiée ; l’intensité est un nombre de mentions, pas un niveau de compétence.</p>'
+ +'<div class="grid">'
+ +barres(annees,'Densité des mentions par année','#0b5cad')
+ +frise
+ +barres(compte(cats),'Mentions par catégorie','#7c4dff')
+ +araignee
+ +'</div></div>';}
+
+
+function sommaireHtml(rapportTexte=rapport){
+ const principaux=['Fiche A4',...CHAPITRES.map(c=>c[0])];
+ const titres=[...new Set([...String(rapportTexte||'').matchAll(/^## (.+)$/gm)].map(m=>m[1]))]
+  .filter(t=>principaux.some(x=>t.startsWith(x)));
+ if(!titres.length)return '';
+ return '<section class="sommaire"><h2>Sommaire</h2><ol>'+titres.map(t=>
+  '<li><a href="#chap-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'">'+esc(t)+'</a></li>').join('')
+  +'</ol></section>';}
+
+
+function validerCitations(texte,corpusTexte=corpus){
+ const pieces=new Map(piecesCorpus(corpusTexte).map(p=>[p.nom,Math.max(0,...p.lignes.map(l=>l.n))]));
+ let total=0,invalides=0;
+ for(const m of String(texte||'').matchAll(/\[([^\]·[]+)· l\.(\d+)/g)){
+  total++;const nom=m[1].trim(),ligne=+m[2];
+  const max=pieces.get(nom);
+  if(max===undefined||ligne<1||ligne>max)invalides++;}
+ return {total,invalides};}
+
+function validerCitationsLigne(texte,corpusTexte=corpus){
+ const pieces=new Map(piecesCorpus(corpusTexte).map(p=>[p.nom,
+  new Map(p.lignes.map(l=>[l.n,l.texte]))]));
+ const mots=t=>new Set(t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .match(/[a-z0-9]{4,}/g)||[]);
+ let total=0,suspectes=0;const exemples=[];
+ for(const phrase of String(texte||'').split('\n')){
+  for(const m of phrase.matchAll(/\[([^\]·[]+)· l\.(\d+)/g)){
+   total++;
+   const lignesPiece=pieces.get(m[1].trim());
+   const ligne=lignesPiece?[+m[2]-2,+m[2]-1,+m[2],+m[2]+1,+m[2]+2]
+    .map(n=>lignesPiece.get(n)||'').join(' '):undefined;
+   if(!ligne||!ligne.trim()){suspectes++;continue;}
+   const motsPhrase=mots(phrase.replace(/\[[^\]]+\]/g,''));
+   const motsLigne=mots(ligne);
+   const chiffresPhrase=(phrase.match(/\d{2,}/g)||[]).filter(c=>!ligne.includes(c));
+   const communs=[...motsPhrase].filter(mot=>motsLigne.has(mot)).length;
+   if(motsPhrase.size>4&&communs===0){
+    suspectes++;
+    if(exemples.length<5)exemples.push(m[0]+' : '+phrase.trim().slice(0,90));}}}
+ return {total,suspectes,exemples};}
+function journaliserValidation(){
+ if(!rapport||!corpus)return;
+ const v=validerCitations(rapport);
+ const vl=validerCitationsLigne(rapport);
+ log('Citations : '+v.total+' au total, '+v.invalides+' hors bornes, '
+  +vl.suspectes+' suspecte(s) sur la ligne exacte.');
+ for(const e of vl.exemples)log('  ⚠️ '+e);}
+
+function graphesDansChapitres(htmlCorps,htmlGraphes){
+ const morceaux=String(htmlGraphes).replace('<div class="grid">','').split('<!--carte-->').filter(x=>x.trim());
+ const cartes=morceaux.map(m=>[m,(m.match(/<h3>([^<]+)<\/h3>/)||[])[1]||'']);
+ if(!cartes.length)return htmlGraphes+htmlCorps;
+ const chapitreDe=titre=>/RPC/.test(titre)?'Tableau RPC'
+  :/Trajectoire NR|Frise de carrière|Groupe fonctionnel/.test(titre)
+   ?'Trajectoire de carrière'
+  :/Nexus|Pistes/.test(titre)?'Temporal Nexus'
+  :/Objectifs relevés/.test(titre)?'Critique des objectifs'
+  :/Demandes récurrentes/.test(titre)?'Suivi des demandes'
+  :/formation/i.test(titre)?'Axes d’amélioration et professionnalisation'
+  :/période de manager/.test(titre)?'Constats sur le management'
+  :/SMART/.test(titre)?'Objectifs SMART':'Fiche A4';
+ let corps=htmlCorps;const restantes=[];const parChapitre=new Map();
+ for(const carte of cartes){
+  const chapitre=chapitreDe(carte[1]);
+  if(!parChapitre.has(chapitre))parChapitre.set(chapitre,[]);
+  parChapitre.get(chapitre).push(carte[0]);
+  if(/Trajectoire NR|RPC perçue/.test(carte[1])){
+   if(!parChapitre.has('Fiche A4'))parChapitre.set('Fiche A4',[]);
+   parChapitre.get('Fiche A4').push(carte[0]);}}
+ const ordreTrajectoire=['Frise de carrière','Groupe fonctionnel','Trajectoire NR'];
+ if(parChapitre.has('Trajectoire de carrière'))
+  parChapitre.get('Trajectoire de carrière').sort((a,b)=>{
+   const rang=x=>{const i=ordreTrajectoire.findIndex(t=>x.includes(t));return i<0?9:i;};
+   return rang(a)-rang(b);});
+ for(const [chapitre,liste] of parChapitre){
+  const ancre='<h2>'+chapitre+'</h2>';
+  if(corps.includes(ancre))corps=corps.replace(ancre,ancre+liste.join(''));
+  else restantes.push(...liste);}
+ return (restantes.length?'<div>'+restantes.join('')+'</div>':'')+corps;}
+
+function afficherRapport(){
+ if(!rapport)return;
+ $('rapportVide').hidden=true;
+ const nexus=/^## Temporal Nexus/m.test(rapport)?nexusPistesHtml()+nexusHtml():'';
+ const vq=validerCitations(rapport),vlq=validerCitationsLigne(rapport);
+ const jauge='<section><h2>Qualité du rapport</h2><p><b>'+vq.total+' citations</b> · '
+  +vq.invalides+' hors bornes · '+vlq.suspectes+' suspectes sur la ligne exacte · '
+  +(rapport.match(/à confirmer/gi)||[]).length+' « à confirmer » · '
+  +rapport.split(/\s+/).length.toLocaleString('fr-FR')+' mots</p></section>';
+ $('rendu').innerHTML='<style>'+STYLE_RAPPORT+'</style>'+jauge+sommaireHtml()
+  +graphesDansChapitres(mdHtml(rapport),graphiques(rapport)+nexus);}
+
+function rapportHtml(){
+ const vision=visionRapport==='deux'?'Visions Salarié + Manager'
+  :visionRapport==='manager'?'Vision Manager':'Vision Salarié';
+ const moteur=moteurRapport&&LIBELLES_MOTEUR[moteurRapport]
+  ?' · Moteur : '+LIBELLES_MOTEUR[moteurRapport]:'';
+ const nexus=/^## Temporal Nexus/m.test(rapport)?nexusPistesHtml()+nexusHtml():'';
+ return '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
+ +'<meta name="viewport" content="width=device-width,initial-scale=1">'
+ +'<title>Préparer mon EAP</title><style>'+STYLE_RAPPORT+'</style></head><body>'
+ +'<header><div class="wrap"><h1>Préparer mon EAP</h1><p>'
+ +($('nomSalarie')?.value?esc($('nomSalarie').value)+' · ':'')
+ +vision+' · EAP '+($('anneeEap')?.value||2027)+' · rapport cité'+moteur
+ +' · Version '+VERSION_CAP_EAP+'</p></div></header>'
+ +'<div class="wrap">'+sommaireHtml()
+ +graphesDansChapitres(mdHtml(rapport),graphiques(rapport)+nexus)
+ +'</div></body></html>';}
+
+$('export').addEventListener('click',()=>{if(!rapport)return;
+ const w=window.open('','_blank');w.document.write(rapportHtml());
+ w.document.close();w.focus();setTimeout(()=>w.print(),400);});
+function crc32(bytes){
+ let table=crc32.table;
+ if(!table){table=crc32.table=[];
+  for(let n=0;n<256;n++){let c=n;
+   for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;table[n]=c>>>0;}}
+ let crc=0xFFFFFFFF;
+ for(const b of bytes)crc=table[(crc^b)&0xFF]^(crc>>>8);
+ return (crc^0xFFFFFFFF)>>>0;}
+function zipStocke(fichiers){
+ const enc=new TextEncoder();const morceaux=[];const central=[];let offset=0;
+ for(const [nom,contenu] of fichiers){
+  const nomBytes=enc.encode(nom),data=contenu instanceof Uint8Array?contenu:enc.encode(contenu),crc=crc32(data);
+  const local=new DataView(new ArrayBuffer(30));
+  local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);
+  local.setUint32(14,crc,true);local.setUint32(18,data.length,true);
+  local.setUint32(22,data.length,true);local.setUint16(26,nomBytes.length,true);
+  morceaux.push(new Uint8Array(local.buffer),nomBytes,data);
+  const cen=new DataView(new ArrayBuffer(46));
+  cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+  cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);
+  cen.setUint32(24,data.length,true);cen.setUint16(28,nomBytes.length,true);
+  cen.setUint32(42,offset,true);
+  central.push(new Uint8Array(cen.buffer),nomBytes);
+  offset+=30+nomBytes.length+data.length;}
+ const tailleCentral=central.reduce((a,c)=>a+c.length,0);
+ const fin=new DataView(new ArrayBuffer(22));
+ fin.setUint32(0,0x06054b50,true);fin.setUint16(8,fichiers.length,true);
+ fin.setUint16(10,fichiers.length,true);fin.setUint32(12,tailleCentral,true);
+ fin.setUint32(16,offset,true);
+ return new Blob([...morceaux,...central,new Uint8Array(fin.buffer)],
+  {type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});}
+function rapportDocx(images=[]){
+ const echap=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const runs=t=>t.split(/(\*\*[^*]+\*\*)/g).map(part=>
+  part.startsWith('**')
+   ?'<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">'+echap(part.slice(2,-2))+'</w:t></w:r>'
+   :'<w:r><w:t xml:space="preserve">'+echap(part)+'</w:t></w:r>').join('');
+ const para=(t,style)=>'<w:p>'+(style?'<w:pPr><w:pStyle w:val="'+style+'"/></w:pPr>':'')
+  +runs(t)+'</w:p>';
+ const corps=[];
+ const imagePara=(i,img)=>'<w:p><w:r><w:drawing>'
+  +'<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
+  +'<wp:extent cx="'+Math.round(8.6*360000)+'" cy="'+Math.round(14*360000*(img.hauteur||0.55))+'"/>'
+  +'<wp:docPr id="'+(i+1)+'" name="graphe'+(i+1)+'"/>'
+  +'<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+  +'<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+  +'<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+  +'<pic:nvPicPr><pic:cNvPr id="'+(i+1)+'" name="graphe'+(i+1)+'.png"/><pic:cNvPicPr/></pic:nvPicPr>'
+  +'<pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rIdImg'+(i+1)+'"/>'
+  +'<a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+  +'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+Math.round(8.6*360000)+'" cy="'+Math.round(14*360000*(img.hauteur||0.55))+'"/></a:xfrm>'
+  +'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
+  +'</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+ const imagesRestantes=new Set(images.keys());
+ for(const ligne of rapport.split('\n')){
+  const t=ligne.trim();if(!t||/^\|[-: |]+\|$/.test(t))continue;
+  if(t.startsWith('## ')&&images.length){
+   const chapitre=t.slice(3).trim();
+   corps.push(para(chapitre,'Heading1'));
+   images.forEach((img,i)=>{
+    if(imagesRestantes.has(i)&&(img.chapitre===chapitre
+     ||(!img.chapitre&&chapitre==='Fiche A4'))){
+     corps.push(imagePara(i,img));imagesRestantes.delete(i);}});
+   continue;}
+  if(t.startsWith('# '))corps.push(para(t.slice(2),'Title'));
+  else if(t.startsWith('## '))corps.push(para(t.slice(3),'Heading1'));
+  else if(t.startsWith('### '))corps.push(para(t.slice(4),'Heading2'));
+  else if(/^[-*•] /.test(t))corps.push(para('• '+t.slice(2)));
+  else if(t.startsWith('|'))corps.push(para(t.split('|').map(c=>c.trim()).filter(Boolean).join(' — ')));
+  else corps.push(para(t.replace(/^_+|_+$/g,'')));}
+ if(imagesRestantes.size){
+  corps.push(para('Graphiques','Heading1'));
+  imagesRestantes.forEach(i=>corps.push(imagePara(i,images[i])));}
+ const documentXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+  +corps.join('')
+  +'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
+  +'<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr>'
+  +'</w:body></w:document>';
+ const stylesXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+  +'<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'
+  +'<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:rPr><w:b/><w:sz w:val="36"/></w:rPr></w:style>'
+  +'<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:rPr><w:b/><w:sz w:val="28"/><w:color w:val="0B5CAD"/></w:rPr></w:style>'
+  +'<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:rPr><w:b/><w:sz w:val="24"/></w:rPr></w:style>'
+  +'</w:styles>';
+ return zipStocke([
+  ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+   +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+   +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+   +'<Default Extension="xml" ContentType="application/xml"/>'
+   +(images.length?'<Default Extension="png" ContentType="image/png"/>':'')
+   +'<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+   +'<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+   +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+   +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+  ['word/document.xml',documentXml],
+  ['word/styles.xml',stylesXml],
+  ['word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+   +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+   +images.map((img,i)=>'<Relationship Id="rIdImg'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/graphe'+(i+1)+'.png"/>').join('')
+   +'</Relationships>'],
+  ...images.map((img,i)=>['word/media/graphe'+(i+1)+'.png',img.png])
+ ]);}
+async function graphesPng(){
+ const source=graphiques(rapport)+(/## Temporal Nexus/.test(rapport)?nexusPistesHtml():'');
+ const cartes=[...source.matchAll(/(?:<h3>([^<]+)<\/h3>|<h2>([^<]+)<\/h2>)[\s\S]*?(<svg[\s\S]*?<\/svg>)/g)]
+  .map(m=>({titre:m[1]||m[2]||'',svg:m[3]}));
+ const chapitreDe=(titre,svg)=>/Trajectoire NR|Frise de carrière|Groupe fonctionnel/.test(titre)
+   ||/NR \d+ en 20\d\d/.test(svg)?'Trajectoire de carrière'
+  :/RPC/.test(titre)?'Tableau RPC'
+  :/Nexus/.test(titre)?'Temporal Nexus'
+  :/Objectifs relevés/.test(titre)?'Critique des objectifs'
+  :/Demandes récurrentes/.test(titre)?'Suivi des demandes'
+  :/formation/i.test(titre)?'Axes d’amélioration et professionnalisation'
+  :/période de manager/.test(titre)?'Constats sur le management'
+  :/SMART/.test(titre)?'Objectifs SMART':'Fiche A4';
+ const images=[];
+ for(const {titre,svg} of cartes.slice(0,16)){
+  try{
+   const vb=svg.match(/viewBox="([\d. ]+)"/);
+   const dims=vb?vb[1].trim().split(/\s+/).map(Number):[0,0,800,440];
+   const largeur=1200,hauteur=Math.max(200,Math.round(1200*dims[3]/dims[2]));
+   const img=new Image();
+   await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+   const canvas=document.createElement('canvas');
+   canvas.width=largeur;canvas.height=hauteur;
+   const ctx2=canvas.getContext('2d');
+   ctx2.fillStyle='#ffffff';ctx2.fillRect(0,0,largeur,hauteur);
+   ctx2.drawImage(img,0,0,largeur,hauteur);
+   const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+   if(blob)images.push({png:new Uint8Array(await blob.arrayBuffer()),
+    hauteur:hauteur/largeur,chapitre:chapitreDe(titre,svg)});
+  }catch(e){/* graphe ignoré si conversion impossible */}}
+ return images;}
+$('exportWord').addEventListener('click',async ()=>{
+ if(!rapport)return;
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(rapportDocx(await graphesPng()));a.download='rapport-eap.docx';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);});
+$('editerFiche').addEventListener('click',()=>{
+ const m=rapport.match(/## Fiche A4\n([\s\S]*?)(?=\n## |$)/);
+ $('ficheTexte').value=m?m[1].trim():'';
+ $('zoneFiche').hidden=false;$('ficheTexte').focus();});
+$('appliquerFiche').addEventListener('click',async()=>{
+ const fiche=$('ficheTexte').value.trim();
+ rapport=/## Fiche A4\n[\s\S]*?(?=\n## |$)/.test(rapport)
+  ?rapport.replace(/## Fiche A4\n[\s\S]*?(?=\n## |$)/,'## Fiche A4\n\n'+fiche+'\n')
+  :rapport+'\n\n## Fiche A4\n\n'+fiche;
+ $('zoneFiche').hidden=true;afficherRapport();journaliserValidation();
+ await cacheEcrire('dernier-rapport',rapport);
+ log('Fiche A4 mise à jour dans le rapport.');});
+$('exportHtml').addEventListener('click',()=>{if(!rapport)return;
+ const telecharger=(contenu,nom)=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([contenu],{type:'text/html'}));
+  a.download=nom;a.click();};
+ if(visionRapport==='deux'&&rapport.includes('\n\n---\n\n')){
+  const [salarie,manager]=rapport.split('\n\n---\n\n');
+  const complet=rapport;
+  rapport=salarie;telecharger(rapportHtml(),'rapport-eap-salarie.html');
+  rapport=manager;telecharger(rapportHtml(),'rapport-eap-manager.html');
+  rapport=complet;
+  log('Double vision : deux fichiers HTML séparés, salarié et manager.');
+ }else telecharger(rapportHtml(),'rapport-eap.html');});
+$('ajouterFichiers').addEventListener('click',()=>$('files').click());
+$('files').addEventListener('change',e=>charger(e.target.files));
+const dz=$('drop');
+dz.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';});
+dz.addEventListener('dragenter',e=>e.preventDefault());
+dz.addEventListener('drop',e=>{e.preventDefault();charger(e.dataTransfer.files);});
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',e=>e.preventDefault());
+</script><button onclick="window.scrollTo({top:0,behavior:'smooth'});document.documentElement.scrollTop=0" title="Revenir en haut"
+style="position:fixed;bottom:18px;right:18px;width:52px;height:52px;border-radius:999px;
+border:0;background:#0b5cad;color:#fff;font-size:1.4rem;cursor:pointer;
+box-shadow:0 4px 14px #0004;z-index:99">↑</button></body></html>
