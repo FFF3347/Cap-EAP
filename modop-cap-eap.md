@@ -1,19 +1,29 @@
 # Cap EAP — mode opératoire
 
-Version publique 29/12/2026 · sans IA + Copilot365 en option.
-Hors ligne, souverain, aucune clé API, aucun quota.
+Version publique 29/12/2026 · socle local sans IA + Copilot365 en option.
+Aucune clé API, aucun quota. Vision unique : salarié OU manager.
+Pas entièrement hors ligne : au premier usage, un accès réseau est
+nécessaire pour charger les bibliothèques de lecture PDF et d'OCR
+depuis un CDN. Les documents déposés ne sont pas envoyés pour cette
+lecture ; sans réseau ni cache navigateur, PDF et scannés peuvent
+ne pas être lus.
 
 ## 1 · Déposer les documents
 
 Onglet **Mes documents et analyse** : glisser-déposer les pièces EAP
 (PDF, DOCX, XLSX, TXT) ou bouton **Ajouter des fichiers**.
 Extraction locale, OCR français si document scanné, cache navigateur.
+Premier usage : connexion réseau requise pour charger les bibliothèques
+PDF/OCR depuis un CDN, documents non envoyés pour cette lecture.
 
-## 2 · Choisir vision, moteur, mode
+## 2 · Choisir vision, génération, mode
 
-- **Vision unique** : Salarié OU Manager.
-- **Moteur** : Socle local (sans IA, instantané, moteur de référence)
-  ou Copilot365 (prompt prêt à coller, sous 128 000 caractères).
+- **Vision unique** : Salarié OU Manager, pas les deux.
+- **Génération** : Socle local (sans IA, instantané, référence,
+  aucune clé, aucun quota) ou Copilot365 en option (prompt prêt à
+  coller, sous 128 000 caractères, aucune clé). Avec Copilot365,
+  c'est toi qui colles le prompt : relis-le avant, ce que tu colles
+  dans Copilot y est transmis.
 - **Mode** : Synthèse (6 chapitres), Standard, Approfondi.
 - Poste actuel et poste visé optionnels : commencer par le NOM DU POSTE.
   Champs persistants entre sessions.
