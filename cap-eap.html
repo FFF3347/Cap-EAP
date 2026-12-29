@@ -32,14 +32,14 @@ fieldset,#panneauCopilot{border-color:#33445c}#panneauCopilot{background:#121a26
 #drop{background:#14202f}nav button{background:#1a2330;color:#e8eef5}}
 h3{clear:both}</style></head><body>
 <header><div class="wrap" style="position:relative"><button id="engrenage" title="Réglages" aria-label="Réglages" style="position:absolute;top:0;right:1rem;background:#ffffff2b;border:1px solid #ffffff66;color:#fff;border-radius:999px;width:44px;height:44px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1">⚙️</button><h1>Cap EAP</h1>
-<p>Préparer mon entretien annuel, vision salarié et manager, rapport cité pièce et ligne.</p>
+<p>Préparer mon entretien annuel, vision unique salarié OU manager, rapport cité pièce et ligne.</p>
 <span class="badge">Extraction locale</span><span class="badge">OCR des scannés</span>
 <span class="badge">Aucun compte</span><span class="badge">Sans IA + Copilot</span><span class="badge">Version 29/12/2026</span>
 <span class="badge">Temporal Nexus</span><span class="badge">SMART 2027 · PIH 2030</span>
 </div></header><div class="wrap">
 <div id="barreGlobale" hidden style="position:sticky;top:0;z-index:9;background:#0b5cad;color:#fff;
 padding:.5rem 1rem;border-radius:0 0 12px 12px;margin-bottom:10px">
-<span id="barreGlobaleTexte"></span> · <span id="compteurAppels">0 appel modèle</span>
+<span id="barreGlobaleTexte"></span>
 <div style="background:#ffffff44;height:8px;border-radius:999px;margin-top:6px">
 <div id="barreGlobaleJauge" style="background:#12a594;height:100%;width:0%;border-radius:999px;transition:width .3s"></div></div></div>
 <nav><button class="actif" data-onglet="accueil">Accueil</button>
@@ -47,28 +47,23 @@ padding:.5rem 1rem;border-radius:0 0 12px 12px;margin-bottom:10px">
 <button data-onglet="rapport">Mon rapport</button>
 </nav>
 <section class="carte" id="onglet-accueil"><h2>Comment ça marche</h2>
-<p>Cap EAP prépare ton entretien annuel à partir de tes propres documents : entretiens d’appréciation et professionnels, fiches C01, plans individuels de formation, CV, historique RPC. Il produit un rapport cité pièce et ligne, en vision salarié, vision manager, ou les deux.</p>
+<p>Cap EAP prépare ton entretien annuel à partir de tes propres documents : entretiens d’appréciation et professionnels, fiches C01, plans individuels de formation, CV, historique RPC. Il produit un rapport cité pièce et ligne, en vision unique : salarié OU manager.</p>
 <div class="etapes">
-<div class="etape"><b>1 · Dépose tes documents</b><br>PDF, Word, Excel, texte. Les documents scannés sont lus par OCR local, en français. Tout est extrait sur ton poste : aucun fichier n’est envoyé tel quel.</div>
-<div class="etape"><b>2 · Relevé de faits cités</b><br>En local et Copilot365, le relevé est extrait sur ton poste. Avec Gemini, il est construit par le modèle. L’outil construit un relevé exhaustif : dates, managers, objectifs chiffrés, formations, GF/NR, échelon d’ancienneté (automatique, entre 1 et 12 uniquement, jamais au-delà), RPC, engagements. Chaque fait garde sa pièce et sa ligne.</div>
-<div class="etape"><b>3 · Choisis le moteur et génère</b><br>Au lancement : Gemini avec ta clé, socle local sans IA externe, ou Copilot365 en copier-coller. Vision salarié, manager ou les deux. Coche les chapitres voulus : synthèse année par année, critique des objectifs, trajectoire, Temporal Nexus, objectifs SMART alignés PIH 2030, simulation d’entretien.</div>
+<div class="etape"><b>1 · Dépose tes documents</b><br>PDF, Word, Excel, texte. Les documents scannés sont lus par OCR dans le navigateur, en français. Au premier usage, un accès réseau charge les bibliothèques de lecture PDF et d’OCR depuis un CDN ; tes documents, eux, ne sont pas envoyés pour cette lecture.</div>
+<div class="etape"><b>2 · Relevé de faits cités</b><br>Le relevé est extrait sur ton poste, en socle local comme pour le prompt Copilot365. L’outil construit un relevé exhaustif : dates, managers, objectifs chiffrés, formations, GF/NR, échelon d’ancienneté (automatique, entre 1 et 12 uniquement, jamais au-delà), RPC, engagements. Chaque fait garde sa pièce et sa ligne.</div>
+<div class="etape"><b>3 · Choisis le moteur et génère</b><br>Au lancement : socle local sans IA, ou Copilot365 en copier-coller en option. Aucune clé, aucun quota. Vision unique : salarié OU manager. Coche les chapitres voulus : synthèse année par année, critique des objectifs, trajectoire, Temporal Nexus, objectifs SMART alignés PIH 2030, simulation d’entretien.</div>
 <div class="etape"><b>4 · Lis, exporte, questionne</b><br>Rapport en couleur avec graphiques NR, RPC et diagramme araignée des compétences. Export PDF ou HTML, prêt à imprimer ou à partager.</div></div>
 <h3>Ce qui te fait gagner du temps</h3>
 <ul>
 <li><b>Cache navigateur</b> : extraction, OCR et relevé sont gardés localement. Redéposer les mêmes pièces est instantané.</li>
-<li><b>Chapitres communs</b> : en double vision, les chapitres factuels ne sont générés qu’une fois.</li>
-<li><b>Génération parallèle</b> : les chapitres partent deux par deux, avec nouvel essai automatique si le modèle est saturé.</li>
+<li><b>Génération instantanée</b> : le socle local produit le rapport cité sans appel externe.</li>
 <li><b>Choix des chapitres</b> : régénère un seul chapitre sans tout refaire.</li></ul>
 <h3>Confidentialité</h3>
-<p>L’extraction et l’OCR sont locaux. Socle local : aucun appel externe. Copilot365 : tu colles toi-même le prompt préparé dans ton Copilot, puis tu rapportes sa réponse. Aucun compte Cap EAP, aucune donnée stockée ailleurs que dans ton navigateur.</p>
+<p>L’extraction et l’OCR sont locaux. Socle local : aucun envoi de tes documents, seules les bibliothèques PDF/OCR se chargent depuis un CDN au premier usage. Copilot365 : tu colles toi-même le prompt préparé dans ton Copilot, puis tu rapportes sa réponse ; ce que tu colles dans Copilot y est transmis, relis-le avant. Aucun compte Cap EAP, aucune donnée stockée ailleurs que dans ton navigateur.</p>
 <p><i>Aide à la préparation de l’entretien. Les décisions RH relèvent des personnes habilitées.</i></p>
 </section>
 <section class="carte" id="onglet-reglages" hidden><h2>Réglages</h2>
-<input id="key" type="hidden"><input id="model" type="hidden" value="gemini-3.5-flash-lite">
-<input id="keyGroq" type="hidden"><input id="keyOpenRouter" type="hidden">
-<input id="keyNvidia" type="hidden"><input id="keyCloudflare" type="hidden">
-<input id="compteCloudflare" type="hidden">
-<p>Version publique : sans IA + Copilot365. Aucune clé API, aucun quota, rien ne sort du navigateur.</p>
+<p>Socle local sans IA + Copilot365 en option. Aucune clé API, aucun quota. Tes documents restent dans le navigateur ; au premier usage, les bibliothèques PDF/OCR se chargent depuis un CDN.</p>
 <p><label>Nom du salarié : <input id="nomSalarie" placeholder="Prénom NOM"></label>
 <label>Année de l’EAP : <input id="anneeEap" type="number" value="2027" style="width:90px"></label>
 <span id="anneeInfo">Bilan 2026, projection 2027</span>
@@ -86,7 +81,7 @@ padding:.5rem 1rem;border-radius:0 0 12px 12px;margin-bottom:10px">
 <fieldset id="choixMoteur"><legend><b>Moteur au lancement</b></legend>
 <div class="moteurs">
 <label class="moteur-option"><input type="radio" name="moteur" value="local" checked><b>Socle local</b><small>Sans IA ni API externe. Faits cités et gabarits, qualité plus sobre.</small></label>
-<label class="moteur-option"><input type="radio" name="moteur" value="copilot"><b>Copilot365</b><small>Prompt prêt à coller, réponse à rapporter. Zéro clé, zéro quota Gemini.</small></label>
+<label class="moteur-option"><input type="radio" name="moteur" value="copilot"><b>Copilot365</b><small>Prompt prêt à coller, réponse à rapporter. Zéro clé, zéro quota.</small></label>
 </div></fieldset>
 <div id="panneauCopilot" hidden><h3>Pont Copilot365</h3>
 <p><b>1.</b> Clique « Préparer le prompt Copilot ». <b>2.</b> Colle le prompt dans Copilot365. <b>3.</b> Colle sa réponse ci-dessous, puis intègre-la : Cap EAP ajoute sommaire, graphiques, Nexus et exports.</p>
@@ -132,7 +127,7 @@ effacer.onclick=async()=>{if(!confirm('Effacer documents, caches et rapport ?'))
  $('promptCopilot').value='';$('reponseCopilot').value='';$('questionLibre').value='';
  $('reponseLibre').innerHTML='';majMoteur();
  const db=await idb();db.transaction('ocr','readwrite').objectStore('ocr').clear();
- localStorage.removeItem('gemini_key');$('key').value='';
+ for(const cle of ['gemini_key','groq_key','openrouter_key','cloudflare_token','cloudflare_account','nvidia_key'])localStorage.removeItem(cle);
  for(const id of ['posteActuel','posteVise','libreSalarie','libreManager']){
   localStorage.removeItem('cap_eap_'+id);if($(id))$(id).value='';}};
 $('onglet-reglages').append(effacer);
@@ -201,13 +196,7 @@ $('go').style.cssText='font-size:1.15rem;padding:.8rem 2.2rem;border-radius:999p
  +'box-shadow:0 4px 14px #0003;font-weight:bold';
 barreGo.append($('go'));
 grille.before(barreGo);
-$('key').value=localStorage.getItem('gemini_key')||'';
-$('key').addEventListener('change',()=>localStorage.setItem('gemini_key',$('key').value.trim()));
-for(const [id,cle] of [['keyGroq','groq_key'],['keyOpenRouter','openrouter_key'],
- ['keyCloudflare','cloudflare_token'],['compteCloudflare','cloudflare_account'],['keyNvidia','nvidia_key']]){
- $(id).value=localStorage.getItem(cle)||'';
- $(id).addEventListener('change',()=>localStorage.setItem(cle,$(id).value.trim()));}
-function moteurChoisi(){return document.querySelector('input[name="moteur"]:checked')?.value||'gemini';}
+function moteurChoisi(){return document.querySelector('input[name="moteur"]:checked')?.value||'local';}
 function majMoteur(){
  const moteur=moteurChoisi();
  localStorage.setItem('cap_eap_moteur',moteur);
@@ -215,19 +204,19 @@ function majMoteur(){
  if(rapportPret&&moteur===moteurRapport)$('go').textContent='Parcourir le rapport';
  else $('go').textContent=moteur==='copilot'?'Préparer le prompt Copilot':'Générer le rapport';}
 const moteurSauve=localStorage.getItem('cap_eap_moteur');
-if(['gemini','local','copilot'].includes(moteurSauve))
+if(['local','copilot'].includes(moteurSauve))
  document.querySelector('input[name="moteur"][value="'+moteurSauve+'"]').checked=true;
 document.querySelectorAll('input[name="moteur"]').forEach(r=>r.addEventListener('change',()=>{
  if(rapportPret&&moteurChoisi()!==moteurRapport)rapportPret=false;
  majMoteur();
- log('Moteur au lancement : '+(moteurChoisi()==='gemini'?'Gemini':moteurChoisi()==='local'?'socle local, sans IA externe':'Copilot365, copier-coller')+'.');}));
+ log('Moteur au lancement : '+(moteurChoisi()==='local'?'socle local, sans IA externe':'Copilot365, copier-coller')+'.');}));
 document.addEventListener('change',e=>{
  if(rapportPret&&e.target.matches('.chapitre,#vision')){rapportPret=false;majMoteur();}});
 document.addEventListener('input',e=>{
  if(rapportPret&&e.target.matches('#posteActuel,#posteVise,#libreSalarie,#libreManager,#anneeEap')){
   rapportPret=false;majMoteur();}});
 majMoteur();
-let pdfjsLib=null,tesseract=null,appels=0,debutSession=0;
+let pdfjsLib=null,tesseract=null,debutSession=0,modeSynthese=false;
 const barre=(pct,texte)=>{const b=$('barreGlobale');b.hidden=false;
  $('barreGlobaleJauge').style.width=pct+'%';
  const s=debutSession?Math.round((performance.now()-debutSession)/1000):0;
@@ -340,7 +329,7 @@ const CHAPITRES=[
 
 /* CAP_EAP_PURE_START */
 const VERSION_CAP_EAP='29/12/2026 · socle local optimisé';
-const LIBELLES_MOTEUR={gemini:'Gemini (clé API)',local:'socle local, sans IA externe',copilot:'Copilot365 (copier-coller)',cascade:'cascade gratuite (Groq/OpenRouter/Cloudflare/Gemini)'};
+const LIBELLES_MOTEUR={local:'socle local, sans IA externe',copilot:'Copilot365 (copier-coller)'};
 function piecesCorpus(corpusTexte=corpus){
  const morceaux=String(corpusTexte||'').split(/^=== PIÈCE : (.+?) ===$/m),pieces=[];
  for(let i=1;i<morceaux.length;i+=2){
@@ -1153,7 +1142,7 @@ function rapportLocal(vision,choisis,faits,corpusTexte,ctx){
   vues.set(cle,compte+1);return true;}).join('\n');}
 function promptCopilot(choisis,faits,ctx,corpusTexte=corpus){
  const effectifs=choisis.filter(i=>(i!==13||ctx.posteActuel)&&(i!==14||ctx.posteVise));
- const visions=ctx.vision==='deux'?['salarie','manager']:[ctx.vision];
+ const visions=[ctx.vision];
  const blocsVisions=visions.map(vision=>
   'VISION '+(vision==='manager'?'MANAGER':'SALARIÉ')+'\n'
   +(vision==='manager'
@@ -1236,7 +1225,7 @@ function rechercheLocale(question,corpusTexte){
   ?'### Extraits locaux les plus proches de ta question\n\n'
    +resultats.slice(0,12).map(r=>'- '+r.texte+' '+r.citation).join('\n')
    +'\n\nSocle local : recherche par mots-clés dans tes pièces, sans rédaction IA. Vérifie le contexte dans la pièce citée.'
-  :'Aucun extrait local ne correspond à cette question. Essaie d’autres mots-clés, ou choisis Gemini / Copilot365.';}
+  :'Aucun extrait local ne correspond à cette question. Essaie d’autres mots-clés, ou choisis Copilot365.';}
 /* CAP_EAP_PURE_END */
 
 const postes=document.createElement('div');
@@ -1260,8 +1249,7 @@ modes.innerHTML='<b>Mode :</b> ';
  const b=document.createElement('button');b.type='button';b.textContent=nom;
  b.onclick=()=>{document.querySelectorAll('.chapitre').forEach(c=>{
   c.checked=sel==='tout'||(sel?sel.includes(+c.value):+c.value<11);});
-  modeSynthese=nom==='Synthèse';
-  if(nom==='Approfondi')$('vision').value='deux';};
+  modeSynthese=nom==='Synthèse';};
  modes.append(b);});
 colonneGauche.append(modes);
 const menu=document.createElement('details');menu.open=true;
@@ -1274,55 +1262,6 @@ colonneGauche.append(menu);
 $('toutCocher').onclick=()=>document.querySelectorAll('.chapitre').forEach(c=>c.checked=true);
 $('toutDecocher').onclick=()=>document.querySelectorAll('.chapitre').forEach(c=>c.checked=false);
 
-const attendre=ms=>new Promise(r=>setTimeout(r,ms));
-async function gemini(prompt,essai=0){appels++;
- $('compteurAppels').textContent=appels+' appel(s) modèle';
- const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'
-  +encodeURIComponent($('model').value.trim())+':generateContent',{
-  method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':$('key').value.trim()},
-  body:JSON.stringify({contents:[{parts:[{text:prompt}]}],
-   generationConfig:{temperature:0.2,maxOutputTokens:16384}})});
- if((r.status===429||r.status===503)&&essai<5){const s=15*(essai+1);log((r.status===429?'Quota atteint':'Modèle saturé')+', nouvel essai dans '+s+' s…');
-  await attendre(s*1000);return gemini(prompt,essai+1);}
- if(!r.ok)throw new Error('Gemini '+r.status+' : '+(await r.text()).slice(0,300));
- const j=await r.json();
- return j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';}
-async function fournisseurOpenAI(nom,url,cle,modele,prompt){
- appels++;$('compteurAppels').textContent=appels+' appel(s) modèle';
- const r=await fetch(url,{method:'POST',
-  headers:{'Content-Type':'application/json','Authorization':'Bearer '+cle},
-  body:JSON.stringify({model:modele,messages:[{role:'user',content:prompt}],
-   temperature:0.2,max_tokens:2048})});
- if(!r.ok)throw new Error(nom+' '+r.status+' : '+(await r.text()).slice(0,200));
- const j=await r.json();
- return j.choices?.[0]?.message?.content||'';}
-async function appelModele(prompt){
- if(moteurChoisi()!=='cascade')return gemini(prompt);
- const fournisseurs=[];
- if($('keyGroq').value.trim())fournisseurs.push(['Groq',
-  'https://api.groq.com/openai/v1/chat/completions',$('keyGroq').value.trim(),'openai/gpt-oss-120b']);
- if($('keyNvidia').value.trim())fournisseurs.push(['NVIDIA',
-  'https://integrate.api.nvidia.com/v1/chat/completions',$('keyNvidia').value.trim(),'meta/llama-3.3-70b-instruct']);
- if($('keyOpenRouter').value.trim())fournisseurs.push(['OpenRouter',
-  'https://openrouter.ai/api/v1/chat/completions',$('keyOpenRouter').value.trim(),'openrouter/free']);
- if($('keyCloudflare').value.trim()&&$('compteCloudflare').value.trim())fournisseurs.push(['Cloudflare',
-  'https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent($('compteCloudflare').value.trim())
-  +'/ai/v1/chat/completions',$('keyCloudflare').value.trim(),'@cf/openai/gpt-oss-120b']);
- let derniereErreur=null;
- for(const [nom,url,cle,modele] of fournisseurs){
-  for(let tentative=0;tentative<2;tentative++){
-   try{const texte=await fournisseurOpenAI(nom,url,cle,modele,prompt);
-    if(texte.trim()){log('Cascade : réponse via '+nom+'.');return texte;}}
-   catch(e){derniereErreur=e;
-    if(/ 429 /.test(e.message)&&tentative<1){
-     const attente=65000;
-     log('Cascade : '+nom+' saturé (429), reprise dans '+(attente/1000)+' s…');
-     await new Promise(r=>setTimeout(r,attente));continue;}
-    log('Cascade : '+nom+' indisponible ('+e.message.slice(0,90)+'), bascule…');break;}}}
- if($('key').value.trim()){log('Cascade : dernier recours Gemini.');return gemini(prompt);}
- throw derniereErreur||new Error('Cascade : aucune clé renseignée dans les Réglages.');}
-const regles=vision=>`Tu rédiges en français, ${vision==='manager'?'à la troisième personne, du point de vue du manager qui prépare l’entretien de son collaborateur : constats, points de vigilance, décisions à prendre, questions à poser':'à la première personne, du point de vue du salarié qui prépare son entretien'}, uniquement à partir du relevé ci-dessous.
-Chaque affirmation factuelle se termine par une citation [Nom de la pièce · l.X] reprenant le numéro de ligne fourni. N'invente rien ; signale les écarts entre pièces et les informations absentes par « à confirmer ». Sois précis et chiffré. Sous-titres en ### uniquement, jamais en ##.`;
 $('afficherReponseCopilot').addEventListener('click',()=>{
  const reponse=$('reponseQuestionCopilot').value.trim();
  $('reponseLibre').innerHTML=reponse?mdHtml(reponse):'Colle d’abord la réponse de Copilot365.';});
@@ -1346,15 +1285,7 @@ $('poserQuestion').addEventListener('click',async()=>{
    ?'Prompt copié : colle-le dans Copilot365, puis colle sa réponse ci-dessous.'
    :'Copie le prompt ci-dessous dans Copilot365, puis colle sa réponse.';
   return;}
- $('zoneReponseCopilot').hidden=true;
- if(moteur==='gemini'&&!$('key').value.trim()){
-  $('reponseLibre').textContent='Clé API Gemini manquante : ajoute-la dans les Réglages ⚙️, ou choisis le socle local / Copilot365.';return;}
- $('reponseLibre').textContent='Réflexion en cours…';
- try{const r=await appelModele('Tu es un assistant RH. Réponds en français, de façon '
-  +'précise et citée [pièce · l.X], uniquement à partir du dossier ci-dessous. '
-  +'Question : '+q+'\n\nDOSSIER :\n'+corpus);
-  $('reponseLibre').innerHTML=mdHtml(r);}
- catch(e){$('reponseLibre').textContent='Échec : '+e.message;}});
+});
 async function copierTexte(texte,zone,succes){
  try{await navigator.clipboard.writeText(texte);log(succes);return true;}
  catch{zone.focus();zone.select();log('Copie automatique impossible : le texte est sélectionné, fais Ctrl+C.');return false;}}
@@ -1390,39 +1321,13 @@ $('go').addEventListener('click',async()=>{
  const choisis=[...document.querySelectorAll('.chapitre:checked')].map(c=>+c.value)
   .filter(i=>(i!==13||ctx.posteActuel)&&(i!==14||ctx.posteVise));
  if(!choisis.length){log('Coche au moins un chapitre.');return;}
- if(moteur==='cascade'&&!($('keyGroq').value.trim()||$('keyOpenRouter').value.trim()
-   ||$('keyCloudflare').value.trim()||$('keyNvidia').value.trim()||$('key').value.trim())){
-  log('Cascade : renseigne au moins une clé dans les Réglages (⚙️).');return;}
- if(moteur==='gemini'&&!$('key').value.trim()){
-  log('Clé API Gemini manquante : ajoute-la dans les Réglages ⚙️, ou choisis le socle local / Copilot365.');return;}
  rapportPret=false;moteurRapport=moteur;visionRapport=$('vision').value;
  document.querySelectorAll('.suivi-generation').forEach(s=>s.remove());
  $('go').disabled=true;const t0=performance.now();debutSession=t0;
  barre(0,moteur==='copilot'?'Préparation du prompt Copilot365':'Génération · '+LIBELLES_MOTEUR[moteur]);
  try{
   let releve='',faits=[];
-  if(moteur==='cascade'){
-   // Groq gratuit refuse les grosses requêtes (413) : relevé local compact.
-   faits=faitsLocaux(corpus);
-   releve=releveCompactTexte(faitsCompacts(faits,140));
-   log('Cascade : relevé local compact de '+releve.length+' caractères, aucun lot envoyé aux fournisseurs.');}
-  else if(moteur==='gemini'){
-   const cleReleve='releve-v2:'+await empreinte(new TextEncoder().encode(corpus));
-   releve=await cacheLire(cleReleve);
-   if(releve)log('Relevé retrouvé dans le cache, génération directe des chapitres.');
-   else{
-    const pieces=corpus.split('\n\n=== PIÈCE : ');
-    log('Relevé des faits depuis '+pieces.length+' pièces (4 lots)…');
-    const lots=[[],[],[],[]];pieces.forEach((x,i)=>lots[i%4].push(x));
-    const releves=new Array(lots.length);let cl=0;
-    await Promise.all([0,1].map(async()=>{while(cl<lots.length){
-     const i=cl++,lot=lots[i];
-     releves[i]=await appelModele(
-     'Extrais de ces pièces un relevé EXHAUSTIF des faits utiles à un rapport EAP, sans rien omettre : pour chaque pièce, son type et son année ; dates d’entretien ; managers ; poste et périmètre ; chaque objectif avec cible, résultat chiffré et évaluation ; formations réalisées et prévues ; projet professionnel année par année, en relevant TOUTES les mentions datées d’évolution, de passage cadre, de GF supérieur, de mobilité et de changement de collège, même anciennes ; demandes ; GF, NR, échelon et dates de changement ; chaque montant RPC/RPCM avec son année ; engagements contractuels et échéances ; appréciations et points forts/faibles. Une ligne par fait, chacune terminée par [Nom de la pièce · l.X]. N’invente rien, ne résume pas les chiffres.\n\n'
-     +lot.join('\n\n=== PIÈCE : '));
-     log('Relevé lot '+(i+1)+' terminé');}}));
-    releve=releves.join('\n');await cacheEcrire(cleReleve,releve);}}
-  else{
+  {
    faits=faitsLocaux(corpus);releve=releveLocalTexte(faits);
    log('Relevé local : '+faits.length+' faits cités, '+releve.length+' caractères. Aucun appel externe pour ce relevé.');}
   if(moteur==='copilot'){
@@ -1437,7 +1342,7 @@ $('go').addEventListener('click',async()=>{
    $('go').textContent='Régénérer le prompt Copilot';
    return;}
   log('Relevé : '+releve.length+' caractères. Génération des chapitres…');
-  const visions=$('vision').value==='deux'?['salarie','manager']:[$('vision').value];
+  const visions=[$('vision').value];
   const rapports=[],communsCache={};
   for(const vision of visions){
    log('Vision '+(vision==='manager'?'Manager':'Salarié')+'…');
@@ -1459,21 +1364,14 @@ $('go').addEventListener('click',async()=>{
     suivi.querySelector('ul').append(li);etatsChap[i]=li;});majSuivi();
    suivi.querySelector('ul').style.cssText='list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 18px';
    const textes=new Array(CHAPITRES.length);let curseur=0;
-   await Promise.all((moteur==='cascade'?[0]:[0,1]).map(async()=>{while(curseur<choisis.length){
+   await Promise.all([0,1].map(async()=>{while(curseur<choisis.length){
     const i=choisis[curseur++],[titre,commun,consigne]=CHAPITRES[i];
     if(commun&&communsCache[i]!==undefined){textes[i]=communsCache[i];
      etatsChap[i].textContent=(textes[i].trim()?'♻️ ':'— ')+(i+1)+' – '+titre+(textes[i].trim()?' (commun)':' (non concerné)');
      faitsChap++;majSuivi();barre(Math.round(faitsChap/Math.max(1,choisis.length)*100),'Génération '+faitsChap+'/'+choisis.length+' chapitres');
      log('Chapitre commun réutilisé : '+titre);continue;}
     let echec=false;
-    try{textes[i]=moteur==='local'
-     ? chapitreLocal(i,vision,faits,corpus,ctx)
-     : await appelModele(regles(vision)+'\n\nChapitre à rédiger : '+titre+'\nConsigne : '+consigne+'\n\nANNÉE DE L’EAP : '+ctx.annee
-      +' : bilan de l’année '+(ctx.annee-1)+', projection et objectifs pour '+ctx.annee+'.'
-      +'\nPOSTE ACTUEL : '+(ctx.posteActuel||'non décrit')+'\nPOSTE VISÉ : '+(ctx.posteVise||'non décrit')
-      +'\nCHAMP LIBRE SALARIÉ : '+(ctx.libreSalarie||'rien')+'\nCHAMP LIBRE MANAGER : '+(ctx.libreManager||'rien')
-      +'\nIntègre ces faits récents quand ils impactent l’analyse, en les signalant comme déclarés par l’utilisateur, sans citation de pièce.'
-      +'\n\nRELEVÉ DES FAITS CITÉS :\n'+releve);
+    try{textes[i]=chapitreLocal(i,vision,faits,corpus,ctx);
      if(commun)communsCache[i]=textes[i];}
     catch(e){echec=true;textes[i]='Chapitre non généré : '+(e.message||e);
      etatsChap[i].textContent='❌ '+(i+1)+' – '+titre;log('Échec chapitre : '+titre);}
@@ -1489,19 +1387,13 @@ $('go').addEventListener('click',async()=>{
     $('rendu').append(bloc);
     log('Chapitre terminé : '+titre+' ('+Math.round((performance.now()-t0)/1000)+' s)');}}));
    log('Fiche A4…');
-   const fiche=moteur==='local'?ficheLocale(vision,faits,ctx)
-    :await appelModele(regles(vision)+'\n\nRédige la fiche A4 de préparation EAP, courte et dense, avec exactement ces 5 sous-titres en ### : Poste et périmètre, Réalisations clés, Projet et jalons, Décisions à obtenir, À confirmer. Aucun autre titre. À partir de ce rapport :\n\n'
-     +textes.filter(Boolean).join('\n\n'));
+   const fiche=ficheLocale(vision,faits,ctx);
    rapports.push('# Préparer mon EAP — Vision '+(vision==='manager'?'Manager':'Salarié')
     +'\n\n_Moteur : '+LIBELLES_MOTEUR[moteur]+' · Version '+VERSION_CAP_EAP+'_'
     +'\n\n## Fiche A4\n\n'+fiche+'\n\n'
     +choisis.filter(i=>textes[i]&&textes[i].trim().length>40)
      .map(i=>'## '+CHAPITRES[i][0]+'\n\n'+textes[i]).join('\n\n'));}
   rapport=rapports.join('\n\n---\n\n');
-  if(moteur==='cascade'){
-   // Réexpandre les citations en codes courts du relevé compact.
-   for(const [nom,code] of codesPieces(corpus))
-    rapport=rapport.split('['+code+' ·').join('['+nom+' ·');}
   rapportPret=true;
   const citations=(rapport.match(/\[.+?· l\.\s*\d+/g)||[]).length;
   journaliserValidation();
@@ -1982,8 +1874,7 @@ function afficherRapport(){
   +graphesDansChapitres(mdHtml(rapport),graphiques(rapport)+nexus);}
 
 function rapportHtml(){
- const vision=visionRapport==='deux'?'Visions Salarié + Manager'
-  :visionRapport==='manager'?'Vision Manager':'Vision Salarié';
+ const vision=visionRapport==='manager'?'Vision Manager':'Vision Salarié';
  const moteur=moteurRapport&&LIBELLES_MOTEUR[moteurRapport]
   ?' · Moteur : '+LIBELLES_MOTEUR[moteurRapport]:'';
  const nexus=/^## Temporal Nexus/m.test(rapport)?nexusPistesHtml()+nexusHtml():'';
@@ -2160,14 +2051,7 @@ $('exportHtml').addEventListener('click',()=>{if(!rapport)return;
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([contenu],{type:'text/html'}));
   a.download=nom;a.click();};
- if(visionRapport==='deux'&&rapport.includes('\n\n---\n\n')){
-  const [salarie,manager]=rapport.split('\n\n---\n\n');
-  const complet=rapport;
-  rapport=salarie;telecharger(rapportHtml(),'rapport-eap-salarie.html');
-  rapport=manager;telecharger(rapportHtml(),'rapport-eap-manager.html');
-  rapport=complet;
-  log('Double vision : deux fichiers HTML séparés, salarié et manager.');
- }else telecharger(rapportHtml(),'rapport-eap.html');});
+ telecharger(rapportHtml(),'rapport-eap.html');});
 $('ajouterFichiers').addEventListener('click',()=>$('files').click());
 $('files').addEventListener('change',e=>charger(e.target.files));
 const dz=$('drop');

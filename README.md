@@ -11,13 +11,13 @@ Prototype d'aide à la préparation de l'EAP (entretien annuel), reçu de Fréd�
 
 ## Principe annoncé
 
-Version publique hybride : socle local sans IA, instantané et hors ligne, plus option Copilot365 en copier-coller. Aucune clé, aucun quota. Vision unique salarié OU manager. Rapport cité pièce par pièce, 17 chapitres, 16 graphes, fiche A4 Repères et tableau de bord NR/RPC, simulation jury grille /25, Vision 360 passeport carrière.
+Version publique hybride : socle local sans IA, instantané, plus option Copilot365 en copier-coller. Aucune clé, aucun quota. Vision unique salarié OU manager. Rapport cité pièce par pièce, 17 chapitres, 16 graphes, fiche A4 Repères et tableau de bord NR/RPC, simulation jury grille /25, Vision 360 passeport carrière.
 
 Résultats mesurés sur dossier réel (34 pièces) : sans IA 19 180 mots, 477 citations, 10 « à confirmer » ; Copilot plus fluide mais 59 « à confirmer ». Le socle local est le produit, Copilot le bonus rédaction.
 
 ## Point de vigilance connu
 
-Dépôt privé à ce stade. L'écran d'accueil du prototype parle encore de « Gemini avec ta clé » et de double vision salarié/manager, alors que la version annoncée est sans IA + Copilot365, aucune clé, vision unique. À aligner avant toute publication.
+Dépôt privé à ce stade. Prototype aligné sur l'annonce le 29/12/2026 (lot 1 de reprise) : plus aucun appel ni champ de clé Gemini/cascade, vision unique salarié OU manager. Au premier usage, les bibliothèques PDF/OCR se chargent depuis un CDN ; les documents ne sont pas envoyés pour cette lecture. Vocabulaire interne Enedis assumé, licence à trancher avant tout passage public.
 
 ## Données
 
