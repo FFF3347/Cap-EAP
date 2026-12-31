@@ -1,39 +1,49 @@
 # Cap EAP
 
-Prototype d'aide à la préparation de l'EAP (entretien annuel), reçu de
-Frédéric De Pau le 29 décembre 2026 et déposé par Fred.
-**Dépôt privé. Aucune diffusion sans validation de Fred.**
+Outil local de préparation de l'EAP (Entretien Annuel de Performance),
+version **v29** du 31/12/2026.
 
-## Contenu
+- **Sans IA, hors ligne, souverain** : moteur algorithmique local,
+  aucun appel réseau, aucune clé API. C'est le mode principal recommandé.
+- **Copilot365 en option** : prompt prêt à copier-coller manuellement,
+  utile surtout sur gros dossier. Sur dossier maigre, le sans IA suffit.
+- **Vision unique** par rapport : Salarié (vécu, demandes, projet)
+  OU Manager (évaluation, décisions, vigilance).
 
-- `cap-eap.html` — prototype autonome en fichier unique (5,8 Mo),
-  bibliothèques PDF et OCR **intégrées** (français uniquement) :
-  aucun réseau nécessaire, même au premier usage, y compris en `file://`.
-- `source/cap-eap-modele.html` — modèle source éditable du prototype
-  (même code, bibliothèques remplacées par des marqueurs) ; ne pas
-  diffuser tel quel, voir `docs/REGENERATION.md`.
-- `tools/reconstruire.py` — extraction / reconstruction du fichier
-  intégré, sans réseau.
-- `docs/INTEGRATION.md` — bibliothèques embarquées, montage, tests, limites.
-- `docs/REGENERATION.md` — comment régénérer `cap-eap.html`.
-- `licences/` — licences des bibliothèques embarquées.
-- `modop-cap-eap.md`, `flyer-cap-eap.html`, `logo-cap-eap.svg` —
-  mode opératoire, flyer, logo (versions en place ; kit de communication
-  en préparation, à déposer après validation de Fred).
+## Utilisation
 
-## Principe
+1. Ouvrir `cap-eap.html` dans le navigateur (double-clic, aucun serveur).
+2. Onglet **Mes documents** : déposer les pièces EAP (PDF, DOCX, XLSX, TXT),
+   glisser-déposer ou bouton d'ajout. Extraction locale, OCR français
+   si document scanné, avec popup de progression.
+3. Choisir vision et moteur, générer le rapport.
+4. Exporter en PDF, Word ou HTML autonome ; brouillon MyHR éditable.
 
-Socle local sans IA, instantané et hors ligne, plus option Copilot365
-en copier-coller. Aucune clé, aucun quota. Vision unique salarié OU
-manager. Rapport cité pièce par pièce, 17 chapitres, 16 graphes, fiche
-A4 Repères et tableau de bord NR/RPC, simulation jury grille /25,
-Vision 360 passeport carrière.
+## Ce que fait la v29
 
-Résultats mesurés sur dossier réel (34 pièces) : sans IA 19 180 mots,
-477 citations, 10 « à confirmer » ; Copilot plus fluide mais 59
-« à confirmer ». Le socle local est le produit, Copilot le bonus rédaction.
+- Consolidation C01 et PIF avant rédaction, étape visible dans le log
+  (pièces, éléments dédoublonnés, période couverte, conflits).
+- Rapport cité pièce par pièce, faits récents (3 dernières années)
+  pour les rubriques courantes, historique long en résumé.
+- Mode dossier maigre automatique (ex. EA réalisé + EA vierge) :
+  rapport court, bilan, brouillon prêt à copier, questions au manager,
+  pièces manquantes ciblées.
+- Risque retraite/transmission seulement si départ explicite cité,
+  avec mini-frise Temporal Nexus.
+- Objectifs SMART en pyramide (socle : sécurité du salarié),
+  dictionnaire métier APA conditionnel au métier détecté dans les pièces,
+  compétences 10 métier + 10 transverses avec correspondance des niveaux.
+- Aucune notion de source externe dans le rapport : citations des pièces
+  du dossier seulement.
+- Questions du formulaire EAP séparées des réponses du salarié.
 
-## Données
+## Confidentialité
 
-Extraction locale des documents déposés, aucun envoi externe dans le
-socle local. Ne déposer aucun dossier réel dans ce dépôt.
+Tout reste sur le poste : aucun envoi, aucun compte, aucune clé.
+Les documents déposés ne quittent pas le navigateur.
+
+## Fichiers
+
+- `cap-eap.html` — l'outil complet, autonome.
+- `cap-eap.zip` — le même fichier compressé.
+- `MODOP.md` — mode opératoire détaillé.
