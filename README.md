@@ -1,9 +1,13 @@
 # Cap EAP
 
 Outil local de préparation de l'EAP (Entretien Annuel de Performance),
-version **v31** du 31/12/2026.
+version **v32** du 31/12/2026.
 
 Dépôt public : https://github.com/FFF3347/Cap-EAP
+
+**Page d’accueil publique : https://fff3347.github.io/Cap-EAP/accueil.html**
+(racine https://fff3347.github.io/Cap-EAP/ = même accueil via `index.html`),
+avec bouton « Lancer Cap EAP » vers `cap-eap.html`.
 
 - **Sans IA, hors ligne, souverain** : moteur algorithmique local,
   aucun appel réseau, aucune clé API. C'est le mode principal recommandé.
@@ -14,18 +18,20 @@ Dépôt public : https://github.com/FFF3347/Cap-EAP
 
 ## Accueil
 
-L'onglet **Accueil** de l'outil présente Cap EAP, les illustrations du parcours et le lien vers ce dépôt public.
+`accueil.html` (et `index.html`) est la page d’accueil autonome : présentation illustrée, bouton de lancement vers `cap-eap.html`, lien dépôt. L’onglet **Accueil** de l’outil présente aussi Cap EAP et le lien public.
 
 ## Utilisation
 
-1. Ouvrir `cap-eap.html` dans le navigateur (double-clic, aucun serveur).
+1. Ouvrir `accueil.html` puis **Lancer Cap EAP**, ou directement `cap-eap.html` (double-clic, aucun serveur).
 2. Onglet **Mes documents** : déposer les pièces EAP (PDF, DOCX, XLSX, TXT),
    glisser-déposer ou bouton d'ajout. Extraction locale, OCR français
    si document scanné, avec popup de progression.
 3. Choisir vision et moteur, générer le rapport.
 4. Exporter en PDF, Word ou HTML autonome ; brouillon MyHR éditable.
 
-## Ce que fait la v31
+## Ce que fait la v32
+
+- Page d’accueil publique autonome `accueil.html` / `index.html`, inspirée de la Moulinette Retraite IEG : à quoi ça sert, fonctionnalités illustrées, 3 étapes, schéma, confidentialité, FAQ, lancement direct.
 
 - Consolidation C01 et PIF avant rédaction, étape visible dans le log
   (pièces, éléments dédoublonnés, période couverte, conflits).
@@ -50,11 +56,11 @@ Les documents déposés ne quittent pas le navigateur.
 
 ## Fichiers
 
+- `accueil.html` / `index.html` — page d’accueil publique autonome.
 - `cap-eap.html` — l'outil complet, autonome.
 - `cap-eap.zip` — le même fichier compressé.
 - `MODOP.md` — mode opératoire détaillé.
 - `flyer-cap-eap.html` — flyer A4 imprimable.
 - `modop-cap-eap.html` — mode opératoire illustré.
 - `bandeau-cap-eap.svg` / `bandeau-cap-eap.html` — bandeau de communication 1800×480.
-- `kit-comm/` — logos, icônes, splash et planche logo.
 - `cap-eap-kit-comm.zip` — kit communication complet.
