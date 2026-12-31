@@ -1,7 +1,9 @@
 # Cap EAP
 
 Outil local de préparation de l'EAP (Entretien Annuel de Performance),
-version **v29** du 31/12/2026.
+version **v30** du 31/12/2026.
+
+Dépôt public : https://github.com/FFF3347/Cap-EAP
 
 - **Sans IA, hors ligne, souverain** : moteur algorithmique local,
   aucun appel réseau, aucune clé API. C'est le mode principal recommandé.
@@ -9,6 +11,10 @@ version **v29** du 31/12/2026.
   utile surtout sur gros dossier. Sur dossier maigre, le sans IA suffit.
 - **Vision unique** par rapport : Salarié (vécu, demandes, projet)
   OU Manager (évaluation, décisions, vigilance).
+
+## Accueil
+
+L'onglet **Accueil** de l'outil présente Cap EAP, les illustrations du parcours et le lien vers ce dépôt public.
 
 ## Utilisation
 
@@ -19,7 +25,7 @@ version **v29** du 31/12/2026.
 3. Choisir vision et moteur, générer le rapport.
 4. Exporter en PDF, Word ou HTML autonome ; brouillon MyHR éditable.
 
-## Ce que fait la v29
+## Ce que fait la v30
 
 - Consolidation C01 et PIF avant rédaction, étape visible dans le log
   (pièces, éléments dédoublonnés, période couverte, conflits).
@@ -47,3 +53,8 @@ Les documents déposés ne quittent pas le navigateur.
 - `cap-eap.html` — l'outil complet, autonome.
 - `cap-eap.zip` — le même fichier compressé.
 - `MODOP.md` — mode opératoire détaillé.
+- `flyer-cap-eap.html` — flyer A4 imprimable.
+- `modop-cap-eap.html` — mode opératoire illustré.
+- `bandeau-cap-eap.svg` / `bandeau-cap-eap.html` — bandeau de communication 1800×480.
+- `kit-comm/` — logos, icônes, splash et planche logo.
+- `cap-eap-kit-comm.zip` — kit communication complet.

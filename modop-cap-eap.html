@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap EAP — mode opératoire</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23005EB8%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23005EB8%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2714%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cpolygon%20points%3D%2732%2C9%2040%2C32%2032%2C26%2024%2C32%27%20fill%3D%27%23fff%27%2F%3E%3Cpolygon%20points%3D%2732%2C55%2040%2C32%2032%2C38%2024%2C32%27%20fill%3D%27%23fff%27%20fill-opacity%3D%27.45%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%275%27%20fill%3D%27%2393C90E%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Avenir Next", "Segoe UI", system-ui, Arial, sans-serif; color: #1A2A3A; background: #fff; line-height: 1.6; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .hero {
+    color: #005EB8; padding: 5.5rem 0 4.5rem; background: #FFFFFF; border-top: 10px solid #93C90E; border-bottom: 1px solid #C7DCEF;
+  }
+  .hero svg.logo { width: 84px; height: 84px; display: block; }
+  .hero h1 { margin: 1.4rem 0 0; font-size: clamp(3rem, 9vw, 5.2rem); line-height: .98; font-weight: 800; letter-spacing: 0; }
+  .hero h1 .eap { color: #4C7A00; }
+  .hero .accroche { margin: 1.2rem 0 0; font-size: clamp(1.2rem, 3.4vw, 1.6rem); color: #425466; max-width: 34em; }
+  .hero .badges { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .hero .badge { border: 1px solid #C7DCEF; background: #EEF5FB; color: #005EB8; border-radius: 999px; padding: .3rem .9rem; font-size: .92rem; }
+  .hero .version { margin-top: 1.6rem; color: #425466; font-size: .95rem; }
+
+  section.acte { padding: 4.2rem 0 1rem; }
+  .acte .num { font-size: 4.6rem; font-weight: 800; letter-spacing: 0; line-height: 1; color: #005EB8; }
+  .acte h2 { margin: .6rem 0 0; font-size: clamp(1.9rem, 5.4vw, 2.7rem); line-height: 1.12; font-weight: 800; letter-spacing: 0; color: #005EB8; }
+  .acte .idee { margin: 1rem 0 0; font-size: 1.22rem; color: #2F3E4D; max-width: 36em; }
+  .acte ul { margin: 1.4rem 0 0; padding-left: 1.3rem; }
+  .acte li { margin: .55rem 0; }
+  .acte li::marker { color: #005EB8; font-weight: 800; }
+  .schema { margin: 2rem 0 0; background: #EEF5FB; border: 1px solid #EEF5FB; border-radius: 18px; padding: 1.4rem; }
+  .schema svg { width: 100%; height: auto; display: block; }
+  .schema figcaption { margin-top: .8rem; font-size: .92rem; color: #425466; text-align: center; }
+  .alerte { margin: 2rem 0 0; border-left: 6px solid #93C90E; background: #F2F8E4; border-radius: 0 14px 14px 0; padding: 1.1rem 1.4rem; color: #2F3E4D; }
+  .alerte b { color: #005EB8; }
+  kbd, .bouton { background: #EEF5FB; border: 1px solid #C7DCEF; border-bottom-width: 2px; border-radius: 7px; padding: .05em .5em; font-family: inherit; font-size: .94em; font-weight: 600; white-space: nowrap; }
+
+  .chiffres { display: flex; flex-wrap: wrap; gap: 2rem; margin: 2.2rem 0 0; }
+  .chiffre .n { font-size: 2.3rem; font-weight: 800; letter-spacing: 0; line-height: 1; color: #005EB8; }
+  .chiffre p { margin: .5rem 0 0; color: #425466; max-width: 15em; }
+  .versus { margin: 2.4rem 0 0; border: 1px solid #EEF5FB; border-radius: 18px; overflow: hidden; }
+  .versus table { width: 100%; border-collapse: collapse; font-size: 1.02rem; }
+  .versus th, .versus td { padding: .9rem 1.2rem; text-align: left; border-top: 1px solid #C7DCEF; }
+  .versus thead th { border-top: 0; background: #005EB8; color: #fff; }
+  .versus td:first-child { color: #425466; }
+  .versus .gagne { font-weight: 800; color: #005EB8; }
+
+  .depannage { margin: 1.6rem 0 0; display: grid; gap: 12px; }
+  .panne { background: #EEF5FB; border: 1px solid #EEF5FB; border-radius: 14px; padding: 1.1rem 1.4rem; }
+  .panne b { color: #005EB8; display: block; margin-bottom: .3rem; }
+  .panne p { margin: 0; color: #2F3E4D; }
+
+  .reperes { margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .repere { border: 1px solid #EEF5FB; border-radius: 14px; padding: 1rem 1.2rem; }
+  .repere b { color: #005EB8; font-size: 1.15rem; }
+  .repere p { margin: .3rem 0 0; color: #2F3E4D; font-size: .97rem; }
+
+  footer { margin-top: 4.5rem; padding: 2.2rem 0 3.5rem; border-top: 1px solid #C7DCEF; color: #425466; font-size: .95rem; }
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    .hero { padding: 2.5rem 0 2rem; border-radius: 0; }
+    section.acte { padding-top: 2.2rem; break-inside: avoid; }
+    .schema, .versus, .panne { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Cap EAP">
+    <defs><linearGradient id="capG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#005EB8"/><stop offset="1" stop-color="#005EB8"/>
+    </linearGradient></defs>
+    <circle cx="60" cy="60" r="57" fill="url(#capG)"/>
+    <g stroke="#ffffff" stroke-opacity=".55" stroke-linecap="round">
+      <line x1="60" y1="17" x2="60" y2="9" stroke-width="3"/><line x1="83.5" y1="19.3" x2="85.5" y2="15.8" stroke-width="2"/>
+      <line x1="100.7" y1="36.5" x2="104.2" y2="34.5" stroke-width="2"/><line x1="103" y1="60" x2="111" y2="60" stroke-width="3"/>
+      <line x1="100.7" y1="83.5" x2="104.2" y2="85.5" stroke-width="2"/><line x1="83.5" y1="100.7" x2="85.5" y2="104.2" stroke-width="2"/>
+      <line x1="60" y1="103" x2="60" y2="111" stroke-width="3"/><line x1="36.5" y1="100.7" x2="34.5" y2="104.2" stroke-width="2"/>
+      <line x1="19.3" y1="83.5" x2="15.8" y2="85.5" stroke-width="2"/><line x1="17" y1="60" x2="9" y2="60" stroke-width="3"/>
+      <line x1="19.3" y1="36.5" x2="15.8" y2="34.5" stroke-width="2"/><line x1="36.5" y1="19.3" x2="34.5" y2="15.8" stroke-width="2"/>
+    </g>
+    <polygon points="60,24 71,60 60,52 49,60" fill="#ffffff"/>
+    <polygon points="60,96 71,60 60,68 49,60" fill="#ffffff" fill-opacity=".45"/>
+    <circle cx="60" cy="60" r="7.5" fill="#93C90E" stroke="#ffffff" stroke-width="2.5"/>
+  </svg>
+  <h1>Cap <span class="eap">EAP</span></h1>
+  <p class="accroche">Le mode opératoire. Quatre gestes, un rapport cité pièce et ligne —
+  et tout ce qu'il faut savoir, dit en face.</p>
+  <div class="badges">
+    <span class="badge">Socle local sans IA</span>
+    <span class="badge">Copilot365 en option</span>
+    <span class="badge">Aucune clé, aucun quota</span>
+    <span class="badge">Vision unique salarié OU manager</span>
+    <span class="badge">Fichier unique 5,6 Mo · PDF et OCR embarqués, aucun chargement en ligne</span>
+  </div>
+  <p class="version">Version v30 du 31/12/2026 · Dépôt public : <a href="https://github.com/FFF3347/Cap-EAP">github.com/FFF3347/Cap-EAP</a></p>
+</div></header>
+
+<main class="wrap">
+
+<section class="acte">
+  <div class="num">01</div>
+  <h2>Dépose tes documents.<br>Ils restent sur ton poste.</h2>
+  <p class="idee">Onglet <b>Mes documents et analyse</b> : glisse-dépose tes pièces EAP —
+  entretiens, fiches C01, PIF, CV, historique RPC — ou bouton <span class="bouton">Ajouter des fichiers</span>.
+  PDF, Word, Excel, texte ; les scannés sont lus par OCR (reconnaissance de texte)
+  français, dans le navigateur. Les bibliothèques PDF et OCR sont embarquées dans le
+  fichier unique de 5,6 Mo (PDF.js et Tesseract OCR français) : aucun chargement en
+  ligne pour PDF et OCR, tout se passe sur ton poste, tes documents ne partent nulle
+  part, en socle local sans IA. L'extraction se fait sur ton poste ; seuls les
+  résultats d'extraction sont mis en cache dans le navigateur pour les repasses.
+  Les sigles (C01, PIF, RPC…) sont détaillés dans « Les repères », en bas de page.</p>
+  <figure class="schema">
+    <svg viewBox="0 0 760 190" role="img" aria-label="Schéma : bibliothèques PDF et OCR embarquées dans le fichier unique de 5,6 Mo, aucun chargement en ligne pour PDF et OCR, tout se passe sur ton poste, tes documents ne partent nulle part ; les documents sont lus localement dans le navigateur">
+      <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#005EB8"/></marker></defs>
+      <rect x="10" y="55" width="180" height="80" rx="14" fill="#fff" stroke="#C7DCEF" stroke-width="2"/>
+      <text x="100" y="90" text-anchor="middle" font-size="19" font-weight="700" fill="#005EB8">Tes documents</text>
+      <text x="100" y="116" text-anchor="middle" font-size="15" fill="#425466">PDF · Word · Excel · scannés</text>
+      <line x1="196" y1="95" x2="268" y2="95" stroke="#005EB8" stroke-width="3" marker-end="url(#fl)"/>
+      <rect x="278" y="40" width="210" height="110" rx="14" fill="#005EB8"/>
+      <text x="383" y="82" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Ton navigateur</text>
+      <text x="383" y="108" text-anchor="middle" font-size="15" fill="#D6E8F7">lecture et extraction locales</text>
+      <text x="383" y="130" text-anchor="middle" font-size="15" fill="#D6E8F7">résultats en cache pour les repasses</text>
+      <line x1="494" y1="95" x2="566" y2="95" stroke="#005EB8" stroke-width="3" marker-end="url(#fl)"/>
+      <rect x="576" y="55" width="174" height="80" rx="14" fill="#F2F8E4" stroke="#005EB8" stroke-width="2"/>
+      <text x="663" y="90" text-anchor="middle" font-size="19" font-weight="700" fill="#005EB8">Relevé de faits</text>
+      <text x="663" y="116" text-anchor="middle" font-size="15" fill="#425466">cités pièce et ligne</text>
+      <rect x="278" y="162" width="210" height="0" fill="none"/>
+      <text x="383" y="176" text-anchor="middle" font-size="14" fill="#4C7A00">PDF.js + OCR embarqués dans le fichier · aucun chargement en ligne</text>
+    </svg>
+    <figcaption>Le socle local, sans IA : bibliothèques PDF et OCR embarquées dans le fichier unique de 5,6 Mo, aucun chargement en ligne pour PDF et OCR, tout se passe sur ton poste, tes documents ne partent nulle part. PDF.js et Tesseract OCR français embarqués ; licences Apache-2.0/MIT des bibliothèques.</figcaption>
+  </figure>
+  <div class="alerte"><b>Dit en face :</b> bibliothèques PDF et OCR embarquées dans le
+  fichier unique de 5,6 Mo : aucun chargement en ligne pour PDF et OCR, tout se passe
+  sur ton poste, tes documents ne partent nulle part. PDF.js et Tesseract OCR français
+  embarqués, licences Apache-2.0/MIT des bibliothèques ; socle local sans IA.
+  Seulement si tu choisis
+  Copilot, ce que tu y colles y est transmis.
+  <b>Limites, dites aussi :</b> un gros PDF ouvert en <i>file://</i> peut geler l'interface
+  pendant l'extraction ; un PDF ancien à polices non embarquées peut donner une extraction
+  faible, puis basculer en OCR ; la cible est Edge/Chrome sous Windows — Firefox, Safari
+  et iOS non testés.</div>
+</section>
+
+<section class="acte">
+  <div class="num">02</div>
+  <h2>Choisis ta vision.<br>Une seule. Assumée.</h2>
+  <p class="idee">Salarié <b>OU</b> manager, pas les deux : le rapport parle d'une voix claire.
+  Puis le moteur de génération, et le mode.</p>
+  <ul>
+    <li><b>Socle local, sans IA</b> — le produit. Faits cités et gabarits,
+    aucune clé, aucun quota.</li>
+    <li><b>Copilot365, en option</b> — le bonus rédaction. Cap EAP prépare un prompt
+    (le texte prêt à coller), sous la limite de 128&nbsp;000 caractères. Aucune clé, aucun quota.
+    Seulement si tu choisis Copilot, ce que tu y colles y est transmis : réseau à ce
+    moment-là, relis-le avant.</li>
+    <li><b>Le pas à pas Copilot</b> : clique <span class="bouton">Préparer le prompt Copilot</span>
+    (c'est le bouton <span class="bouton">Générer le rapport</span> qui change de nom quand
+    Copilot est choisi), puis <span class="bouton">Copier le prompt</span> ; colle-le dans
+    Copilot365 ; rapporte sa réponse dans le champ « Réponse de Copilot365 » ; clique enfin
+    <span class="bouton">Intégrer la réponse au rapport</span> — Cap EAP réintègre sommaire,
+    graphiques et exports.</li>
+    <li><b>Mode</b> : Synthèse (6 chapitres), Standard ou Approfondi ; chapitres à cocher.</li>
+    <li><b>Poste actuel et poste visé</b> (optionnels) : commence par le <b>nom du poste</b>.
+    Ces champs persistent entre sessions.</li>
+  </ul>
+  <figure class="schema">
+    <svg viewBox="0 0 760 210" role="img" aria-label="Schéma de l'option Copilot365 : Cap EAP prépare le prompt, tu le colles dans Copilot — seulement si tu choisis Copilot, ce que tu y colles y est transmis — tu rapportes la réponse">
+      <defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#005EB8"/></marker></defs>
+      <rect x="10" y="30" width="200" height="70" rx="14" fill="#005EB8"/>
+      <text x="110" y="60" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Cap EAP prépare</text>
+      <text x="110" y="84" text-anchor="middle" font-size="15" fill="#D6E8F7">le prompt, en local</text>
+      <line x1="216" y1="65" x2="272" y2="65" stroke="#005EB8" stroke-width="3" marker-end="url(#fl2)"/>
+      <text x="244" y="50" text-anchor="middle" font-size="14" fill="#425466">tu colles</text>
+      <rect x="282" y="30" width="200" height="70" rx="14" fill="#fff" stroke="#C7DCEF" stroke-width="2"/>
+      <text x="382" y="60" text-anchor="middle" font-size="18" font-weight="700" fill="#005EB8">Copilot365</text>
+      <text x="382" y="84" text-anchor="middle" font-size="15" fill="#425466">rédaction plus fluide</text>
+      <line x1="488" y1="65" x2="544" y2="65" stroke="#005EB8" stroke-width="3" marker-end="url(#fl2)"/>
+      <text x="516" y="50" text-anchor="middle" font-size="14" fill="#425466">tu rapportes</text>
+      <rect x="554" y="30" width="196" height="70" rx="14" fill="#F2F8E4" stroke="#005EB8" stroke-width="2"/>
+      <text x="652" y="60" text-anchor="middle" font-size="18" font-weight="700" fill="#005EB8">Rapport complet</text>
+      <text x="652" y="84" text-anchor="middle" font-size="15" fill="#425466">graphes et exports ajoutés</text>
+      <text x="380" y="145" text-anchor="middle" font-size="16" font-weight="700" fill="#4C7A00">Seulement si tu choisis Copilot, ce que tu y colles y est transmis. Relis avant.</text>
+      <text x="380" y="175" text-anchor="middle" font-size="15" fill="#425466">En socle local, tes documents restent sur ton poste.</text>
+    </svg>
+    <figcaption>L'option Copilot365, en copier-coller — seulement si tu choisis Copilot, ce que tu y colles y est transmis. C'est toi qui tiens la porte.</figcaption>
+  </figure>
+</section>
+
+<section class="acte">
+  <div class="num">03</div>
+  <h2>Génère. Lis.<br>Les faits ont leur source.</h2>
+  <p class="idee">Dans l'onglet <b>Mes documents et analyse</b>, clique
+  <span class="bouton">Générer le rapport</span> ; lis le résultat dans l'onglet
+  <b>Mon rapport</b>. Deux choses à retenir : un rapport dont les faits renvoient à leur
+  pièce et leur ligne, et une fiche A4 Repères pour le jour de l'entretien.
+  Le détail des chapitres est en annexe, en bas de page.</p>
+  <ul>
+    <li>Sommaire à gauche, recherche par mot-clé à droite.</li>
+    <li>Les « à confirmer » sont limités aux 36 derniers mois : le reste est tranché par les pièces.</li>
+    <li>Les fiches C01 font foi pour la trajectoire GF (Groupe Fonctionnel) / NR (Niveau de Rémunération).</li>
+    <li>Avant l'entretien : relis la fiche A4, vérifie les citations signalées dans le journal.</li>
+  </ul>
+</section>
+
+<section class="acte">
+  <div class="num">04</div>
+  <h2>Exporte.<br>Emporte-le partout.</h2>
+  <p class="idee">Toujours dans l'onglet <b>Mes documents et analyse</b> :
+  <span class="bouton">Exporter (PDF)</span>, <span class="bouton">Exporter (Word)</span>
+  (graphes placés par chapitre) ou <span class="bouton">Exporter (HTML couleur)</span>.
+  La fiche A4 s'ajuste avec <span class="bouton">Éditer la fiche A4</span> puis
+  <span class="bouton">Appliquer au rapport</span>.
+  Le rapport est retrouvé à la réouverture, graphiques compris.</p>
+</section>
+
+<section class="acte">
+  <div class="num">★</div>
+  <h2>Sourcé, pas promis.</h2>
+  <p class="idee">À partir de dizaines de pièces, en socle local sans IA, l'ampleur suit ton dossier :</p>
+  <div class="chiffres">
+    <div class="chiffre"><div class="n">Des centaines</div><p>de citations pièce et ligne</p></div>
+    <div class="chiffre"><div class="n">Des milliers</div><p>de mots de rapport, en local sans IA</p></div>
+    <div class="chiffre"><div class="n">Quelques</div><p>points « à confirmer »</p></div>
+  </div>
+  <div class="versus"><table>
+    <thead><tr><th></th><th>Socle local, sans IA</th><th>Copilot365, en option</th></tr></thead>
+    <tbody>
+      <tr><td>« À confirmer »</td><td class="gagne">Quelques-uns, signalés</td><td>Davantage, malgré les constats injectés</td></tr>
+      <tr><td>Style</td><td>Faits cités et gabarits</td><td class="gagne">Plus fluide</td></tr>
+      <tr><td>Tes documents</td><td class="gagne">Ils restent sur ton poste</td><td>Seulement ce que tu choisis d'y coller y est transmis</td></tr>
+      <tr><td>Réseau</td><td>Aucun chargement en ligne pour PDF et OCR : bibliothèques embarquées dans le fichier unique de 5,6 Mo, tout sur ton poste</td><td>Seulement si tu choisis Copilot : ce que tu y colles y est transmis</td></tr>
+      <tr><td>Clé, quota</td><td class="gagne">Aucun, aucun</td><td class="gagne">Aucun, aucun</td></tr>
+    </tbody>
+  </table></div>
+  <p class="idee">Conclusion : <b>le socle local est le produit, Copilot le bonus rédaction.</b></p>
+</section>
+
+<section class="acte">
+  <div class="num">?</div>
+  <h2>Ça coince ?<br>Six réponses.</h2>
+  <div class="depannage">
+    <div class="panne"><b>L'interface semble gelée sur un gros PDF</b>
+      <p>C'est une limite connue du fichier ouvert en <i>file://</i> : pendant l'extraction
+      d'un gros PDF, l'interface peut geler. Laisse l'extraction se terminer, puis lis le
+      journal, à droite : il dit ce qui s'est passé. Aucun chargement en ligne n'est en
+      cause pour PDF et OCR, embarqués dans le fichier : l'extraction se passe sur ton
+      poste, c'est elle qui prend ce temps.</p></div>
+    <div class="panne"><b>L'extraction d'un PDF ancien est faible</b>
+      <p>Un PDF ancien à polices non embarquées peut donner une extraction de texte faible ;
+      Cap EAP bascule alors en OCR français. Vérifie les citations signalées dans le journal
+      avant de t'appuyer dessus.</p></div>
+    <div class="panne"><b>Ça ne marche pas dans ton navigateur</b>
+      <p>La cible est Edge/Chrome sous Windows. Firefox, Safari et iOS ne sont pas testés :
+      un échec là-bas n'est ni promis ni exclu. Réessaie dans Edge ou Chrome sous Windows,
+      et signale l'écart sur le dépôt public <a href="https://github.com/FFF3347/Cap-EAP">github.com/FFF3347/Cap-EAP</a>.</p></div>
+    <div class="panne"><b>Un écran demande une clé</b>
+      <p>Aucune clé n'est à saisir, jamais. Si un écran en demande une, ce n'est pas le parcours
+      annoncé : signale-le sur le dépôt public <a href="https://github.com/FFF3347/Cap-EAP">github.com/FFF3347/Cap-EAP</a>, et ne saisis rien.</p></div>
+    <div class="panne"><b>Le graphique NR est vide</b>
+      <p>Dépose tes fiches C01 : ce sont elles qui font foi pour la trajectoire.</p></div>
+    <div class="panne"><b>Le rapport semble perdu</b>
+      <p>Il est retrouvé à la réouverture, graphiques compris.</p></div>
+  </div>
+</section>
+
+<section class="acte">
+  <div class="num">§</div>
+  <h2>Les repères.</h2>
+  <div class="reperes">
+    <div class="repere"><b>GF</b><p>Groupe Fonctionnel</p></div>
+    <div class="repere"><b>NR</b><p>Niveau de Rémunération</p></div>
+    <div class="repere"><b>C01</b><p>Fiche carrière — elle fait foi</p></div>
+    <div class="repere"><b>CERNE</b><p>Contrat d'Engagements Réciproques Négociés Enedis</p></div>
+    <div class="repere"><b>RPC</b><p>Rémunération Performance Contractualisée</p></div>
+    <div class="repere"><b>PIF</b><p>Plan Individuel de Formation</p></div>
+    <div class="repere"><b>APA</b><p>Agence Pilotage Activités</p></div>
+    <div class="repere"><b>PIH 2030</b><p>Projet Industriel et Humain 2030 d'Enedis, « Agir en grand »</p></div>
+  </div>
+</section>
+
+<section class="acte">
+  <div class="num">A</div>
+  <h2>Annexe — ce que contient le rapport.</h2>
+  <p class="idee">Le catalogue, pour qui veut le détail. Rien ici n'est à apprendre par cœur :
+  les chapitres se cochent avant génération.</p>
+  <div class="reperes">
+    <div class="repere"><b>17 chapitres, 16 graphes</b><p>Les graphes sont placés dans leurs chapitres.</p></div>
+    <div class="repere"><b>Fiche A4 Repères</b><p>Avec tableau de bord NR/RPC, éditable avant export.</p></div>
+    <div class="repere"><b>Temporal Nexus</b><p>Historique daté du projet professionnel, puis pistes de carrière : les emplois projetés, cités.</p></div>
+    <div class="repere"><b>Objectifs SMART</b><p>Spécifique, Mesurable, Atteignable, Réaliste, Temporel — alignés sur le PIH 2030, sur le socle de la sécurité du salarié.</p></div>
+    <div class="repere"><b>Simulation d'entretien</b><p>Questions probables, réponses préparées, grille d'évaluation /25.</p></div>
+    <div class="repere"><b>Vision 360° — passeport carrière</b><p>Identité professionnelle, trajectoire, compétences prouvées, mobilité, projet : une page citée.</p></div>
+  </div>
+</section>
+
+<footer>
+  Cap EAP — aide à la préparation de l'entretien annuel (EA / EP / EAP). Les décisions RH relèvent
+  des personnes habilitées. Aucun dossier réel, aucune capture de données personnelles dans ce document :
+  les schémas sont génériques. Bibliothèques PDF et OCR embarquées dans le fichier
+  unique de 5,6 Mo : aucun chargement en ligne pour PDF et OCR, tout se passe sur ton
+  poste, tes documents ne partent nulle part. PDF.js et Tesseract OCR français
+  embarqués ; licences Apache-2.0/MIT des bibliothèques.
+  Seulement si tu choisis Copilot, ce que tu y colles y est transmis.
+  Version v30 du 31/12/2026 · Dépôt public : <a href="https://github.com/FFF3347/Cap-EAP">github.com/FFF3347/Cap-EAP</a>
+</footer>
+
+</main>
+</body>
+</html>
