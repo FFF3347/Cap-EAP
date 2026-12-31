@@ -1,7 +1,7 @@
 # Cap EAP
 
 Outil local de préparation de l'EAP (Entretien Annuel de Performance),
-version **v30** du 31/12/2026.
+version **v31** du 31/12/2026.
 
 Dépôt public : https://github.com/FFF3347/Cap-EAP
 
@@ -25,7 +25,7 @@ L'onglet **Accueil** de l'outil présente Cap EAP, les illustrations du parcours
 3. Choisir vision et moteur, générer le rapport.
 4. Exporter en PDF, Word ou HTML autonome ; brouillon MyHR éditable.
 
-## Ce que fait la v30
+## Ce que fait la v31
 
 - Consolidation C01 et PIF avant rédaction, étape visible dans le log
   (pièces, éléments dédoublonnés, période couverte, conflits).

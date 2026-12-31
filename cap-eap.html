@@ -47,7 +47,7 @@ window.__capEapDepotsEnAttente=[];
 <header><div class="wrap" style="position:relative"><button id="engrenage" title="Réglages" aria-label="Réglages" style="position:absolute;top:0;right:1rem;background:#ffffff2b;border:1px solid #ffffff66;color:#fff;border-radius:999px;width:44px;height:44px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1">⚙️</button><h1>Cap EAP</h1>
 <p>Préparer mon entretien annuel, vision salarié ou manager, une à la fois, rapport cité pièce et ligne.</p>
 <span class="badge">Extraction locale</span><span class="badge">OCR des scannés</span>
-<span class="badge">Aucun compte</span><span class="badge">Sans IA + prompt Copilot365 optionnel</span><span class="badge">Version 31/12/2026 v30 hybride + prompt Copilot</span>
+<span class="badge">Aucun compte</span><span class="badge">Sans IA + prompt Copilot365 optionnel</span><span class="badge">Version 31/12/2026 v31 hybride + prompt Copilot</span>
 <span class="badge">Temporal Nexus</span><span class="badge">SMART 2027 · PIH 2030</span>
 </div></header><div class="wrap">
 <div id="popupScan" hidden role="status" aria-live="polite" style="position:fixed;inset:0;z-index:200;background:#0b1c2c99;display:none;align-items:center;justify-content:center;padding:1rem">
@@ -68,48 +68,60 @@ padding:.5rem 1rem;border-radius:0 0 12px 12px;margin-bottom:10px">
 <button data-onglet="rapport">Mon rapport</button>
 </nav>
 <section class="carte" id="onglet-accueil">
-<div style="background:linear-gradient(120deg,#0b5cad,#12a594);color:#fff;border-radius:16px;padding:26px 28px;margin:2px 0 20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-<div style="flex:1 1 340px;min-width:260px">
-<p style="margin:0 0 6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;opacity:.92">Bienvenue sur Cap EAP</p>
-<h2 style="margin:.1rem 0 .6rem;font-size:2rem;line-height:1.15">Prépare ton entretien annuel, preuves à l’appui.</h2>
-<p style="margin:.4rem 0 1rem;max-width:620px">Dépose tes pièces, Cap EAP consolide ton dossier et produit un rapport cité pièce et ligne, en vision salarié OU manager. Tout reste sur ton poste, hors ligne.</p>
-<p style="margin:0;display:flex;gap:10px;flex-wrap:wrap">
-<button type="button" onclick="document.querySelector('[data-onglet=documents]').click()" style="background:#fff;color:#0b5cad;border:0;font-weight:800;border-radius:999px;padding:.7rem 1.3rem;margin:0">Commencer → Mes documents</button>
-<a href="https://github.com/FFF3347/Cap-EAP" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#ffffff2b;color:#fff;border:1px solid #ffffff88;font-weight:700;border-radius:999px;padding:.7rem 1.3rem;text-decoration:none">↗ Dépôt public GitHub · FFF3347/Cap-EAP</a>
-</p>
-<p style="margin:.8rem 0 0;font-size:.9rem;opacity:.92">Lien public : <a href="https://github.com/FFF3347/Cap-EAP" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700">github.com/FFF3347/Cap-EAP</a> — dernière version, documentation et mode opératoire.</p>
+<style>
+#onglet-accueil .v31hero{background:linear-gradient(120deg,#0b5cad,#12a594);color:#fff;border-radius:16px;padding:28px;margin:2px 0 22px}
+#onglet-accueil .v31hero h2{font-size:2.1rem;line-height:1.15;margin:.2rem 0 .6rem}
+#onglet-accueil .v31grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin:14px 0 22px}
+#onglet-accueil .v31card,#onglet-accueil .v31step{background:#f4f7fb;color:#17202a;border:1px solid #dbe4ee;border-radius:14px;padding:16px}
+#onglet-accueil .v31card h3{margin:.1rem 0 .45rem;color:#0b5cad}
+#onglet-accueil .v31steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 20px}
+#onglet-accueil .v31num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#0b5cad;color:#fff;align-items:center;justify-content:center;font-weight:800;margin-bottom:8px}
+#onglet-accueil .v31faq{border:1px solid #dbe4ee;border-radius:12px;padding:12px 16px;margin:8px 0;background:#fff}
+#onglet-accueil .v31faq summary{font-weight:700;cursor:pointer;color:#0b5cad}
+#onglet-accueil .v31note{background:#fff8e1;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px}
+</style>
+<div class="v31hero">
+<p style="margin:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem">Bienvenue sur Cap EAP · v31</p>
+<h2>Prépare ton entretien annuel, preuves à l’appui.</h2>
+<p style="max-width:760px">Dépose tes pièces, Cap EAP consolide ton dossier et produit un rapport cité pièce et ligne, en vision salarié OU manager. Tout reste sur ton poste, hors ligne.</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" onclick="document.querySelector('[data-onglet=documents]').click()" style="background:#fff;color:#0b5cad;border:0;font-weight:800;border-radius:999px;padding:.7rem 1.3rem;margin:0">Commencer → Mes documents</button>
+<a href="https://github.com/FFF3347/Cap-EAP" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#ffffff2b;color:#fff;border:1px solid #ffffff88;font-weight:700;border-radius:999px;padding:.7rem 1.3rem;text-decoration:none">↗ Dépôt public GitHub · FFF3347/Cap-EAP</a></p>
+<p style="font-size:.92rem">Lien public : <a href="https://github.com/FFF3347/Cap-EAP" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700">github.com/FFF3347/Cap-EAP</a> — dernière version, documentation, flyer, modop et kit communication.</p>
 </div>
-<svg role="img" aria-label="Illustration : documents consolidés en rapport cité, trajectoire et objectifs" viewBox="0 0 360 230" style="flex:0 1 360px;width:min(360px,100%);height:auto" xmlns="http://www.w3.org/2000/svg">
-<rect x="18" y="34" width="104" height="138" rx="10" fill="#ffffff" opacity=".96"/><rect x="36" y="56" width="68" height="9" rx="4" fill="#0b5cad"/><rect x="36" y="78" width="68" height="6" rx="3" fill="#b9cadd"/><rect x="36" y="94" width="52" height="6" rx="3" fill="#b9cadd"/><rect x="36" y="120" width="30" height="30" rx="6" fill="#12a594"/><path d="M42 140l7 7 13-15" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="36" y="166" font-family="system-ui,Arial" font-size="11" fill="#44566a">Tes pièces</text>
-<path d="M128 102h38m0 0-10-10m10 10-10 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="176" y="18" width="150" height="176" rx="12" fill="#ffffff"/><rect x="194" y="38" width="84" height="10" rx="5" fill="#0b5cad"/><rect x="194" y="60" width="114" height="6" rx="3" fill="#b9cadd"/><rect x="194" y="74" width="96" height="6" rx="3" fill="#b9cadd"/>
-<path d="M198 150l24-22 22 12 30-34 28 16" stroke="#12a594" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="198" cy="150" r="5" fill="#0b5cad"/><circle cx="244" cy="140" r="5" fill="#0b5cad"/><circle cx="302" cy="122" r="5" fill="#0b5cad"/>
-<rect x="194" y="162" width="52" height="16" rx="8" fill="#e8f3fd"/><text x="202" y="174" font-family="system-ui,Arial" font-size="10" fill="#0b5cad">cité ✓</text><text x="256" y="174" font-family="system-ui,Arial" font-size="10" fill="#44566a">Nexus · SMART</text>
-<circle cx="322" cy="34" r="16" fill="#ffd166"/><path d="M315 34l5 5 10-11" stroke="#7a5200" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<h2>À quoi ça sert ?</h2>
+<p>Préparer sereinement ton entretien annuel à partir de <b>tes propres documents</b> : entretiens d’appréciation et professionnels, fiches C01, plans individuels de formation, CV, historique RPC. Cap EAP en tire un relevé cité, une trajectoire lisible, des objectifs SMART datés et une projection Temporal Nexus fondée sur les preuves du dossier.</p>
+<p class="v31note"><b>Outil d’aide non officiel.</b> Il ne décide rien à ta place : vérifie les faits cités, corrige ce qui doit l’être, puis garde la main sur ton entretien.</p>
+<h2>Fonctionnalités</h2>
+<div class="v31grid"><div class="v31card"><h3>Import automatique</h3><p>Glisser-déposer PDF, Word, Excel et texte. Documents scannés lus par OCR français intégré, sans réseau.</p></div><div class="v31card"><h3>Relevé cité</h3><p>Dates, managers, objectifs, formations, GF/NR, RPC et engagements extraits avec pièce et ligne.</p></div><div class="v31card"><h3>Vision unique</h3><p>Rapport salarié OU manager, une vision à la fois, précisée en tête du rapport.</p></div><div class="v31card"><h3>Trajectoire et Nexus</h3><p>C01 et PIF consolidés avant rédaction, managers par année, Temporal Nexus sourcé dans le dossier.</p></div><div class="v31card"><h3>Objectifs SMART</h3><p>Pyramide datée, socle sécurité du salarié, objectifs récents et preuves citées.</p></div><div class="v31card"><h3>Graphiques dans les chapitres</h3><p>NR en escalier, RPC et compétences placés là où ils éclairent l’analyse.</p></div><div class="v31card"><h3>Dossier maigre</h3><p>Mode court et plan de complétion personnalisé quand les pièces sont peu nombreuses.</p></div><div class="v31card"><h3>Exports prêts</h3><p>PDF, HTML et Word, sommaire, citations visibles et brouillon MyHR différencié.</p></div></div>
+<h2>Utilisation en 3 étapes</h2>
+<div class="v31steps">
+<div class="v31step"><span class="v31num">1</span><h3>Dépose tes documents</h3><p>PDF, Word, Excel, texte ou scans. L’extraction et l’OCR se font localement, en français.</p></div>
+<div class="v31step"><span class="v31num">2</span><h3>Choisis ta vision</h3><p>Salarié OU manager, chapitres voulus, mode sans IA recommandé ou prompt Copilot365 optionnel.</p></div>
+<div class="v31step"><span class="v31num">3</span><h3>Lis et exporte</h3><p>Rapport cité avec graphiques dans leurs chapitres, puis export PDF, HTML ou Word.</p></div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 18px">
-<div style="background:#f4f7fb;color:#17202a;border:1px solid #dbe4ee;border-radius:14px;padding:16px"><svg viewBox="0 0 64 44" style="width:64px;height:auto" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="6" width="34" height="34" rx="5" fill="#fff" stroke="#0b5cad" stroke-width="3"/><path d="M16 17h18M16 25h18M16 33h11" stroke="#12a594" stroke-width="3" stroke-linecap="round"/><circle cx="47" cy="31" r="10" fill="#12a594"/><path d="M43 31l3 3 6-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><br><b>100 % local</b><br><span>Extraction et OCR dans ton navigateur, aucun envoi.</span></div>
-<div style="background:#f4f7fb;color:#17202a;border:1px solid #dbe4ee;border-radius:14px;padding:16px"><svg viewBox="0 0 64 44" style="width:64px;height:auto" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 36l12-12 10 6 14-18 12 8" stroke="#0b5cad" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="36" r="4" fill="#12a594"/><circle cx="44" cy="12" r="4" fill="#12a594"/><circle cx="56" cy="20" r="4" fill="#0b5cad"/></svg><br><b>Trajectoire lisible</b><br><span>C01 et PIF consolidés, Temporal Nexus sourcé.</span></div>
-<div style="background:#f4f7fb;color:#17202a;border:1px solid #dbe4ee;border-radius:14px;padding:16px"><svg viewBox="0 0 64 44" style="width:64px;height:auto" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32 5l18 32H14z" fill="#12a594"/><path d="M32 17l9 16H23z" fill="#0b5cad"/><circle cx="32" cy="29" r="3.5" fill="#fff"/></svg><br><b>Objectifs SMART</b><br><span>Pyramide datée, socle sécurité, preuves citées.</span></div>
-</div>
-<h2>Comment ça marche</h2>
-<p>Cap EAP prépare ton entretien annuel à partir de tes propres documents : entretiens d’appréciation et professionnels, fiches C01, plans individuels de formation, CV, historique RPC. Il produit un rapport cité pièce et ligne, en vision unique : salarié OU manager.</p>
-<div class="etapes">
-<div class="etape"><b>1 · Dépose tes documents</b><br>PDF, Word, Excel, texte. Les documents scannés sont lus par OCR dans le navigateur, en français. Bibliothèques de lecture PDF et d’OCR intégrées au fichier, français uniquement : aucun réseau nécessaire, même au premier usage.</div>
-<div class="etape"><b>2 · Relevé de faits cités</b><br>Le relevé est extrait sur ton poste. L’outil construit un relevé exhaustif : dates, managers, objectifs chiffrés, formations, GF/NR, échelon d’ancienneté (automatique, entre 1 et 12 uniquement, jamais au-delà), RPC, engagements. Chaque fait garde sa pièce et sa ligne.</div>
-<div class="etape"><b>3 · Clique « Générer mon rapport »</b><br>Rapport hybride sans IA par défaut, ou prompt Copilot365 optionnel en copier-coller. Aucune clé, aucun envoi automatique. Vision salarié OU manager, une à la fois. Coche les chapitres voulus : synthèse année par année, critique des objectifs, trajectoire, Temporal Nexus, objectifs SMART alignés PIH 2030, simulation d’entretien.</div>
-<div class="etape"><b>4 · Lis, exporte, questionne</b><br>Rapport en couleur avec graphiques NR, RPC et diagramme araignée des compétences. Export PDF ou HTML, prêt à imprimer ou à partager.</div></div>
-<h3>Ce qui te fait gagner du temps</h3>
-<ul>
-<li><b>Cache navigateur</b> : extraction, OCR et relevé sont gardés localement. Redéposer les mêmes pièces est instantané.</li>
-<li><b>Génération instantanée</b> : le socle local produit le rapport cité, entièrement sur ton poste.</li>
-<li><b>Choix des chapitres</b> : régénère un seul chapitre sans tout refaire.</li></ul>
-<h3>Confidentialité</h3>
-<p>Tout est local : extraction, OCR et génération se font dans ton navigateur, sur ton poste. Aucun document n’est envoyé, aucun réseau n’est requis, aucun compte. Les bibliothèques de lecture PDF et d’OCR sont intégrées au fichier.</p>
+<h2>Schéma de fonctionnement</h2>
+<svg role="img" aria-label="Schéma : documents, extraction locale, consolidation C01 et PIF, rapport cité, exports, 100 pour cent local" viewBox="0 0 980 190" style="width:100%;height:auto;background:#f4f7fb;border:1px solid #dbe4ee;border-radius:16px" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="v31arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0b5cad"/></marker></defs>
+<g font-family="system-ui,Arial" text-anchor="middle">
+<g><rect x="25" y="55" width="150" height="80" rx="14" fill="#fff" stroke="#0b5cad" stroke-width="3"/><text x="100" y="88" font-weight="700" fill="#0b5cad">Tes documents</text><text x="100" y="112" font-size="13" fill="#44566a">EAP · C01 · PIF · CV</text></g>
+<path d="M180 95h55" stroke="#0b5cad" stroke-width="4" marker-end="url(#v31arrow)"/>
+<g><rect x="240" y="55" width="160" height="80" rx="14" fill="#fff" stroke="#12a594" stroke-width="3"/><text x="320" y="88" font-weight="700" fill="#0b5cad">Extraction locale</text><text x="320" y="112" font-size="13" fill="#44566a">PDF · OCR · relevé cité</text></g>
+<path d="M405 95h55" stroke="#0b5cad" stroke-width="4" marker-end="url(#v31arrow)"/>
+<g><rect x="465" y="55" width="170" height="80" rx="14" fill="#fff" stroke="#12a594" stroke-width="3"/><text x="550" y="88" font-weight="700" fill="#0b5cad">Consolidation</text><text x="550" y="112" font-size="13" fill="#44566a">C01 + PIF · contrôles</text></g>
+<path d="M640 95h55" stroke="#0b5cad" stroke-width="4" marker-end="url(#v31arrow)"/>
+<g><rect x="700" y="55" width="150" height="80" rx="14" fill="#0b5cad"/><text x="775" y="88" font-weight="700" fill="#fff">Rapport cité</text><text x="775" y="112" font-size="13" fill="#dff1ff">Nexus · SMART · graphes</text></g>
+<path d="M855 95h45" stroke="#0b5cad" stroke-width="4" marker-end="url(#v31arrow)"/>
+<g><rect x="905" y="55" width="60" height="80" rx="14" fill="#12a594"/><text x="935" y="88" font-weight="700" fill="#fff">Exports</text><text x="935" y="112" font-size="12" fill="#fff">PDF · Word</text></g>
+<text x="490" y="168" font-size="15" font-weight="700" fill="#0b5cad">100 % local en mode sans IA — aucun envoi de tes documents</text>
+</g></svg>
+<h2>Confidentialité</h2>
+<p>Tout est lu et calculé <b>dans ton navigateur</b> : extraction, OCR et génération sans IA restent sur ton poste. Aucun document n’est envoyé, aucun réseau n’est requis, aucun compte, aucune clé. Les bibliothèques de lecture PDF et d’OCR sont intégrées au fichier. Le seul lien sortant de cet accueil est le dépôt public, ouvert uniquement si tu cliques dessus.</p>
+<h2>FAQ</h2>
+<details class="v31faq"><summary>L’outil est-il officiel ?</summary><p>Non. Cap EAP aide à préparer l’entretien ; les décisions RH relèvent des personnes habilitées.</p></details><details class="v31faq"><summary>Mes documents sont-ils envoyés quelque part ?</summary><p>Non en mode sans IA : extraction, OCR et génération restent dans ton navigateur, sur ton poste.</p></details><details class="v31faq"><summary>Faut-il une IA ?</summary><p>Non. Le mode sans IA est le mode principal recommandé. Copilot365 reste optionnel, en copier-coller manuel, plutôt pour un gros dossier.</p></details><details class="v31faq"><summary>Quels documents déposer ?</summary><p>Entretiens d’appréciation et professionnels, fiches C01, PIF, CV et historique RPC quand ils existent.</p></details><details class="v31faq"><summary>Puis-je l’utiliser hors ligne ?</summary><p>Oui : un seul fichier, bibliothèques PDF et OCR intégrées, aucun compte ni clé.</p></details><details class="v31faq"><summary>Salarié ou manager ?</summary><p>Choisis une vision par rapport : salarié pour le vécu, les demandes et le projet ; manager pour l’évaluation, les décisions et la vigilance.</p></details>
+<h2>Version publique et documentation</h2>
+<p>Dernière version, mode opératoire, flyer, bandeau et kit communication : <a href="https://github.com/FFF3347/Cap-EAP" target="_blank" rel="noopener noreferrer"><b>https://github.com/FFF3347/Cap-EAP</b></a></p>
 <p><i>Aide à la préparation de l’entretien. Les décisions RH relèvent des personnes habilitées.</i></p>
-</section>
-<section class="carte" id="onglet-reglages" hidden><h2>Réglages</h2>
+</section><section class="carte" id="onglet-reglages" hidden><h2>Réglages</h2>
 <p>Sans IA par défaut, traitement local. Prompt Copilot365 optionnel : tu colles toi-même le prompt dans Copilot365, puis sa réponse ici. Aucune clé, aucun appel réseau automatique. Bibliothèques PDF/OCR intégrées au fichier.</p>
 
 
@@ -559,7 +571,7 @@ const CHAPITRES=[
  ['Vision 360° — passeport carrière',false,'Passeport carrière : identité professionnelle, trajectoire, compétences prouvées, mobilité, projet, en une page citée.']];
 
 /* CAP_EAP_PURE_START */
-const VERSION_CAP_EAP='31/12/2026 v30 hybride + prompt Copilot';
+const VERSION_CAP_EAP='31/12/2026 v31 hybride + prompt Copilot';
 const approcheVision=vision=>vision==='manager'
  ?'Vision manager — évaluation, décisions, vigilance'
  :'Vision salarié — vécu, demandes, projet';

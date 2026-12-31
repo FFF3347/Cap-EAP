@@ -1,6 +1,6 @@
 # Cap EAP — mode opératoire
 
-Version v30 · 31/12/2026 · sans IA + Copilot365 en option.
+Version v31 · 31/12/2026 · sans IA + Copilot365 en option.
 Hors ligne, souverain, aucune clé API, aucun quota.
 Dépôt public : https://github.com/FFF3347/Cap-EAP
 
