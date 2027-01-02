@@ -1,0 +1,39 @@
+# Checklist sensibilité — dépôt public Cap-EAP (audit 2027-01-02)
+
+> PR brouillon P1/P3. Aucune suppression n'est effectuée ici :
+> les retraits éventuels sont **proposés** et décidés par Fred.
+> Diffusion/tests v32 en cours : ne rien casser.
+
+## Constats vérifiés sur `main` (v32, 2026-12-31)
+
+- [x] `README.md` et `MODOP.md` alignés : hors ligne, PDF/OCR embarqués.
+- [ ] `modop-cap-eap.md` mentionnait encore un chargement CDN et des
+      résultats chiffrés sur dossier réel → corrigé dans cette PR
+      (embarqué, aucun chiffre de dossier).
+- [ ] `PLAN-REPRISE.md` : document de pilotage interne public,
+      contredit l'état v32 → avertissement ajouté en tête dans
+      cette PR ; sort définitif à décider par Fred.
+- [ ] Kit comm public (`cap-eap-kit-comm.zip`, `flyer-cap-eap.html`,
+      bandeaux) présent avant validation explicite de diffusion →
+      à valider ou retirer, décision Fred.
+- [ ] Licence du code propre absente → voir
+      `docs/PROPOSITION-LICENCE.md`, choix Fred.
+- [ ] Doublons assumés ou non : `accueil.html` = `index.html`
+      (même contenu), `cap-eap.zip` double `cap-eap.html` (~6 Mo) →
+      proposition P3 : publier les binaires en *Releases* GitHub
+      plutôt que dans l'arbre, sans rien supprimer avant décision.
+
+## Règles à appliquer avant tout nouveau push public
+
+- [ ] Aucun chiffre, extrait ou métrique issus d'un dossier réel.
+- [ ] Aucun document de pilotage interne sans avertissement en tête.
+- [ ] Aucun support de communication diffusé avant validation Fred.
+- [ ] Vérifier les liens de téléchargement servis (accueil, zip)
+      après chaque publication.
+- [ ] Licences tierces (`licences/`) conservées et à jour.
+
+## Suppressions proposées (décision Fred, rien n'est supprimé ici)
+
+1. `PLAN-REPRISE.md` du dépôt public (ou déplacement hors dépôt).
+2. Éventuellement `cap-eap-kit-comm.zip` si le kit n'est pas validé.
+3. À terme, `cap-eap.zip` de l'arbre au profit d'une Release.

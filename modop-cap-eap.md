@@ -1,20 +1,18 @@
 # Cap EAP — mode opératoire
 
-Version publique 29/12/2026 · socle local sans IA + Copilot365 en option.
+Version v32 · 31/12/2026 · socle local sans IA + Copilot365 en option.
 Aucune clé API, aucun quota. Vision unique : salarié OU manager.
-Pas entièrement hors ligne : au premier usage, un accès réseau est
-nécessaire pour charger les bibliothèques de lecture PDF et d'OCR
-depuis un CDN. Les documents déposés ne sont pas envoyés pour cette
-lecture ; sans réseau ni cache navigateur, PDF et scannés peuvent
-ne pas être lus.
+Entièrement hors ligne : les bibliothèques de lecture PDF et d'OCR
+français sont embarquées dans le fichier unique, aucun chargement
+réseau (pas de CDN). Les documents déposés ne quittent pas le poste.
 
 ## 1 · Déposer les documents
 
 Onglet **Mes documents et analyse** : glisser-déposer les pièces EAP
 (PDF, DOCX, XLSX, TXT) ou bouton **Ajouter des fichiers**.
 Extraction locale, OCR français si document scanné, cache navigateur.
-Premier usage : connexion réseau requise pour charger les bibliothèques
-PDF/OCR depuis un CDN, documents non envoyés pour cette lecture.
+Bibliothèques PDF/OCR embarquées : aucun accès réseau requis,
+documents non envoyés pour cette lecture.
 
 ## 2 · Choisir vision, génération, mode
 
@@ -49,8 +47,3 @@ CERNE Contrat d'Engagements Réciproques Négociés Enedis ·
 RPC Rémunération Performance Contractualisée ·
 PIF Plan Individuel de Formation · APA Agence Pilotage Activités.
 
-## Résultats mesurés (dossier réel, 34 pièces)
-
-Sans IA : 19 180 mots, 477 citations, 10 « à confirmer », instantané.
-Copilot : plus fluide, 59 « à confirmer » malgré les constats injectés.
-Conclusion : le socle local est le produit, Copilot le bonus rédaction.
