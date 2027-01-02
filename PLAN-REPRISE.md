@@ -1,3 +1,18 @@
+# ⚠️ Document interne historique — à ne pas prendre pour l'état actuel
+
+> **Avertissement ajouté le 2027-01-02 (audit P1/P3, PR brouillon).**
+> Ce plan de reprise est un document de pilotage interne, conservé pour
+> traçabilité. Il **contredit l'état public actuel** : Cap EAP v32 est
+> publié en public et en diffusion/tests, avec PDF/OCR embarqués et
+> aucun chargement réseau. Ne pas diffuser ce plan comme documentation
+> produit, ne pas en citer les éléments de pilotage ni les métriques.
+> Références à jour : `README.md` et `MODOP.md`.
+> Décision en attente de Fred : conserver ici avec cet avertissement,
+> déplacer hors du dépôt public, ou supprimer (aucune suppression
+> n'est faite dans cette PR).
+
+---
+
 # Cap EAP — plan de reprise (Fred pilote, 29/12/2026)
 
 Dépôt privé tant que Fred n'a pas validé un passage public.
