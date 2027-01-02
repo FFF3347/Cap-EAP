@@ -64,3 +64,20 @@ Les documents déposés ne quittent pas le navigateur.
 - `modop-cap-eap.html` — mode opératoire illustré.
 - `bandeau-cap-eap.svg` / `bandeau-cap-eap.html` — bandeau de communication 1800×480.
 - `cap-eap-kit-comm.zip` — kit communication complet.
+
+## Licence
+
+© 2026-2027 Frédéric LALANNE.
+
+- **Code source** : [PolyForm Noncommercial License 1.0.0](LICENSE) —
+  usage, copie, modification et distribution autorisés à des fins
+  **non commerciales uniquement**.
+- **Contenus** (documentation, modes opératoires, flyers, visuels et
+  textes) : [Creative Commons BY-NC-SA 4.0](LICENSE-CONTENTS.md) —
+  attribution, pas d'utilisation commerciale, partage dans les mêmes
+  conditions.
+
+Tout usage commercial du code ou des contenus est interdit sans
+autorisation écrite préalable de Frédéric LALANNE.
+
+Les composants tiers embarqués, notamment PDF.js et Tesseract (OCR), restent régis par leurs licences propres, inchangées (voir le dossier `licences/`).
